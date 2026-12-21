@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive Telegram Bot Simulator — Maftunbek Dev</title>
+<title>Interactive Telegram Bot Simulator — TapFlow</title>
 <meta name="description" content="Try our Telegram Shop Bot and Booking Bot interactively right in your browser — or open the live bots directly in Telegram.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +124,7 @@
     <div class="tg-header">
       <div class="tg-id">
         <div class="tg-ava" id="botAva">🛍</div>
-        <div><b id="botName">Maftunbek Shop Bot</b><span id="botHandle">@MaftunbekShopBot · bot</span></div>
+        <div><b id="botName">TapFlow Shop Bot</b><span id="botHandle">@MaftunbekShopBot · bot</span></div>
       </div>
       <button type="button" class="reset-btn" id="resetBtn">↺ /start</button>
     </div>
@@ -268,14 +268,14 @@ function setMode(m){
   const link = document.getElementById("realBotLink");
   if (m === "shop") {
     document.getElementById("botAva").textContent = "🛍";
-    document.getElementById("botName").textContent = "Maftunbek Shop Bot";
+    document.getElementById("botName").textContent = "TapFlow Shop Bot";
     document.getElementById("botHandle").textContent = "@MaftunbekShopBot · bot";
     link.href = "https://t.me/MaftunbekShopBot";
     link.textContent = "Open real @MaftunbekShopBot →";
     startShop();
   } else {
     document.getElementById("botAva").textContent = "📅";
-    document.getElementById("botName").textContent = "Maftunbek Booking Bot";
+    document.getElementById("botName").textContent = "TapFlow Booking Bot";
     document.getElementById("botHandle").textContent = "@MaftunbekBookingBot · bot";
     link.href = "https://t.me/MaftunbekBookingBot";
     link.textContent = "Open real @MaftunbekBookingBot →";
