@@ -43,7 +43,8 @@ def parse_detail(session, url):
     soup = get_soup(session, url)
     crumbs = soup.select("ul.breadcrumb li a")
     category = crumbs[2].get_text(strip=True) if len(crumbs) > 2 else ""
-    stock_txt = soup.select_one("p.instock.availability").get_text(strip=True)
+    stock_el = soup.select_one("p.instock.availability")
+    stock_txt = stock_el.get_text(strip=True) if stock_el else ""
     digits = "".join(ch for ch in stock_txt if ch.isdigit())
     return category, int(digits) if digits else 0
 
@@ -59,7 +60,7 @@ def scrape(pages: int):
             for card in soup.select("article.product_pod"):
                 a = card.select_one("h3 a")
                 link = urljoin(url, a["href"])
-                price = float(card.select_one("p.price_color").get_text(strip=True).lstrip("Â£"))
+                price = float(card.select_one("p.price_color").get_text(strip=True).lstrip("Â£ "))
                 rating = RATING.get(card.select_one("p.star-rating")["class"][1], 0)
                 category, stock = parse_detail(s, link)
                 rows.append({
@@ -85,6 +86,8 @@ def style_header(ws, ncols):
 
 
 def save_excel(rows, path):
+    if not rows:
+        raise ValueError("No items scraped; Excel report was not written.")
     wb = Workbook()
     ws = wb.active
     ws.title = "Books"

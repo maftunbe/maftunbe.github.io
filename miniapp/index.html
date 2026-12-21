@@ -2,68 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo Mini App — Maftunbek Dev</title>
+<meta name="description" content="Telegram Mini App coffee shop demo by Maftunbek Dev. Browse categories, add items to cart, and send orders to Telegram with server-side price validation.">
+<link rel="icon" type="image/png" href="../img/avatar.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
-    --bg:var(--tg-theme-bg-color,#ffffff); --text:var(--tg-theme-text-color,#1c1c1e);
-    --hint:var(--tg-theme-hint-color,#8e8e93); --btn:var(--tg-theme-button-color,#2f80ed);
-    --btn-text:var(--tg-theme-button-text-color,#ffffff); --card:var(--tg-theme-secondary-bg-color,#f2f2f7);
+    --bg:var(--tg-theme-bg-color,#ffffff);
+    --text:var(--tg-theme-text-color,#1c1c1e);
+    --hint:var(--tg-theme-hint-color,#6e6e73);
+    --btn:var(--tg-theme-button-color,#1e6fd9);
+    --btn-text:var(--tg-theme-button-text-color,#ffffff);
+    --card:var(--tg-theme-secondary-bg-color,#f2f2f7);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);
+    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
+    max-width:720px;margin:0 auto;
+  }
+  .preview-bar{
+    display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:9px 16px;font-size:12.5px;background:#0d1117;color:#e6edf3;
+  }
+  .preview-bar a{color:#7ee0b5;font-weight:600;text-decoration:none}
+  .preview-bar a:hover{text-decoration:underline}
   header{padding:18px 16px 8px}
-  header h1{font-size:22px}
+  header h1{font-size:22px;letter-spacing:-.01em}
   header p{color:var(--hint);font-size:14px;margin-top:2px}
   .tabs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
-  .tab{border:0;background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap;cursor:pointer}
+  .tab{
+    border:0;background:var(--card);color:var(--text);padding:8px 15px;border-radius:999px;
+    font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;
+  }
   .tab.on{background:var(--btn);color:var(--btn-text)}
+  .tab:focus-visible,.qty button:focus-visible,.fallback:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 16px}
-  @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:580px){.grid{grid-template-columns:repeat(3,1fr)}}
   .item{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .img{aspect-ratio:1;background-size:cover;background-position:center;position:relative}
-  .badge{position:absolute;top:8px;right:8px;background:var(--btn);color:var(--btn-text);border-radius:999px;min-width:26px;height:26px;display:none;align-items:center;justify-content:center;font-weight:700;font-size:14px;padding:0 8px}
+  .img-box{aspect-ratio:1;position:relative;background:rgba(142,142,147,.16);display:grid;place-items:center;overflow:hidden}
+  .img-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .img-fallback{font-size:38px;display:none}
+  .badge{
+    position:absolute;top:8px;right:8px;background:var(--btn);color:var(--btn-text);
+    border-radius:999px;min-width:26px;height:26px;display:none;align-items:center;
+    justify-content:center;font-weight:700;font-size:13px;padding:0 8px;
+    box-shadow:0 2px 6px rgba(0,0,0,.22);
+  }
   .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
   .name{font-weight:600;font-size:15px}
-  .desc{color:var(--hint);font-size:12px;flex:1}
-  .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .desc{color:var(--hint);font-size:12.5px;flex:1}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
   .price{font-weight:700}
   .qty{display:flex;align-items:center;gap:6px}
-  .qty button{width:30px;height:30px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-text);font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+  .qty button{
+    width:30px;height:30px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-text);
+    font-size:18px;font-weight:700;cursor:pointer;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
   .qty .minus{display:none;background:transparent;color:var(--btn);border:2px solid var(--btn)}
-  .fallback{position:fixed;left:16px;right:16px;bottom:16px;padding:16px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);font-size:16px;font-weight:600;display:none;cursor:pointer}
-  .note{color:var(--hint);font-size:12px;text-align:center;padding:16px}
-  .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;display:none;z-index:20;max-width:90%}
+  .fallback{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    width:calc(100% - 32px);max-width:688px;
+    padding:15px 18px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);
+    font-size:16px;font-weight:600;display:none;cursor:pointer;
+    box-shadow:0 10px 24px rgba(0,0,0,.22);
+  }
+  .note{color:var(--hint);font-size:12px;text-align:center;padding:18px 16px}
+  .note a{color:var(--btn);text-decoration:none;font-weight:600}
+  .toast{
+    position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    background:#1c1c1e;color:#fff;padding:12px 18px;border-radius:12px;
+    font-size:14px;display:none;z-index:20;max-width:92%;text-align:center;
+    box-shadow:0 10px 28px rgba(0,0,0,.3);
+  }
 </style>
 </head>
 <body>
+<div class="preview-bar" id="previewBar">
+  <a href="../">← Portfolio</a>
+  <span>Web preview · <a href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer">Open in Telegram →</a></span>
+</div>
 <header>
   <h1>☕ Demo Coffee Shop</h1>
   <p>Tap + to add items · order right inside Telegram</p>
 </header>
-<nav class="tabs" id="tabs"></nav>
+<nav class="tabs" id="tabs" aria-label="Product categories"></nav>
 <main class="grid" id="grid"></main>
-<p class="note">Demo Mini App by <b>Maftunbek Dev</b> · maftunbe.github.io</p>
-<button class="fallback" id="fallback"></button>
-<div class="toast" id="toast"></div>
+<p class="note">Demo Mini App by <b>Maftunbek Dev</b> · <a href="https://maftunbe.github.io">maftunbe.github.io</a></p>
+<button class="fallback" id="fallback" type="button"></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Catalog (the bot re-checks prices on its side — the client is never trusted)
+// Catalog (must stay synced with bots/miniapp-bot/bot.py — prices are re-checked server-side)
 const PRODUCTS = [
-  {id:1,cat:"Coffee",name:"Cappuccino",desc:"Double shot, silky milk",price:3.5,img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=70"},
-  {id:2,cat:"Coffee",name:"Latte",desc:"Mild & creamy",price:3.8,img:"https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&q=70"},
-  {id:3,cat:"Coffee",name:"Flat White",desc:"Strong & smooth",price:4.0,img:"https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=400&q=70"},
-  {id:4,cat:"Coffee",name:"Iced Americano",desc:"Cold, bold, refreshing",price:3.2,img:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=70"},
-  {id:5,cat:"Desserts",name:"Cheesecake",desc:"New York style",price:4.5,img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=70"},
-  {id:6,cat:"Desserts",name:"Croissant",desc:"Fresh, butter",price:2.5,img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=70"},
-  {id:7,cat:"Desserts",name:"Brownie",desc:"Dark chocolate",price:3.0,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=70"},
-  {id:8,cat:"Merch",name:"Branded mug",desc:"Ceramic, 350 ml",price:9.0,img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=70"},
+  {id:1,cat:"Coffee",emoji:"☕",name:"Cappuccino",desc:"Double shot, silky milk",price:3.5,img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=70"},
+  {id:2,cat:"Coffee",emoji:"🥛",name:"Latte",desc:"Mild & creamy",price:3.8,img:"https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&q=70"},
+  {id:3,cat:"Coffee",emoji:"☕",name:"Flat White",desc:"Strong & smooth",price:4.0,img:"https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=400&q=70"},
+  {id:4,cat:"Coffee",emoji:"🧊",name:"Iced Americano",desc:"Cold, bold, refreshing",price:3.2,img:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=70"},
+  {id:5,cat:"Desserts",emoji:"🍰",name:"Cheesecake",desc:"New York style",price:4.5,img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=70"},
+  {id:6,cat:"Desserts",emoji:"🥐",name:"Croissant",desc:"Fresh, butter",price:2.5,img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=70"},
+  {id:7,cat:"Desserts",emoji:"🍫",name:"Brownie",desc:"Dark chocolate",price:3.0,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=70"},
+  {id:8,cat:"Merch",emoji:"🥤",name:"Branded mug",desc:"Ceramic, 350 ml",price:9.0,img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=70"},
 ];
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const inTelegram = !!(tg && tg.initData);
 const cart = {};
 let current = "All";
+let toastTimer = null;
 
 if (tg) { tg.ready(); tg.expand(); }
 
@@ -72,24 +120,41 @@ const money = x => "$" + x.toFixed(2);
 const total = () => PRODUCTS.reduce((s,p) => s + (cart[p.id]||0) * p.price, 0);
 const count = () => Object.values(cart).reduce((a,b) => a+b, 0);
 
+if (!inTelegram) $("previewBar").style.display = "flex";
+
 function renderTabs(){
   const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
-  $("tabs").innerHTML = cats.map(c => `<button class="tab ${c===current?'on':''}" data-c="${c}">${c}</button>`).join("");
-  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { current = b.dataset.c; renderTabs(); renderGrid(); });
+  $("tabs").innerHTML = cats.map(c =>
+    `<button type="button" class="tab ${c===current?'on':''}" aria-pressed="${c===current}" data-c="${c}">${c}</button>`
+  ).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    current = b.dataset.c;
+    renderTabs();
+    renderGrid();
+  });
 }
 
 function renderGrid(){
   const list = PRODUCTS.filter(p => current==="All" || p.cat===current);
   $("grid").innerHTML = list.map(p => `
-    <div class="item">
-      <div class="img" style="background-image:url(${p.img})"><span class="badge" id="b${p.id}"></span></div>
+    <article class="item">
+      <div class="img-box">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" width="400" height="400" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="img-fallback" aria-hidden="true">${p.emoji}</span>
+        <span class="badge" id="b${p.id}"></span>
+      </div>
       <div class="info">
-        <div class="name">${p.name}</div><div class="desc">${p.desc}</div>
-        <div class="row"><span class="price">${money(p.price)}</span>
-          <span class="qty"><button class="minus" id="m${p.id}" data-id="${p.id}">−</button><button class="plus" data-id="${p.id}">+</button></span>
+        <div class="name">${p.name}</div>
+        <div class="desc">${p.desc}</div>
+        <div class="row">
+          <span class="price">${money(p.price)}</span>
+          <span class="qty">
+            <button type="button" class="minus" id="m${p.id}" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button>
+            <button type="button" class="plus" data-id="${p.id}" aria-label="Add one ${p.name}">+</button>
+          </span>
         </div>
       </div>
-    </div>`).join("");
+    </article>`).join("");
   $("grid").querySelectorAll(".plus").forEach(b => b.onclick = () => change(+b.dataset.id, 1));
   $("grid").querySelectorAll(".minus").forEach(b => b.onclick = () => change(+b.dataset.id, -1));
   list.forEach(p => paintItem(p.id));
@@ -98,13 +163,16 @@ function renderGrid(){
 function paintItem(id){
   const q = cart[id] || 0, b = $("b"+id), m = $("m"+id);
   if (!b) return;
-  b.textContent = q; b.style.display = q ? "flex" : "none"; m.style.display = q ? "inline-block" : "none";
+  b.textContent = q;
+  b.style.display = q ? "flex" : "none";
+  m.style.display = q ? "inline-flex" : "none";
 }
 
 function change(id, d){
   cart[id] = Math.max(0, (cart[id]||0) + d);
   if (!cart[id]) delete cart[id];
-  paintItem(id); updateButton();
+  paintItem(id);
+  updateButton();
   if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
 }
 
@@ -113,25 +181,34 @@ function updateButton(){
   if (inTelegram) {
     if (n) { tg.MainButton.setText(label); tg.MainButton.show(); } else tg.MainButton.hide();
   } else {
-    $("fallback").textContent = label; $("fallback").style.display = n ? "block" : "none";
+    $("fallback").textContent = label;
+    $("fallback").style.display = n ? "block" : "none";
   }
+}
+
+function showToast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = "none"; }, 4500);
 }
 
 function submit(){
   const items = Object.entries(cart).map(([id,q]) => ({id:+id, q}));
   if (!items.length) return;
   if (inTelegram) {
-    tg.sendData(JSON.stringify({items}));   // delivered to the bot, Mini App closes
+    tg.sendData(JSON.stringify({items}));
   } else {
-    const t = $("toast");
-    t.textContent = "✅ In Telegram this order goes straight to the shop's bot. Try it: t.me/MaftunbekAIBot";
-    t.style.display = "block"; setTimeout(() => t.style.display = "none", 4500);
+    showToast("✅ In Telegram this order goes straight to the shop bot. Try it: t.me/MaftunbekAIBot");
   }
 }
 
 if (inTelegram) tg.MainButton.onClick(submit);
 $("fallback").onclick = submit;
-renderTabs(); renderGrid(); updateButton();
+renderTabs();
+renderGrid();
+updateButton();
 </script>
 </body>
 </html>

@@ -3,163 +3,1349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maftunbek Dev — Telegram bots, Mini Apps, websites & automation</title>
-<meta name="description" content="Freelance developer: Telegram bots, Telegram Mini Apps, landing pages, channel auto-posting, web scraping and Excel/Google Sheets automation. Fast delivery, clear written communication.">
+<title>Maftunbek Dev — Telegram Bots, Mini Apps, Websites &amp; Automation</title>
+<meta name="description" content="Telegram bots, Mini Apps, high-converting landing pages, channel auto-posting and web scrapers. Try 6 live demos, estimate your project in 30 seconds, and order directly on Telegram.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="canonical" href="https://maftunbe.github.io/">
+<link rel="icon" type="image/png" href="img/avatar.png">
+<link rel="apple-touch-icon" href="img/avatar.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maftunbe.github.io/">
+<meta property="og:title" content="Maftunbek Dev — Telegram Bots, Mini Apps, Websites &amp; Automation">
+<meta property="og:description" content="6 live working demos you can test right now. Fixed pricing, 3–7 day delivery, source code included.">
+<meta property="og:image" content="https://maftunbe.github.io/img/avatar.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Maftunbek Dev — Telegram Bots, Mini Apps &amp; Automation">
+<meta name="twitter:description" content="6 live demos, instant project estimator, fixed prices. EN · UZ · RU · KG · KZ.">
+<meta name="twitter:image" content="https://maftunbe.github.io/img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0d1117;--panel:#161b22;--line:#262d36;--ink:#e6edf3;--muted:#8b949e;--accent:#4f9dff;--accent2:#7ee0b5}
+  :root{
+    --bg:#090c10;
+    --bg-elev:#10151d;
+    --panel:#141b25;
+    --panel-2:#192230;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --ink:#f2f5f9;
+    --muted:#9aa5b4;
+    --muted-2:#768394;
+    --accent:#10b981;
+    --accent-hover:#22c993;
+    --accent-ink:#041b13;
+    --blue:#38bdf8;
+    --amber:#f59e0b;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.65);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  body{
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(16,185,129,.11), transparent 60%),
+      radial-gradient(700px 440px at 10% 18%, rgba(56,189,248,.07), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  nav{display:flex;justify-content:space-between;align-items:center;height:72px}
-  .logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
-  nav ul{display:flex;gap:28px;list-style:none;color:var(--muted);font-weight:500}
-  nav ul a:hover{color:var(--ink)}
-  @media(max-width:640px){nav ul{display:none}}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 24px;border-radius:10px;font-weight:600;transition:opacity .2s}
-  .btn:hover{opacity:.88}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-  .hero{padding:80px 0 64px}
-  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);margin-bottom:24px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
-  h1{font-size:clamp(36px,5.5vw,58px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);font-size:19px;max-width:620px;margin-bottom:32px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap}
-  section{padding:64px 0}
-  h2{font-size:32px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
-  .sub{color:var(--muted);margin-bottom:36px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
-  .card .ico{font-size:28px;margin-bottom:12px}
-  .card h3{font-size:18px;margin-bottom:6px}
-  .card p{color:var(--muted);font-size:15px}
-  .card .from{margin-top:14px;font-weight:600;color:var(--accent2);font-size:14px}
-  .work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  @media(max-width:760px){.work{grid-template-columns:1fr}}
-  .proj{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .thumb{aspect-ratio:16/9;background-size:cover;background-position:top center;border-bottom:1px solid var(--line)}
-  .proj .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .proj h3{font-size:20px}
-  .proj p{color:var(--muted);font-size:15px}
-  .tags{display:flex;gap:8px;flex-wrap:wrap}
-  .tags span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
-  .links{display:flex;gap:10px;margin-top:auto;padding-top:8px}
-  .links a{font-size:14px;font-weight:600;color:var(--accent)}
-  .soon{opacity:.75}
-  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .steps .card::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;color:var(--accent);margin-bottom:8px}
-  .contact{background:linear-gradient(135deg,#132a4a,#0f2b25);border:1px solid var(--line);border-radius:20px;padding:48px;text-align:center}
-  .contact p{color:#b8c4d0;max-width:560px;margin:0 auto 28px}
-  footer{color:var(--muted);font-size:14px;padding:40px 0;text-align:center}
+  button,input,textarea{font:inherit;color:inherit}
+  img{display:block;max-width:100%}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(9,12,16,.84);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+  .logo img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong)}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:24px;list-style:none;color:var(--muted);font-weight:600;font-size:14.5px}
+  .nav-links a{transition:color .16s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+
+  /* Language Switcher */
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:2px;
+    background:var(--bg-elev);border:1px solid var(--line);border-radius:10px;padding:3px;
+  }
+  .lang-btn{
+    background:transparent;border:0;color:var(--muted);
+    padding:5px 8px;border-radius:7px;font-size:12px;font-weight:700;
+    letter-spacing:.03em;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .lang-btn:hover{color:var(--ink)}
+  .lang-btn.active{background:var(--panel-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:var(--accent-ink);
+    padding:13px 22px;border-radius:12px;font-weight:800;font-size:15px;
+    border:0;cursor:pointer;white-space:nowrap;
+    transition:background .16s,transform .16s,box-shadow .16s;
+  }
+  .btn:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 12px 28px -12px rgba(16,185,129,.55)}
+  .btn.sm{padding:9px 15px;font-size:13.5px;border-radius:10px}
+  .btn.ghost{background:var(--bg-elev);color:var(--ink);border:1px solid var(--line-strong);font-weight:700}
+  .btn.ghost:hover{background:var(--panel-2);box-shadow:none}
+  .btn.subtle{background:rgba(255,255,255,.06);color:var(--ink);font-weight:700;padding:10px 15px;font-size:13.5px}
+  .btn.subtle:hover{background:rgba(255,255,255,.12);box-shadow:none}
+
+  .menu-btn{
+    display:none;background:var(--bg-elev);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;width:40px;height:40px;align-items:center;justify-content:center;
+    font-size:18px;cursor:pointer;
+  }
+  .mobile-menu{
+    display:none;padding:12px 0 18px;border-top:1px solid var(--line);
+    flex-direction:column;gap:4px;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:10px 4px;color:var(--muted);font-weight:600;border-bottom:1px solid rgba(255,255,255,.05)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a:hover{color:var(--ink)}
+
+  /* Hero */
+  .hero{
+    padding:64px 0 56px;
+    display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;
+  }
+  .eyebrow{
+    font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:16px;
+  }
+  h1{
+    font-size:clamp(34px,4.8vw,56px);line-height:1.06;font-weight:800;
+    letter-spacing:-.035em;margin-bottom:18px;
+  }
+  .hero-lead{color:var(--muted);font-size:clamp(16px,1.7vw,18.5px);max-width:560px;margin-bottom:28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .guarantee-note{
+    margin-top:18px;font-size:13.5px;color:var(--muted);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .guarantee-note strong{color:var(--ink)}
+  .metrics{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    margin-top:34px;padding-top:26px;border-top:1px solid var(--line);
+  }
+  .metric b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .metric span{font-size:13px;color:var(--muted)}
+
+  /* Hero Interactive Preview Console */
+  .showcase{
+    background:linear-gradient(180deg,var(--panel) 0%,var(--bg-elev) 100%);
+    border:1px solid var(--line-strong);
+    border-radius:22px;padding:20px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .showcase-top{display:flex;flex-direction:column;gap:10px}
+  .showcase-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .showcase-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .sc-tab{
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+    padding:7px 6px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;
+    text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    transition:all .15s;
+  }
+  .sc-tab:hover{color:var(--ink);border-color:var(--line-strong)}
+  .sc-tab.active{background:var(--ink);color:#090c10;border-color:var(--ink)}
+  .sc-stage{
+    background:#0b1017;border:1px solid var(--line);border-radius:14px;
+    padding:18px;min-height:224px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .sc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .sc-head strong{font-size:14.5px}
+  .sc-status{font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .sc-rows{display:grid;gap:8px}
+  .sc-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);
+    padding:10px 12px;border-radius:10px;font-size:13px;
+  }
+  .sc-row span{color:var(--muted);text-align:right}
+  .sc-row b{color:var(--ink);font-weight:700}
+  .sc-foot{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+  .sc-foot-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .sc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sc-actions .btn{width:100%;padding:10px 12px;font-size:13px}
+  .sc-price{font-size:14px;color:var(--muted)}
+  .sc-price strong{color:var(--accent);font-size:17px}
+
+  /* Trust / Conversion Strip */
+  .value-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin:10px 0 24px;
+  }
+  .val-item{
+    background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:20px 22px;
+  }
+  .val-num{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px;letter-spacing:.08em}
+  .val-item h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
+  .val-item p{font-size:14px;color:var(--muted)}
+
+  /* Sections */
+  section{padding:72px 0;scroll-margin-top:76px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.12}
+  .sec-head p{color:var(--muted);max-width:560px;margin-top:8px;font-size:15.5px}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .srv-card{
+    grid-column:span 2;
+    background:linear-gradient(180deg,var(--panel) 0%,var(--bg-elev) 100%);
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;gap:10px;
+    transition:transform .18s,border-color .18s,background .18s;
+  }
+  .srv-card:nth-child(4),.srv-card:nth-child(5){grid-column:span 3}
+  .srv-card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .srv-card.featured{background:linear-gradient(160deg,#132422 0%,var(--panel) 70%);border-color:rgba(16,185,129,.35)}
+  .srv-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .srv-tag{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+  .srv-time{font-size:12px;color:var(--muted)}
+  .srv-card h3{font-size:20px;font-weight:800;letter-spacing:-.015em}
+  .srv-card p{color:var(--muted);font-size:14.5px}
+  .srv-list{list-style:none;display:grid;gap:6px;margin:4px 0 8px;font-size:13.5px;color:#cfd7e3}
+  .srv-list li::before{content:"✓ ";color:var(--accent);font-weight:800}
+  .srv-foot{
+    margin-top:auto;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .srv-price{font-size:19px;font-weight:800;color:var(--ink)}
+  .srv-order{
+    background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.32);
+    padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .srv-order:hover{background:var(--accent);color:var(--accent-ink)}
+
+  /* Work / Demos */
+  .filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+  .f-btn{
+    background:var(--bg-elev);border:1px solid var(--line);color:var(--muted);
+    padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:all .15s;
+  }
+  .f-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+  .f-btn.active{background:var(--ink);color:#090c10;border-color:var(--ink)}
+
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .proj{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .18s,border-color .18s;
+  }
+  .proj.hidden{display:none}
+  .proj:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .thumb{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#0c1118;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .thumb.sheet-wrap{background:#fff;display:flex;flex-direction:column}
+  .thumb.sheet-wrap img{width:100%;height:auto;flex:1;min-height:0;object-fit:cover;object-position:top left}
+  .sheet-bar{
+    background:#1f4e78;color:#fff;font-size:12px;font-weight:600;
+    padding:7px 14px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .mock{
+    width:100%;height:100%;padding:18px 20px;
+    display:flex;flex-direction:column;justify-content:center;gap:10px;
+    background:linear-gradient(155deg,#121d2b 0%,#0d141d 60%,#0f211c 100%);
+    font-size:13px;
+  }
+  .mock-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mock-top strong{font-size:13.5px}
+  .live-tag{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em}
+  .mock-row{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+    border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .mock-row span{color:var(--muted);font-size:12px}
+  .mock-row b{font-size:12.5px}
+  .mock-btn{
+    background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.32);
+    color:#86efac;border-radius:8px;padding:7px 12px;font-weight:700;font-size:12px;text-align:center;
+  }
+  .mock-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .slot{padding:7px 4px;border-radius:8px;text-align:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+  .slot.taken{opacity:.35;text-decoration:line-through}
+  .slot.pick{background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.5);color:#6ee7b7}
+  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mini-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 8px;text-align:center}
+  .mini-item .m-ico{font-size:19px;margin-bottom:4px}
+  .mini-item .m-name{font-weight:700;font-size:11.5px}
+  .mini-item .m-price{font-size:11px;color:var(--accent);font-weight:700}
+
+  .proj-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .proj-body h3{font-size:19.5px;font-weight:800;letter-spacing:-.015em}
+  .proj-body p{color:var(--muted);font-size:14.5px}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+  .tags span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--muted);background:var(--bg-elev)}
+  .proj-links{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+  }
+  .proj-links-left{display:flex;gap:16px;flex-wrap:wrap}
+  .proj-links a{font-size:14px;font-weight:700;color:var(--blue)}
+  .proj-links a:hover{text-decoration:underline;text-underline-offset:3px}
+  .proj-order{
+    background:transparent;border:0;color:var(--accent);font-size:13.5px;font-weight:700;cursor:pointer;padding:2px 0;
+  }
+  .proj-order:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* Interactive Estimator / Quick Order Builder */
+  .builder-box{
+    background:linear-gradient(145deg,#121c27 0%,#0f191a 100%);
+    border:1px solid var(--line-strong);border-radius:24px;padding:34px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start;
+    box-shadow:var(--shadow);
+  }
+  .b-label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+  .b-options{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+  .opt-btn{
+    background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);
+    padding:10px 14px;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;
+    transition:all .15s;
+  }
+  .opt-btn:hover{border-color:var(--line-strong);background:rgba(255,255,255,.08)}
+  .opt-btn.selected{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+  .b-note{
+    width:100%;min-height:84px;resize:vertical;
+    background:#0a0f15;border:1px solid var(--line-strong);border-radius:12px;
+    padding:12px 14px;font-size:14.5px;color:var(--ink);
+  }
+  .b-note::placeholder{color:var(--muted-2)}
+  .summary-card{
+    background:#0a0f15;border:1px solid var(--line-strong);border-radius:18px;padding:24px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .sum-price{font-size:30px;font-weight:800;letter-spacing:-.025em;color:var(--accent);line-height:1.15}
+  .sum-meta{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .sum-meta div{display:flex;justify-content:space-between;gap:10px}
+  .sum-meta b{color:var(--ink)}
+  .sum-hint{font-size:12.5px;color:var(--muted)}
+
+  /* Process */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  }
+  .step-card::before{
+    counter-increment:s;content:"0" counter(s);display:block;
+    font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;
+    color:var(--accent);margin-bottom:12px;letter-spacing:.06em;
+  }
+  .step-card h3{font-size:18px;font-weight:800;margin-bottom:8px}
+  .step-card p{font-size:14.5px;color:var(--muted)}
+
+  /* FAQ */
+  .faq-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  details.faq{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  details.faq[open]{border-color:var(--line-strong);background:var(--panel-2)}
+  details.faq summary{
+    list-style:none;cursor:pointer;font-weight:700;font-size:15.5px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:700;flex-shrink:0}
+  details.faq[open] summary::after{content:"−"}
+  details.faq p{margin-top:12px;color:var(--muted);font-size:14.5px}
+
+  /* Final CTA */
+  .final-cta{
+    background:linear-gradient(135deg,#0f2422 0%,#101d2e 100%);
+    border:1px solid rgba(16,185,129,.3);border-radius:24px;padding:54px 32px;text-align:center;
+  }
+  .final-cta h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.025em;margin-bottom:12px}
+  .final-cta p{color:#c5d0dc;max-width:580px;margin:0 auto 28px;font-size:16px}
+
+  /* Footer */
+  footer{
+    color:var(--muted);font-size:14px;padding:34px 0 44px;
+    border-top:1px solid var(--line);margin-top:16px;
+  }
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .foot-links{display:flex;gap:20px}
+  .foot-links a:hover{color:var(--ink)}
+
+  /* Floating Quick Order CTA (appears after scrolling past hero) */
+  .float-cta{
+    position:fixed;right:20px;bottom:20px;z-index:35;
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--accent);color:var(--accent-ink);
+    padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;
+    box-shadow:0 14px 32px -8px rgba(16,185,129,.55);
+    opacity:0;pointer-events:none;transform:translateY(12px);
+    transition:opacity .2s,transform .2s,background .16s;
+  }
+  .float-cta.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .float-cta:hover{background:var(--accent-hover);transform:translateY(-2px)}
+
+  /* Responsive */
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;padding:44px 0 40px}
+    .builder-box{grid-template-columns:1fr;padding:24px}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .srv-card,.srv-card:nth-child(4),.srv-card:nth-child(5){grid-column:span 1}
+    .srv-card:last-child{grid-column:span 2}
+    .steps{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:820px){
+    .nav-links{display:none}
+    .menu-btn{display:inline-flex}
+    .value-strip,.work-grid,.faq-list{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 18px}
+    .nav-right .btn.sm{display:none}
+    .services-grid,.steps,.metrics{grid-template-columns:1fr}
+    .srv-card:last-child{grid-column:span 1}
+    section{padding:52px 0}
+    .final-cta{padding:40px 20px}
+    .float-cta span{display:none}
+    .float-cta{padding:14px;border-radius:50%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms!important}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a href="#" class="logo">Maftunbek<span> Dev</span></a>
-    <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul>
-  </nav>
 
-  <header class="hero">
-    <div class="badge"><span class="dot"></span>Available for new projects</div>
-    <h1>I build <em>bots, websites & automation</em> that save your business time.</h1>
-    <p class="lead">Telegram bots & Mini Apps, landing pages, channel automation and data scrapers — delivered fast, with clear written updates at every step. No meetings needed.</p>
-    <div class="cta"><a href="https://t.me/maftunbek_dev" class="btn">Start a project</a><a href="#work" class="btn ghost">See my work</a></div>
-  </header>
+<header class="site-header">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a href="#" class="logo">
+        <img src="img/avatar.png" alt="Maftunbek Dev" width="34" height="34">
+        <span><b style="color:var(--ink)">Maftunbek</b> Dev</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#services" data-i18n="nav_services">Services</a></li>
+          <li><a href="#work" data-i18n="nav_work">Live Demos</a></li>
+          <li><a href="#order" data-i18n="nav_order">Estimate</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="ky">KG</button>
+          <button type="button" class="lang-btn" data-lang="kk">KZ</button>
+        </div>
+        <a href="#order" class="btn sm" data-i18n="nav_cta">Order now</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#work" data-i18n="nav_work">Live Demos</a>
+      <a href="#order" data-i18n="nav_order">Estimate</a>
+      <a href="#process" data-i18n="nav_process">Process</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Telegram: @maftunbek_dev →</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <div class="eyebrow mono" data-i18n="hero_eyebrow">TELEGRAM BOTS · MINI APPS · WEBSITES · AUTOMATION</div>
+      <h1 data-i18n="hero_title">Turn Telegram visitors into paying clients — automatically, 24/7.</h1>
+      <p class="hero-lead" data-i18n="hero_lead">I build Telegram shop &amp; booking bots, Mini Apps, high-converting landing pages, and data scrapers. Test 6 live demos right now, get a fixed price in 30 seconds, and launch in 3–7 days.</p>
+      <div class="cta-row">
+        <a href="#order" class="btn" data-i18n="hero_cta1">Calculate price &amp; order</a>
+        <a href="#work" class="btn ghost" data-i18n="hero_cta2">Try 6 live demos</a>
+      </div>
+      <div class="guarantee-note">
+        <span data-i18n="hero_guarantee"><strong>Zero risk:</strong> 50% upfront, 50% after you test the live result. No calls needed — clear written updates &amp; demo videos.</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>6</b><span data-i18n="m_demos">live demos ready to test</span></div>
+        <div class="metric"><b data-i18n="m_days_val">3–7d</b><span data-i18n="m_days">average launch time</span></div>
+        <div class="metric"><b>24/7</b><span data-i18n="m_hosting">server hosting available</span></div>
+      </div>
+    </div>
+
+    <aside class="showcase" aria-label="Interactive demo preview">
+      <div class="showcase-top">
+        <span class="showcase-title mono" data-i18n="sc_title">LIVE DEMO PREVIEW</span>
+        <div class="showcase-tabs" id="scTabs">
+          <button type="button" class="sc-tab active" data-sc="shop" data-i18n="sc_t_shop">Shop Bot</button>
+          <button type="button" class="sc-tab" data-sc="booking" data-i18n="sc_t_booking">Booking</button>
+          <button type="button" class="sc-tab" data-sc="miniapp" data-i18n="sc_t_miniapp">Mini App</button>
+          <button type="button" class="sc-tab" data-sc="landing" data-i18n="sc_t_landing">Landing</button>
+        </div>
+      </div>
+      <div class="sc-stage" id="scStage"></div>
+    </aside>
+  </section>
+
+  <div class="value-strip">
+    <div class="val-item">
+      <div class="val-num mono">01</div>
+      <h3 data-i18n="v1_t">Stop losing leads at night</h3>
+      <p data-i18n="v1_p">Clients see prices, pick a time slot, or place an order in 30 seconds — even while you sleep or work.</p>
+    </div>
+    <div class="val-item">
+      <div class="val-num mono">02</div>
+      <h3 data-i18n="v2_t">Fixed price, no surprises</h3>
+      <p data-i18n="v2_p">Exact scope and deadline agreed before start. Full source code is yours upon delivery.</p>
+    </div>
+    <div class="val-item">
+      <div class="val-num mono">03</div>
+      <h3 data-i18n="v3_t">Turnkey 24/7 hosting</h3>
+      <p data-i18n="v3_p">Don't want to deal with servers? I deploy and keep your bot running 24/7 with monitoring.</p>
+    </div>
+  </div>
 
   <section id="services">
-    <h2>Services</h2>
-    <p class="sub">Fixed prices, clear scope, source code included.</p>
-    <div class="grid">
-      <div class="card"><div class="ico">🤖</div><h3>Telegram bots</h3><p>Shops, bookings, lead collection, payments, admin panel, Google Sheets integration.</p><div class="from">from $150</div></div>
-      <div class="card"><div class="ico">🌐</div><h3>Landing pages</h3><p>Fast, mobile-first one-page sites with booking forms delivered straight to your Telegram.</p><div class="from">from $120</div></div>
-      <div class="card"><div class="ico">📱</div><h3>Telegram Mini Apps</h3><p>A real app-style shop or catalog that opens inside Telegram: photos, categories, cart, one-tap ordering.</p><div class="from">from $300</div></div>
-      <div class="card"><div class="ico">📢</div><h3>Channel auto-posting</h3><p>Scheduled posts, content collected from websites or RSS, auto-formatting — your channel runs itself.</p><div class="from">from $100</div></div>
-      <div class="card"><div class="ico">📊</div><h3>Scraping & Excel automation</h3><p>Collect prices, listings or contacts into Excel / Google Sheets — once or on a daily schedule.</p><div class="from">from $60</div></div>
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="srv_h2">Services &amp; transparent pricing</h2>
+        <p data-i18n="srv_sub">Pick what fits your business — click "Order" to get an instant plan and exact quote in Telegram.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <article class="srv-card featured">
+        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_popular">MOST POPULAR</span><span class="srv-time" data-i18n="t_3_7">3–7 days</span></div>
+        <h3 data-i18n="s1_t">Telegram Bots</h3>
+        <p data-i18n="s1_p">Online shops, appointment booking, lead capture, payments, admin panel &amp; Google Sheets sync.</p>
+        <ul class="srv-list">
+          <li data-i18n="s1_l1">Catalog, cart &amp; instant owner alerts</li>
+          <li data-i18n="s1_l2">Multi-language (UZ / RU / EN / KG / KZ)</li>
+          <li data-i18n="s1_l3">Full source code + optional 24/7 hosting</li>
+        </ul>
+        <div class="srv-foot">
+          <span class="srv-price" data-price="bot">from $150</span>
+          <button type="button" class="srv-order" data-pick="bot" data-i18n="btn_order">Order this →</button>
+        </div>
+      </article>
+
+      <article class="srv-card">
+        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_fast">FAST LAUNCH</span><span class="srv-time" data-i18n="t_2_5">2–5 days</span></div>
+        <h3 data-i18n="s2_t">Landing Pages</h3>
+        <p data-i18n="s2_p">Fast, mobile-first one-page websites built to convert traffic, with forms sent directly to your Telegram.</p>
+        <ul class="srv-list">
+          <li data-i18n="s2_l1">Services, pricing, gallery &amp; reviews</li>
+          <li data-i18n="s2_l2">Instant Telegram lead notifications</li>
+          <li data-i18n="s2_l3">SEO-ready &amp; blazing fast loading</li>
+        </ul>
+        <div class="srv-foot">
+          <span class="srv-price" data-price="landing">from $120</span>
+          <button type="button" class="srv-order" data-pick="landing" data-i18n="btn_order">Order this →</button>
+        </div>
+      </article>
+
+      <article class="srv-card">
+        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_premium">HIGH CONVERSION</span><span class="srv-time" data-i18n="t_5_10">5–10 days</span></div>
+        <h3 data-i18n="s3_t">Telegram Mini Apps</h3>
+        <p data-i18n="s3_p">A real app-style store or catalog inside Telegram: photos, categories, cart and one-tap checkout.</p>
+        <ul class="srv-list">
+          <li data-i18n="s3_l1">Adapts to user's Telegram light/dark theme</li>
+          <li data-i18n="s3_l2">Server-side price validation (tamper-proof)</li>
+          <li data-i18n="s3_l3">Zero app downloads required for clients</li>
+        </ul>
+        <div class="srv-foot">
+          <span class="srv-price" data-price="miniapp">from $300</span>
+          <button type="button" class="srv-order" data-pick="miniapp" data-i18n="btn_order">Order this →</button>
+        </div>
+      </article>
+
+      <article class="srv-card">
+        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_auto">AUTOPILOT</span><span class="srv-time" data-i18n="t_2_4">2–4 days</span></div>
+        <h3 data-i18n="s4_t">Channel Auto-Posting</h3>
+        <p data-i18n="s4_p">Your Telegram channel runs itself: scheduled posts pulled from APIs, websites or RSS with auto-formatting and duplicate protection.</p>
+        <div class="srv-foot">
+          <span class="srv-price" data-price="autopost">from $100</span>
+          <button type="button" class="srv-order" data-pick="autopost" data-i18n="btn_order">Order this →</button>
+        </div>
+      </article>
+
+      <article class="srv-card">
+        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_data">DATA &amp; REPORTS</span><span class="srv-time" data-i18n="t_1_3">1–3 days</span></div>
+        <h3 data-i18n="s5_t">Web Scraping &amp; Excel Automation</h3>
+        <p data-i18n="s5_p">Collect competitor prices, listings, or contacts into styled Excel / Google Sheets reports — one-time or daily on schedule.</p>
+        <div class="srv-foot">
+          <span class="srv-price" data-price="scraper">from $60</span>
+          <button type="button" class="srv-order" data-pick="scraper" data-i18n="btn_order">Order this →</button>
+        </div>
+      </article>
     </div>
   </section>
 
   <section id="work">
-    <h2>Selected work</h2>
-    <p class="sub">Demo projects — open them, try them, check the code.</p>
-    <div class="work">
-      <div class="proj">
-        <div class="thumb" style="background-image:url(img/salon.png)"></div>
-        <div class="body">
-          <h3>Beauty salon landing page</h3>
-          <p>Conversion-focused one-page site: services & prices, gallery, reviews and an online booking form. Fully responsive.</p>
-          <div class="tags"><span>HTML/CSS</span><span>Responsive</span><span>Booking form</span></div>
-          <div class="links"><a href="salon/">Live demo →</a></div>
-        </div>
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="work_h2">6 live demos — test before you order</h2>
+        <p data-i18n="work_sub">Every project below is live right now. Open them, click through, and see the exact quality you will receive.</p>
       </div>
-      <div class="proj">
-        <div class="thumb" style="background-image:url(img/scraper.png)"></div>
-        <div class="body">
-          <h3>Web scraper → Excel report</h3>
-          <p>Collects 1,000 products (price, stock, rating, category) and builds a styled Excel report with a per-category summary.</p>
-          <div class="tags"><span>Python</span><span>BeautifulSoup</span><span>openpyxl</span></div>
-          <div class="links"><a href="scraper/books.xlsx">Sample Excel →</a><a href="https://github.com/maftunbe/maftunbe.github.io/tree/main/scraper">Code →</a></div>
-        </div>
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="f-btn active" data-filter="all" data-i18n="f_all">All (6)</button>
+        <button type="button" class="f-btn" data-filter="bots" data-i18n="f_bots">Telegram Bots</button>
+        <button type="button" class="f-btn" data-filter="web" data-i18n="f_web">Web &amp; Mini App</button>
+        <button type="button" class="f-btn" data-filter="auto" data-i18n="f_auto">Automation</button>
       </div>
-      <div class="proj">
-        <div class="body">
-          <h3>🛍 Shop Telegram bot — live</h3>
-          <p>Catalog, cart, checkout with name / phone / address, order history and instant order notifications to the owner. English, Russian and Uzbek.</p>
-          <div class="tags"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>3 languages</span></div>
-          <div class="links"><a href="https://t.me/MaftunbekShopBot">Try it in Telegram →</a></div>
+    </div>
+
+    <div class="work-grid">
+      <article class="proj" data-cat="bots">
+        <div class="thumb" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-top"><strong>@MaftunbekShopBot</strong><span class="live-tag">● LIVE</span></div>
+            <div class="mock-row"><b>🛍 Cart (2 items)</b><span>EN · RU · UZ</span></div>
+            <div class="mock-row"><span>Classic Hoodie × 1</span><b>$39.00</b></div>
+            <div class="mock-row"><span>Canvas Tote × 1</span><b>$14.00</b></div>
+            <div class="mock-btn">Checkout → Instant owner notification</div>
+          </div>
         </div>
-      </div>
-      <div class="proj">
-        <div class="body">
-          <h3>📅 Booking Telegram bot — live</h3>
-          <p>Service → specialist → date → free time slot. Taken slots disappear automatically, clients can cancel, the owner is notified instantly.</p>
-          <div class="tags"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>3 languages</span></div>
-          <div class="links"><a href="https://t.me/MaftunbekBookingBot">Try it in Telegram →</a></div>
+        <div class="proj-body">
+          <h3 data-i18n="p1_t">Shop Telegram bot</h3>
+          <p data-i18n="p1_p">Catalog, cart, checkout with name / phone / address, order history and instant order notifications to the owner in 3 languages.</p>
+          <div class="tags"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>EN/RU/UZ</span></div>
+          <div class="proj-links">
+            <div class="proj-links-left"><a href="https://t.me/MaftunbekShopBot" target="_blank" rel="noopener noreferrer" data-i18n="l_tg">Try in Telegram →</a></div>
+            <button type="button" class="proj-order" data-pick="bot" data-i18n="l_similar">Order similar</button>
+          </div>
         </div>
-      </div>
-      <div class="proj">
-        <div class="body">
-          <h3>📱 Telegram Mini App shop — live</h3>
-          <p>App-style coffee shop inside Telegram: categories, photos, quantity controls, native Order button, adapts to the user's Telegram theme. Server-side price check.</p>
+      </article>
+
+      <article class="proj" data-cat="bots">
+        <div class="thumb" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-top"><strong>@MaftunbekBookingBot</strong><span class="live-tag">● LIVE</span></div>
+            <div class="mock-row"><b>Service: Haircut &amp; styling</b><span>EN · RU · UZ</span></div>
+            <div class="mock-slots">
+              <div class="slot taken">10:00</div>
+              <div class="slot pick">11:30</div>
+              <div class="slot">13:00</div>
+              <div class="slot taken">15:00</div>
+            </div>
+            <div class="mock-btn">Taken slots hide automatically</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <h3 data-i18n="p2_t">Booking Telegram bot</h3>
+          <p data-i18n="p2_p">Service → specialist → date → free time slot. Taken slots disappear automatically, clients can cancel, and the owner is notified instantly.</p>
+          <div class="tags"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>EN/RU/UZ</span></div>
+          <div class="proj-links">
+            <div class="proj-links-left"><a href="https://t.me/MaftunbekBookingBot" target="_blank" rel="noopener noreferrer" data-i18n="l_tg">Try in Telegram →</a></div>
+            <button type="button" class="proj-order" data-pick="bot" data-i18n="l_similar">Order similar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="web">
+        <div class="thumb" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-top"><strong>Demo Coffee Mini App</strong><span class="live-tag">● LIVE</span></div>
+            <div class="mini-grid">
+              <div class="mini-item"><div class="m-ico">☕</div><div class="m-name">Cappuccino</div><div class="m-price">$3.50</div></div>
+              <div class="mini-item"><div class="m-ico">🥐</div><div class="m-name">Croissant</div><div class="m-price">$2.50</div></div>
+              <div class="mini-item"><div class="m-ico">🍰</div><div class="m-name">Cheesecake</div><div class="m-price">$4.50</div></div>
+            </div>
+            <div class="mock-btn">Order · 3 items · $10.50 (server-verified)</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <h3 data-i18n="p3_t">Telegram Mini App shop</h3>
+          <p data-i18n="p3_p">App-style coffee shop inside Telegram: categories, photos, quantity controls, native Order button and automatic theme matching with server-side price checks.</p>
           <div class="tags"><span>Telegram WebApp</span><span>JavaScript</span><span>aiogram 3</span></div>
-          <div class="links"><a href="https://t.me/MaftunbekAIBot">Try it in Telegram →</a><a href="miniapp/">Web preview →</a></div>
+          <div class="proj-links">
+            <div class="proj-links-left">
+              <a href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer" data-i18n="l_tg">Try in Telegram →</a>
+              <a href="miniapp/" data-i18n="l_web">Web preview →</a>
+            </div>
+            <button type="button" class="proj-order" data-pick="miniapp" data-i18n="l_similar">Order similar</button>
+          </div>
         </div>
-      </div>
-      <div class="proj">
-        <div class="body">
-          <h3>📢 Channel auto-posting — live</h3>
-          <p>A channel that runs itself: daily official currency rates (Central Bank API) and top tech stories 3× a day — scheduled, formatted, no duplicates.</p>
+      </article>
+
+      <article class="proj" data-cat="web">
+        <div class="thumb">
+          <img src="img/salon.png" alt="Lumière Studio beauty salon landing page preview" loading="lazy" width="1265" height="720">
+        </div>
+        <div class="proj-body">
+          <h3 data-i18n="p4_t">Beauty salon landing page</h3>
+          <p data-i18n="p4_p">Conversion-focused one-page site: services &amp; prices, gallery, reviews and an online booking form. Fully responsive.</p>
+          <div class="tags"><span>HTML/CSS</span><span>Responsive</span><span>Booking form</span></div>
+          <div class="proj-links">
+            <div class="proj-links-left"><a href="salon/" data-i18n="l_demo">Live demo →</a></div>
+            <button type="button" class="proj-order" data-pick="landing" data-i18n="l_similar">Order similar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="auto">
+        <div class="thumb" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-top"><strong>@maftunbek_demo</strong><span class="live-tag">● LIVE</span></div>
+            <div class="mock-row"><b>09:05 · Currency rates</b><span>Central Bank API</span></div>
+            <div class="mock-row"><b>11:00 / 15:00 / 19:00</b><span>Top tech stories</span></div>
+            <div class="mock-btn">Scheduled · Formatted · Duplicate-free</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <h3 data-i18n="p5_t">Channel auto-posting</h3>
+          <p data-i18n="p5_p">A Telegram channel that runs itself: daily official currency rates (Central Bank API) and top tech stories 3× a day with duplicate tracking in SQLite.</p>
           <div class="tags"><span>Python</span><span>Scheduler</span><span>APIs</span><span>SQLite</span></div>
-          <div class="links"><a href="https://t.me/maftunbek_demo">See the channel →</a></div>
+          <div class="proj-links">
+            <div class="proj-links-left"><a href="https://t.me/maftunbek_demo" target="_blank" rel="noopener noreferrer" data-i18n="l_channel">See channel →</a></div>
+            <button type="button" class="proj-order" data-pick="autopost" data-i18n="l_similar">Order similar</button>
+          </div>
         </div>
+      </article>
+
+      <article class="proj" data-cat="auto">
+        <div class="thumb sheet-wrap">
+          <img src="img/scraper.png" alt="Excel spreadsheet report generated by Python web scraper showing 1,000 books" loading="lazy" width="1280" height="486">
+          <div class="sheet-bar">
+            <span>Sheets: Books · Summary</span>
+            <span>1,000 rows · Auto-filter</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <h3 data-i18n="p6_t">Web scraper → Excel report</h3>
+          <p data-i18n="p6_p">Collects 1,000 products (price, stock, rating, category) and builds a styled Excel report with a per-category summary sheet.</p>
+          <div class="tags"><span>Python</span><span>BeautifulSoup</span><span>openpyxl</span></div>
+          <div class="proj-links">
+            <div class="proj-links-left">
+              <a href="scraper/books.xlsx" download data-i18n="l_excel">Sample Excel →</a>
+              <a href="https://github.com/maftunbe/maftunbe.github.io/tree/main/scraper" target="_blank" rel="noopener noreferrer" data-i18n="l_code">Code →</a>
+            </div>
+            <button type="button" class="proj-order" data-pick="scraper" data-i18n="l_similar">Order similar</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="ord_h2">Get your exact plan &amp; price in 30 seconds</h2>
+        <p data-i18n="ord_sub">Select what you need — your brief is generated automatically so you can send it in one tap on Telegram.</p>
+      </div>
+    </div>
+
+    <div class="builder-box">
+      <div>
+        <div class="b-label" data-i18n="ord_step1">1. What do you want to build?</div>
+        <div class="b-options" id="serviceOpts">
+          <button type="button" class="opt-btn selected" data-srv="bot" data-i18n="s1_t">Telegram Bots</button>
+          <button type="button" class="opt-btn" data-srv="landing" data-i18n="s2_t">Landing Pages</button>
+          <button type="button" class="opt-btn" data-srv="miniapp" data-i18n="s3_t">Telegram Mini Apps</button>
+          <button type="button" class="opt-btn" data-srv="autopost" data-i18n="s4_t">Channel Auto-Posting</button>
+          <button type="button" class="opt-btn" data-srv="scraper" data-i18n="s5_t">Web Scraping &amp; Excel Automation</button>
+        </div>
+
+        <div class="b-label" data-i18n="ord_step2">2. Helpful extras (optional)</div>
+        <div class="b-options" id="addonOpts">
+          <button type="button" class="opt-btn" data-addon="hosting" data-i18n="add_hosting">24/7 Server Hosting</button>
+          <button type="button" class="opt-btn" data-addon="payments" data-i18n="add_payments">Online Payments</button>
+          <button type="button" class="opt-btn" data-addon="multilang" data-i18n="add_multilang">Multi-language</button>
+          <button type="button" class="opt-btn" data-addon="sheets" data-i18n="add_sheets">Google Sheets / Admin</button>
+        </div>
+
+        <div class="b-label" data-i18n="ord_step3">3. Short note about your business (optional)</div>
+        <textarea id="briefNote" class="b-note" data-i18n-placeholder="ord_placeholder" placeholder="Example: Clothing store in Tashkent, need a shop bot with catalog, cart and Click/Payme..."></textarea>
+      </div>
+
+      <div class="summary-card">
+        <div class="b-label" style="margin-bottom:0" data-i18n="sum_title">ESTIMATED STARTING PRICE</div>
+        <div class="sum-price" id="sumPrice">from $150</div>
+        <div class="sum-meta">
+          <div><span data-i18n="sum_service">Service</span><b id="sumService">Telegram Bots</b></div>
+          <div><span data-i18n="sum_time">Delivery</span><b id="sumTime">3–7 days</b></div>
+          <div><span data-i18n="sum_pay">Payment</span><b data-i18n="sum_pay_val">50% start / 50% launch</b></div>
+        </div>
+        <a id="sendBriefBtn" class="btn" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" style="width:100%" data-i18n="sum_btn">Send brief on Telegram →</a>
+        <p class="sum-hint" data-i18n="sum_hint">Opens @maftunbek_dev with your pre-filled message. Free consultation — no obligation.</p>
       </div>
     </div>
   </section>
 
   <section id="process">
-    <h2>How we work</h2>
-    <p class="sub">Simple, transparent, fully written — you can follow everything from your phone.</p>
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="proc_h2">How we work</h2>
+        <p data-i18n="proc_sub">Simple, transparent and fully written — follow every milestone right from your phone.</p>
+      </div>
+    </div>
     <div class="steps">
-      <div class="card"><h3>Brief</h3><p>Tell me what you need in a message. I reply with scope, price and deadline.</p></div>
-      <div class="card"><h3>50% deposit</h3><p>Work starts. You get progress screenshots and short demo videos.</p></div>
-      <div class="card"><h3>Review</h3><p>You test the result. Revisions are included.</p></div>
-      <div class="card"><h3>Launch</h3><p>Final 50%, source code handed over. Optional hosting & support.</p></div>
+      <div class="step-card"><h3 data-i18n="st1_t">Brief &amp; fixed quote</h3><p data-i18n="st1_p">Tell me what you need in a message. I reply within a few hours with scope, fixed price and deadline.</p></div>
+      <div class="step-card"><h3 data-i18n="st2_t">50% deposit</h3><p data-i18n="st2_p">Development starts. You get regular screenshots and short demo videos as features come together.</p></div>
+      <div class="step-card"><h3 data-i18n="st3_t">Live testing</h3><p data-i18n="st3_p">You test the working bot or website yourself. Agreed revisions are included before launch.</p></div>
+      <div class="step-card"><h3 data-i18n="st4_t">Launch &amp; handover</h3><p data-i18n="st4_p">Final 50%, full source code handed over. Optional 24/7 hosting &amp; ongoing support.</p></div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="contact">
-      <h2>Have a project in mind?</h2>
-      <p>Send a short description — I usually reply within a few hours with a clear plan and a fixed price.</p>
-      <div class="cta" style="justify-content:center"><a class="btn" href="https://t.me/maftunbek_dev">✈️ Message me on Telegram</a><a class="btn ghost" href="https://github.com/maftunbe">GitHub</a></div>
+  <section id="faq">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="faq_h2">Frequently asked questions</h2>
+        <p data-i18n="faq_sub">Clear answers before we start.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary data-i18n="q1">How can I pay?</summary>
+        <p data-i18n="a1">50% upfront to start, 50% after you test the finished result. Accepted: Uzcard / Humo, Click / Payme, and international Visa cards.</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="q2">Do we need voice or video calls?</summary>
+        <p data-i18n="a2">No calls needed — all communication is written in Telegram (EN, UZ, RU, KG, KZ), supported by screenshots and short demo videos so everything stays documented.</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="q3">Who hosts the bot after launch?</summary>
+        <p data-i18n="a3">You receive full source code and can run it on your own server, or I can host and maintain it 24/7 on my server for a small monthly fee.</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="q4">What if I need changes later?</summary>
+        <p data-i18n="a4">Revisions within the agreed scope are included before launch. After launch, I stay available on Telegram for updates and new features.</p>
+      </details>
     </div>
   </section>
 
-  <footer>© Maftunbek Dev · <a href="https://t.me/maftunbek_dev">@maftunbek_dev</a> · Telegram bots · Mini Apps · Websites · Automation</footer>
-</div>
+  <section id="contact" style="padding-top:24px">
+    <div class="final-cta">
+      <h2 data-i18n="cta_h2">Ready to automate your business?</h2>
+      <p data-i18n="cta_p">Send a short message in English, Uzbek, Russian, Kyrgyz or Kazakh — I'll reply with a clear plan and fixed price.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="cta_btn1">Message @maftunbek_dev</a>
+        <a class="btn ghost" href="https://github.com/maftunbe" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© <span id="year">2026</span> Maftunbek Dev · <span data-i18n="foot_tag">Telegram Bots · Mini Apps · Websites · Automation</span></span>
+    <div class="foot-links">
+      <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a>
+      <a href="https://github.com/maftunbe" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-cta" href="#order" aria-label="Order project">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.8 15.6 9.6 19c.4 0 .6-.2.8-.4l1.9-1.8 4 2.9c.7.4 1.3.2 1.5-.7l2.7-12.6c.3-1.1-.4-1.6-1.1-1.3L3.6 10.9c-1.1.4-1 1-.2 1.3l4 1.2 9.3-5.9c.4-.3.8-.1.5.2z"/></svg>
+  <span data-i18n="float_btn">Order now</span>
+</a>
+
+<script>
+const PRICES = {
+  en: { bot:"from $150", landing:"from $120", miniapp:"from $300", autopost:"from $100", scraper:"from $60" },
+  uz: { bot:"800 000 so'mdan", landing:"1 000 000 so'mdan", miniapp:"3 000 000 so'mdan", autopost:"1 000 000 so'mdan", scraper:"500 000 so'mdan" },
+  ru: { bot:"от 5 000 ₽", landing:"от 7 000 ₽", miniapp:"от 25 000 ₽", autopost:"от 8 000 ₽", scraper:"от 3 000 ₽" },
+  ky: { bot:"$150 баштап", landing:"$120 баштап", miniapp:"$300 баштап", autopost:"$100 баштап", scraper:"$60 баштап" },
+  kk: { bot:"$150 бастап", landing:"$120 бастап", miniapp:"$300 бастап", autopost:"$100 бастап", scraper:"$60 бастап" }
+};
+
+const TIMES = {
+  en: { bot:"3–7 days", landing:"2–5 days", miniapp:"5–10 days", autopost:"2–4 days", scraper:"1–3 days" },
+  uz: { bot:"3–7 kun", landing:"2–5 kun", miniapp:"5–10 kun", autopost:"2–4 kun", scraper:"1–3 kun" },
+  ru: { bot:"3–7 дней", landing:"2–5 дней", miniapp:"5–10 дней", autopost:"2–4 дня", scraper:"1–3 дня" },
+  ky: { bot:"3–7 күн", landing:"2–5 күн", miniapp:"5–10 күн", autopost:"2–4 күн", scraper:"1–3 күн" },
+  kk: { bot:"3–7 күн", landing:"2–5 күн", miniapp:"5–10 күн", autopost:"2–4 күн", scraper:"1–3 күн" }
+};
+
+const I18N = {
+  en: {
+    title:"Maftunbek Dev — Telegram Bots, Mini Apps, Websites & Automation",
+    nav_services:"Services", nav_work:"Live Demos", nav_order:"Estimate", nav_process:"Process", nav_faq:"FAQ", nav_cta:"Order now",
+    hero_eyebrow:"TELEGRAM BOTS · MINI APPS · WEBSITES · AUTOMATION",
+    hero_title:"Turn Telegram visitors into paying clients — automatically, 24/7.",
+    hero_lead:"I build Telegram shop & booking bots, Mini Apps, high-converting landing pages, and data scrapers. Test 6 live demos right now, get a fixed price in 30 seconds, and launch in 3–7 days.",
+    hero_cta1:"Calculate price & order", hero_cta2:"Try 6 live demos",
+    hero_guarantee:"<strong>Zero risk:</strong> 50% upfront, 50% after you test the live result. No calls needed — clear written updates & demo videos.",
+    m_demos:"live demos ready to test", m_days_val:"3–7d", m_days:"average launch time", m_hosting:"server hosting available",
+    sc_title:"LIVE DEMO PREVIEW", sc_t_shop:"Shop Bot", sc_t_booking:"Booking", sc_t_miniapp:"Mini App", sc_t_landing:"Landing",
+    sc_try:"Open live demo →", sc_order:"Order similar",
+    v1_t:"Stop losing leads at night", v1_p:"Clients see prices, pick a time slot, or place an order in 30 seconds — even while you sleep or work.",
+    v2_t:"Fixed price, no surprises", v2_p:"Exact scope and deadline agreed before start. Full source code is yours upon delivery.",
+    v3_t:"Turnkey 24/7 hosting", v3_p:"Don't want to deal with servers? I deploy and keep your bot running 24/7 with monitoring.",
+    srv_h2:"Services & transparent pricing", srv_sub:"Pick what fits your business — click \"Order\" to get an instant plan and exact quote in Telegram.",
+    badge_popular:"MOST POPULAR", badge_fast:"FAST LAUNCH", badge_premium:"HIGH CONVERSION", badge_auto:"AUTOPILOT", badge_data:"DATA & REPORTS",
+    t_3_7:"3–7 days", t_2_5:"2–5 days", t_5_10:"5–10 days", t_2_4:"2–4 days", t_1_3:"1–3 days",
+    s1_t:"Telegram Bots", s1_p:"Online shops, appointment booking, lead capture, payments, admin panel & Google Sheets sync.",
+    s1_l1:"Catalog, cart & instant owner alerts", s1_l2:"Multi-language (UZ / RU / EN / KG / KZ)", s1_l3:"Full source code + optional 24/7 hosting",
+    s2_t:"Landing Pages", s2_p:"Fast, mobile-first one-page websites built to convert traffic, with forms sent directly to your Telegram.",
+    s2_l1:"Services, pricing, gallery & reviews", s2_l2:"Instant Telegram lead notifications", s2_l3:"SEO-ready & blazing fast loading",
+    s3_t:"Telegram Mini Apps", s3_p:"A real app-style store or catalog inside Telegram: photos, categories, cart and one-tap checkout.",
+    s3_l1:"Adapts to user's Telegram light/dark theme", s3_l2:"Server-side price validation (tamper-proof)", s3_l3:"Zero app downloads required for clients",
+    s4_t:"Channel Auto-Posting", s4_p:"Your Telegram channel runs itself: scheduled posts pulled from APIs, websites or RSS with auto-formatting and duplicate protection.",
+    s5_t:"Web Scraping & Excel Automation", s5_p:"Collect competitor prices, listings, or contacts into styled Excel / Google Sheets reports — one-time or daily on schedule.",
+    btn_order:"Order this →",
+    work_h2:"6 live demos — test before you order", work_sub:"Every project below is live right now. Open them, click through, and see the exact quality you will receive.",
+    f_all:"All (6)", f_bots:"Telegram Bots", f_web:"Web & Mini App", f_auto:"Automation",
+    p1_t:"Shop Telegram bot", p1_p:"Catalog, cart, checkout with name / phone / address, order history and instant order notifications to the owner in 3 languages.",
+    p2_t:"Booking Telegram bot", p2_p:"Service → specialist → date → free time slot. Taken slots disappear automatically, clients can cancel, and the owner is notified instantly.",
+    p3_t:"Telegram Mini App shop", p3_p:"App-style coffee shop inside Telegram: categories, photos, quantity controls, native Order button and automatic theme matching with server-side price checks.",
+    p4_t:"Beauty salon landing page", p4_p:"Conversion-focused one-page site: services & prices, gallery, reviews and an online booking form. Fully responsive.",
+    p5_t:"Channel auto-posting", p5_p:"A Telegram channel that runs itself: daily official currency rates (Central Bank API) and top tech stories 3× a day with duplicate tracking in SQLite.",
+    p6_t:"Web scraper → Excel report", p6_p:"Collects 1,000 products (price, stock, rating, category) and builds a styled Excel report with a per-category summary sheet.",
+    l_tg:"Try in Telegram →", l_web:"Web preview →", l_demo:"Live demo →", l_channel:"See channel →", l_excel:"Sample Excel →", l_code:"Code →", l_similar:"Order similar",
+    ord_h2:"Get your exact plan & price in 30 seconds", ord_sub:"Select what you need — your brief is generated automatically so you can send it in one tap on Telegram.",
+    ord_step1:"1. What do you want to build?", ord_step2:"2. Helpful extras (optional)", ord_step3:"3. Short note about your business (optional)",
+    add_hosting:"24/7 Server Hosting", add_payments:"Online Payments", add_multilang:"Multi-language", add_sheets:"Google Sheets / Admin",
+    ord_placeholder:"Example: Online shop, need a Telegram bot with catalog, cart and order notifications...",
+    sum_title:"ESTIMATED STARTING PRICE", sum_service:"Service", sum_time:"Delivery", sum_pay:"Payment", sum_pay_val:"50% start / 50% launch",
+    sum_btn:"Send brief on Telegram →", sum_hint:"Opens @maftunbek_dev with your pre-filled message. Free consultation — no obligation.",
+    proc_h2:"How we work", proc_sub:"Simple, transparent and fully written — follow every milestone right from your phone.",
+    st1_t:"Brief & fixed quote", st1_p:"Tell me what you need in a message. I reply within a few hours with scope, fixed price and deadline.",
+    st2_t:"50% deposit", st2_p:"Development starts. You get regular screenshots and short demo videos as features come together.",
+    st3_t:"Live testing", st3_p:"You test the working bot or website yourself. Agreed revisions are included before launch.",
+    st4_t:"Launch & handover", st4_p:"Final 50%, full source code handed over. Optional 24/7 hosting & ongoing support.",
+    faq_h2:"Frequently asked questions", faq_sub:"Clear answers before we start.",
+    q1:"How can I pay?", a1:"50% upfront to start, 50% after you test the finished result. Accepted: Uzcard / Humo, Click / Payme, and international Visa cards.",
+    q2:"Do we need voice or video calls?", a2:"No calls needed — all communication is written in Telegram (EN, UZ, RU, KG, KZ), supported by screenshots and short demo videos so everything stays documented.",
+    q3:"Who hosts the bot after launch?", a3:"You receive full source code and can run it on your own server, or I can host and maintain it 24/7 on my server for a small monthly fee.",
+    q4:"What if I need changes later?", a4:"Revisions within the agreed scope are included before launch. After launch, I stay available on Telegram for updates and new features.",
+    cta_h2:"Ready to automate your business?", cta_p:"Send a short message in English, Uzbek, Russian, Kyrgyz or Kazakh — I'll reply with a clear plan and fixed price.",
+    cta_btn1:"Message @maftunbek_dev", foot_tag:"Telegram Bots · Mini Apps · Websites · Automation", float_btn:"Order now",
+    brief_prefix:"Hi! I'd like to order:", brief_addons:"Extras:", brief_note:"Details:"
+  },
+  uz: {
+    title:"Maftunbek Dev — Telegram botlar, Mini App, saytlar va avtomatlashtirish",
+    nav_services:"Xizmatlar", nav_work:"Jonli demolar", nav_order:"Hisoblash", nav_process:"Jarayon", nav_faq:"Savollar", nav_cta:"Buyurtma berish",
+    hero_eyebrow:"TELEGRAM BOTLAR · MINI APP · SAYTLAR · AVTOMATLASHTIRISH",
+    hero_title:"Telegram mijozlaringizni 24/7 avtomatik buyurtmaga aylantiring.",
+    hero_lead:"Biznesingiz uchun do'kon va yozilish botlari, Telegram Mini App, sotuvchi landing saytlar hamda parserlar yasab beraman. Hoziroq 6 ta jonli demoni sinab ko'ring va 30 soniyada narxni biling.",
+    hero_cta1:"Narxni hisoblash va buyurtma", hero_cta2:"6 ta jonli demoni ko'rish",
+    hero_guarantee:"<strong>Xavfsiz to'lov:</strong> 50% boshida, 50% tayyor ishni tekshirganingizdan keyin. Qo'ng'iroqlarsiz — aniq yozma hisobot va demo videolar.",
+    m_demos:"jonli demo hoziroq sinash uchun", m_days_val:"3–7 kun", m_days:"o'rtacha tayyorlash muddati", m_hosting:"serverda 24/7 ishlab turadi",
+    sc_title:"JONLI DEMO KO'RINISHI", sc_t_shop:"Do'kon bot", sc_t_booking:"Yozilish", sc_t_miniapp:"Mini App", sc_t_landing:"Sayt",
+    sc_try:"Jonli demoni ochish →", sc_order:"Shunga o'xshash buyurtma",
+    v1_t:"Tunda ham mijoz yo'qotmang", v1_p:"Mijoz 30 soniyada narxni ko'radi, vaqt tanlaydi yoki buyurtma beradi — siz band bo'lganingizda ham.",
+    v2_t:"Aniq narx, yashirin to'lovsiz", v2_p:"Ish boshlanishidan oldin hajm, narx va muddat kelishiladi. Barcha kod to'liq sizga topshiriladi.",
+    v3_t:"24/7 tayyor server xostingi", v3_p:"Server bilan ovora bo'lishingiz shart emas — botingizni o'z serverimda 24/7 uzluksiz ishlatib beraman.",
+    srv_h2:"Xizmatlar va aniq narxlar", srv_sub:"Biznesingizga mosini tanlang — «Buyurtma» tugmasini bosing va Telegramda tayyor reja oling.",
+    badge_popular:"ENG OMMABOP", badge_fast:"TEZ ISHGA TUSHIRISH", badge_premium:"YUQORI SOTUV", badge_auto:"AVTOPILOT", badge_data:"MA'LUMOT VA EXCEL",
+    t_3_7:"3–7 kun", t_2_5:"2–5 kun", t_5_10:"5–10 kun", t_2_4:"2–4 kun", t_1_3:"1–3 kun",
+    s1_t:"Telegram botlar", s1_p:"Do'kon, onlayn yozilish, ariza qabul qilish, Click/Payme to'lov, admin panel va Google Sheets integratsiya.",
+    s1_l1:"Katalog, savat va adminga darhol xabar", s1_l2:"Ko'p tilli (UZ / RU / EN / KG / KZ)", s1_l3:"To'liq kod + 24/7 server imkoniyati",
+    s2_t:"Landing saytlar", s2_p:"Tez ochiladigan, telefonga mos 1 sahifali sayt — barcha arizalar to'g'ridan-to'g'ri Telegramingizga tushadi.",
+    s2_l1:"Xizmatlar, narxlar, galereya va sharhlar", s2_l2:"Arizalar darhol Telegramga keladi", s2_l3:"SEO va yuqori tezlikka moslangan",
+    s3_t:"Telegram Mini App", s3_p:"Telegram ichida ilova kabi ochiladigan zamonaviy do'kon: rasmlar, bo'limlar, savat va bir bosishda buyurtma.",
+    s3_l1:"Telegram yorug'/tungi mavzusiga moslashadi", s3_l2:"Narxlar serverda tekshiriladi (xavfsiz)", s3_l3:"Mijoz hech qanday ilova yuklamaydi",
+    s4_t:"Kanal avto-posting", s4_p:"Kanalingiz o'zi ishlaydi: API, sayt yoki RSS dan kontent olib, jadval bo'yicha chiroyli formatda dublikatsiz joylaydi.",
+    s5_t:"Parser va Excel avtomatlashtirish", s5_p:"Raqobatchi narxlari, e'lonlar yoki kontaktlarni tayyor Excel / Google Sheets jadvaliga yig'ib beradi.",
+    btn_order:"Buyurtma berish →",
+    work_h2:"6 ta jonli demo — buyurtmadan oldin sinab ko'ring", work_sub:"Quyidagi barcha loyihalar hozir ishlab turibdi. Ochib ko'ring va sifatiga o'zingiz ishonch hosil qiling.",
+    f_all:"Hammasi (6)", f_bots:"Telegram botlar", f_web:"Sayt va Mini App", f_auto:"Avtomatlashtirish",
+    p1_t:"Do'kon Telegram bot", p1_p:"Katalog, savat, ism/telefon/manzil bilan buyurtma, buyurtmalar tarixi va egasiga darhol bildirishnoma (3 tilda).",
+    p2_t:"Yozilish Telegram bot", p2_p:"Xizmat → usta → sana → bo'sh vaqt. Band qilingan vaqtlar avtomatik yopiladi, bekor qilish va adminga xabar bor.",
+    p3_t:"Telegram Mini App do'kon", p3_p:"Telegram ichidagi qahvaxona ilovasi: bo'limlar, rasmlar, miqdor tugmalari, Telegram tugmasi va serverda narx tekshiruvi.",
+    p4_t:"Go'zallik saloni landing sayti", p4_p:"Sotuvga yo'naltirilgan 1 sahifali sayt: xizmat va narxlar, galereya, sharhlar hamda onlayn yozilish formasi.",
+    p5_t:"Kanal avto-posting", p5_p:"O'zi ishlaydigan kanal: har kuni Markaziy bank valyuta kurslari va kuniga 3 marta texnologiya yangiliklari (dublikatsiz).",
+    p6_t:"Parser → Excel hisobot", p6_p:"1 000 ta mahsulotni (narx, qoldiq, reyting, toifa) yig'ib, toifalar bo'yicha jamlangan chiroyli Excel hisobot tuzadi.",
+    l_tg:"Telegramda sinash →", l_web:"Veb ko'rinish →", l_demo:"Jonli demo →", l_channel:"Kanalni ko'rish →", l_excel:"Excel namuna →", l_code:"Kod →", l_similar:"Shunday buyurtma",
+    ord_h2:"30 soniyada aniq reja va narx oling", ord_sub:"Kerakli xizmatni tanlang — Telegramga yuborish uchun tayyor xabar avtomatik tuziladi.",
+    ord_step1:"1. Nima yasatmoqchisiz?", ord_step2:"2. Qo'shimcha imkoniyatlar (ixtiyoriy)", ord_step3:"3. Biznesingiz haqida qisqacha (ixtiyoriy)",
+    add_hosting:"24/7 Server xostingi", add_payments:"Onlayn to'lov (Click/Payme)", add_multilang:"Ko'p tilli interfeys", add_sheets:"Google Sheets / Admin panel",
+    ord_placeholder:"Masalan: Kiyim do'koni, katalog, savat va buyurtma qabul qiladigan bot kerak...",
+    sum_title:"TAXMINIY BOSHLANG'ICH NARX", sum_service:"Xizmat", sum_time:"Muddat", sum_pay:"To'lov", sum_pay_val:"50% boshida / 50% topshirganda",
+    sum_btn:"Telegramga yuborish →", sum_hint:"@maftunbek_dev oynasi tayyor matn bilan ochiladi. Maslahat bepul.",
+    proc_h2:"Ishlash tartibi", proc_sub:"Oddiy, shaffof va to'liq yozma — barcha bosqichlarni telefondan kuzatasiz.",
+    st1_t:"Vazifa va aniq narx", st1_p:"Nima kerakligini yozing. Bir necha soat ichida aniq reja, narx va muddatni aytaman.",
+    st2_t:"50% oldindan to'lov", st2_p:"Ish boshlanadi. Jarayon davomida skrinshot va qisqa demo videolar yuborib turaman.",
+    st3_t:"Jonli tekshiruv", st3_p:"Tayyor bot yoki saytni o'zingiz sinab ko'rasiz. Kelishilgan tuzatishlar kiritiladi.",
+    st4_t:"Topshirish va ishga tushirish", st4_p:"Qolgan 50% to'lov, barcha kod topshiriladi. Istasangiz 24/7 serverda o'zim ushlab turaman.",
+    faq_h2:"Ko'p beriladigan savollar", faq_sub:"Boshlashdan oldin barcha muhim javoblar.",
+    q1:"To'lov qanday amalga oshiriladi?", a1:"50% ish boshida, 50% tayyor natijani tekshirganingizdan keyin. Uzcard / Humo, Click / Payme va xalqaro Visa kartalari qabul qilinadi.",
+    q2:"Ovozli yoki video qo'ng'iroq shartmi?", a2:"Yo'q, barcha muloqot Telegramda yozma tarzda olib boriladi (UZ, RU, EN, KG, KZ), skrinshot va qisqa demo videolar bilan.",
+    q3:"Botni serverda kim ushlab turadi?", a3:"To'liq kod sizga beriladi — o'z serveringizga qo'yishingiz yoki kichik oylik to'lov evaziga mening serverimda 24/7 ishlatishingiz mumkin.",
+    q4:"Keyinroq o'zgartirish kerak bo'lsa-chi?", a4:"Kelishilgan hajmdagi tuzatishlar topshirishdan oldin bepul. Ishga tushgandan keyin ham yangilash va qo'llab-quvvatlash uchun aloqadaman.",
+    cta_h2:"Biznesingizni avtomatlashtirishga tayyormisiz?", cta_p:"O'zbek, rus, ingliz, qirg'iz yoki qozoq tilida qisqacha yozing — aniq reja va narx bilan javob beraman.",
+    cta_btn1:"@maftunbek_dev ga yozish", foot_tag:"Telegram botlar · Mini App · Saytlar · Avtomatlashtirish", float_btn:"Buyurtma berish",
+    brief_prefix:"Assalomu alaykum! Buyurtma bermoqchiman:", brief_addons:"Qo'shimcha:", brief_note:"Izoh:"
+  },
+  ru: {
+    title:"Maftunbek Dev — Telegram-боты, Mini App, сайты и автоматизация",
+    nav_services:"Услуги", nav_work:"Живые демо", nav_order:"Расчёт", nav_process:"Этапы", nav_faq:"Вопросы", nav_cta:"Заказать",
+    hero_eyebrow:"TELEGRAM-БОТЫ · MINI APP · САЙТЫ · АВТОМАТИЗАЦИЯ",
+    hero_title:"Превратите аудиторию Telegram в стабильные заявки — 24/7 на автопилоте.",
+    hero_lead:"Разрабатываю боты-магазины и онлайн-запись, Telegram Mini App, продающие лендинги и парсеры. Попробуйте 6 живых демо прямо сейчас и получите расчёт за 30 секунд.",
+    hero_cta1:"Рассчитать и заказать", hero_cta2:"Попробовать 6 демо",
+    hero_guarantee:"<strong>Без рисков:</strong> 50% предоплата, 50% после проверки готовой работы. Без созвонов — чёткая переписка и видео-демо этапов.",
+    m_demos:"живых демо можно проверить сейчас", m_days_val:"3–7 дн", m_days:"средний срок запуска", m_hosting:"хостинг и поддержка 24/7",
+    sc_title:"ИНТЕРАКТИВНОЕ ДЕМО", sc_t_shop:"Магазин", sc_t_booking:"Запись", sc_t_miniapp:"Mini App", sc_t_landing:"Лендинг",
+    sc_try:"Открыть демо →", sc_order:"Заказать похожий",
+    v1_t:"Не теряйте клиентов ночью", v1_p:"Клиент видит цены, выбирает слот или оформляет заказ за 30 секунд — даже пока вы заняты или спите.",
+    v2_t:"Фиксированная цена", v2_p:"Точный объём и сроки фиксируем до старта. Исходный код полностью передаётся вам.",
+    v3_t:"Запуск под ключ 24/7", v3_p:"Не хотите разбираться с серверами? Размещу бота на своём сервере и обеспечу стабильную работу 24/7.",
+    srv_h2:"Услуги и прозрачные цены", srv_sub:"Выберите решение под ваш бизнес — нажмите «Заказать», чтобы сразу получить план и точную стоимость в Telegram.",
+    badge_popular:"ПОПУЛЯРНОЕ", badge_fast:"БЫСТРЫЙ СТАРТ", badge_premium:"МАКСИМУМ КОНВЕРСИИ", badge_auto:"АВТОПИЛОТ", badge_data:"ДАННЫЕ И EXCEL",
+    t_3_7:"3–7 дней", t_2_5:"2–5 дней", t_5_10:"5–10 дней", t_2_4:"2–4 дня", t_1_3:"1–3 дня",
+    s1_t:"Telegram-боты", s1_p:"Магазины, онлайн-запись, сбор заявок, приём оплаты, админ-панель и выгрузка в Google Таблицы.",
+    s1_l1:"Каталог, корзина и мгновенные заявки владельцу", s1_l2:"Мультиязычность (RU / UZ / EN / KG / KZ)", s1_l3:"Исходный код + опция хостинга 24/7",
+    s2_t:"Лендинги", s2_p:"Быстрые адаптивные одностраничники с высокой конверсией — заявки сразу приходят вам в Telegram.",
+    s2_l1:"Услуги, прайс, галерея и отзывы", s2_l2:"Мгновенная отправка заявок в Telegram", s2_l3:"SEO-оптимизация и мгновенная загрузка",
+    s3_t:"Telegram Mini App", s3_p:"Полноценный магазин-приложение прямо внутри Telegram: фото, категории, корзина и заказ в один клик.",
+    s3_l1:"Подстраивается под светлую/тёмную тему Telegram", s3_l2:"Проверка цен на сервере (защита от подмены)", s3_l3:"Клиентам не нужно скачивать приложение",
+    s4_t:"Автопостинг в канал", s4_p:"Ваш канал ведётся сам: публикации по расписанию из API, сайтов или RSS с автоформатированием и защитой от дублей.",
+    s5_t:"Парсинг и Excel-автоматизация", s5_p:"Сбор цен конкурентов, объявлений и контактов в оформленный Excel / Google Sheets — разово или ежедневно.",
+    btn_order:"Заказать →",
+    work_h2:"6 живых демо — проверьте до оплаты", work_sub:"Все проекты ниже работают прямо сейчас. Откройте, покликайте и оцените качество своими глазами.",
+    f_all:"Все (6)", f_bots:"Telegram-боты", f_web:"Сайты и Mini App", f_auto:"Автоматизация",
+    p1_t:"Бот-магазин в Telegram", p1_p:"Каталог, корзина, оформление с именем/телефоном/адресом, история заказов и мгновенные уведомления владельцу на 3 языках.",
+    p2_t:"Бот онлайн-записи", p2_p:"Услуга → мастер → дата → свободное время. Занятые слоты скрываются сами, есть отмена и уведомление владельцу.",
+    p3_t:"Telegram Mini App магазин", p3_p:"Кофейня внутри Telegram: категории, фото, количество, нативная кнопка заказа, адаптация под тему и проверка цен на сервере.",
+    p4_t:"Лендинг салона красоты", p4_p:"Продающий одностраничник: услуги и цены, галерея, отзывы и форма онлайн-записи. Полная адаптивность.",
+    p5_t:"Автопостинг в канал", p5_p:"Канал работает сам: ежедневные курсы валют (API ЦБ) и топ IT-новостей 3 раза в день без дубликатов.",
+    p6_t:"Парсер → Excel-отчёт", p6_p:"Собирает 1 000 товаров (цена, остаток, рейтинг, категория) и формирует красивый Excel со сводной таблицей.",
+    l_tg:"Открыть в Telegram →", l_web:"Веб-превью →", l_demo:"Живое демо →", l_channel:"Смотреть канал →", l_excel:"Пример Excel →", l_code:"Код →", l_similar:"Заказать похожий",
+    ord_h2:"Получите план и цену за 30 секунд", ord_sub:"Выберите нужные пункты — готовое сообщение для Telegram сформируется автоматически.",
+    ord_step1:"1. Что нужно разработать?", ord_step2:"2. Полезные опции (по желанию)", ord_step3:"3. Коротко о вашем бизнесе (по желанию)",
+    add_hosting:"Хостинг 24/7", add_payments:"Приём оплаты", add_multilang:"Несколько языков", add_sheets:"Google Таблицы / Админка",
+    ord_placeholder:"Например: магазин одежды, нужен бот с каталогом, корзиной и заявками менеджеру...",
+    sum_title:"ОРИЕНТИРОВОЧНАЯ ЦЕНА", sum_service:"Услуга", sum_time:"Срок", sum_pay:"Оплата", sum_pay_val:"50% старт / 50% сдача",
+    sum_btn:"Отправить бриф в Telegram →", sum_hint:"Откроется чат с @maftunbek_dev с готовым текстом. Консультация бесплатна.",
+    proc_h2:"Как проходит работа", proc_sub:"Просто, прозрачно и полностью письменно — всё удобно контролировать с телефона.",
+    st1_t:"Бриф и точная цена", st1_p:"Опишите задачу в сообщении. Отвечу за пару часов с планом, фиксированной ценой и сроком.",
+    st2_t:"Предоплата 50%", st2_p:"Начинаю разработку. По ходу работы присылаю скриншоты и короткие видео-демо.",
+    st3_t:"Проверка демо", st3_p:"Вы сами тестируете готового бота или сайт. Правки в рамках задачи включены.",
+    st4_t:"Запуск и передача", st4_p:"Остальные 50%, передача исходного кода. По желанию — хостинг 24/7 и поддержка.",
+    faq_h2:"Частые вопросы", faq_sub:"Короткие ответы до начала работы.",
+    q1:"Как происходит оплата?", a1:"50% на старте, 50% после проверки готовой работы. Доступна оплата Uzcard / Humo, Click / Payme и международными картами Visa.",
+    q2:"Нужны ли созвоны?", a2:"Созвоны не требуются — вся работа идёт письменно в Telegram (RU, UZ, EN, KG, KZ) со скриншотами и видео-демо, чтобы ничего не потерялось.",
+    q3:"Где будет работать бот после сдачи?", a3:"Вы получаете полный исходный код для своего сервера, либо я размещаю и поддерживаю бота 24/7 на своём сервере за небольшую ежемесячную плату.",
+    q4:"Что если понадобятся доработки?", a4:"Правки в рамках ТЗ включены до запуска. После сдачи всегда на связи в Telegram для обновлений и новых функций.",
+    cta_h2:"Готовы автоматизировать бизнес?", cta_p:"Напишите пару строк на русском, узбекском, английском, кыргызском или казахском — отвечу с чётким планом и ценой.",
+    cta_btn1:"Написать @maftunbek_dev", foot_tag:"Telegram-боты · Mini App · Сайты · Автоматизация", float_btn:"Заказать",
+    brief_prefix:"Здравствуйте! Хочу заказать:", brief_addons:"Дополнительно:", brief_note:"Детали:"
+  },
+  ky: {
+    title:"Maftunbek Dev — Telegram боттор, Mini App, сайттар жана автоматташтыруу",
+    nav_services:"Кызматтар", nav_work:"Жандуу демолор", nav_order:"Эсептөө", nav_process:"Тартиби", nav_faq:"Суроолор", nav_cta:"Буюртма берүү",
+    hero_eyebrow:"TELEGRAM БОТТОР · MINI APP · САЙТТАР · АВТОМАТТАШТЫРУУ",
+    hero_title:"Telegram кардарларыңызды 24/7 автоматтык буюртмага айландырыңыз.",
+    hero_lead:"Дүкөн жана жазылуу ботторун, Telegram Mini App, сатуучу лендинг сайттарды жана парсерлерди жасап берем. Азыр эле 6 жандуу демону текшерип, 30 секундда баасын билиңиз.",
+    hero_cta1:"Бааны эсептөө жана буюртма", hero_cta2:"6 жандуу демону көрүү",
+    hero_guarantee:"<strong>Тобокелсиз:</strong> 50% башында, 50% даяр ишти текшергенден кийин. Чалууларсыз — так жазуу жүзүндөгү отчёт жана демо видеолор.",
+    m_demos:"жандуу демо азыр текшерүүгө даяр", m_days_val:"3–7 күн", m_days:"орточо даярдоо мөөнөтү", m_hosting:"серверде 24/7 иштетүү",
+    sc_title:"ЖАНДУУ ДЕМО КӨРҮНҮШҮ", sc_t_shop:"Дүкөн бот", sc_t_booking:"Жазылуу", sc_t_miniapp:"Mini App", sc_t_landing:"Сайт",
+    sc_try:"Демону ачуу →", sc_order:"Ушундай буюртма",
+    v1_t:"Түнкүсүн да кардар жоготпоңуз", v1_p:"Кардар 30 секундда бааны көрөт, убакыт тандайт же буюртма берет — сиз бош эмес кезде да.",
+    v2_t:"Так баа, жашыруун төлөмсүз", v2_p:"Иш башталганга чейин көлөмү, баасы жана мөөнөтү бекитилет. Бардык код толугу менен сизге өткөрүлөт.",
+    v3_t:"24/7 даяр сервер хостинги", v3_p:"Сервер менен убара болбойсуз — ботуңузду өз серверимде 24/7 үзгүлтүксүз иштетип берем.",
+    srv_h2:"Кызматтар жана ачык баалар", srv_sub:"Бизнесиңизге ылайыктуусун тандаңыз — «Буюртма берүү» баскычын басып, Telegram аркылуу даяр план алыңыз.",
+    badge_popular:"ЭҢ ПОПУЛЯРДУУ", badge_fast:"ТЕЗ БАШТОО", badge_premium:"ЖОГОРКУ САТУУ", badge_auto:"АВТОПИЛОТ", badge_data:"МААЛЫМАТ ЖАНА EXCEL",
+    t_3_7:"3–7 күн", t_2_5:"2–5 күн", t_5_10:"5–10 күн", t_2_4:"2–4 күн", t_1_3:"1–3 күн",
+    s1_t:"Telegram боттор", s1_p:"Дүкөн, онлайн жазылуу, арыз кабыл алуу, төлөм, админ-панель жана Google Sheets интеграциясы.",
+    s1_l1:"Каталог, себет жана ээсине заматта билдирүү", s1_l2:"Көп тилдүү (KG / RU / UZ / EN / KZ)", s1_l3:"Толук код + 24/7 хостинг мүмкүнчүлүгү",
+    s2_t:"Лендинг сайттар", s2_p:"Тез ачылган, телефонго ыңгайлуу бир барактуу сайт — бардык арыздар түз Telegramга келет.",
+    s2_l1:"Кызматтар, баалар, галерея жана пикирлер", s2_l2:"Арыздар заматта Telegramга түшөт", s2_l3:"SEO жана тез жүктөлүүгө ылайыкталган",
+    s3_t:"Telegram Mini App", s3_p:"Telegram ичинде тиркемедей ачылган заманбап дүкөн: сүрөттөр, бөлүмдөр, себет жана бир басууда буюртма.",
+    s3_l1:"Telegramдын жарык/караңгы темасына ыңгайлашат", s3_l2:"Баалар серверде текшерилет (коопсуз)", s3_l3:"Кардар эч кандай тиркеме жүктөбөйт",
+    s4_t:"Канал авто-постинг", s4_p:"Каналыңыз өзү иштейт: API, сайт же RSSтен контент алып, график боюнча кайталоосуз жарыялайт.",
+    s5_t:"Парсер жана Excel автоматташтыруу", s5_p:"Атаандаштардын бааларын, жарыяларды же байланыштарды даяр Excel / Google Sheetsке чогултат.",
+    btn_order:"Буюртма берүү →",
+    work_h2:"6 жандуу демо — буюртмадан мурун текшериңиз", work_sub:"Төмөнкү долбоорлордун баары азыр иштеп турат. Ачып, сынап көрүп, сапатына өзүңүз ишениңиз.",
+    f_all:"Баары (6)", f_bots:"Telegram боттор", f_web:"Сайт жана Mini App", f_auto:"Автоматташтыруу",
+    p1_t:"Дүкөн Telegram бот", p1_p:"Каталог, себет, аты/телефон/дарек менен буюртма, буюртмалар тарыхы жана ээсине заматта билдирүү (3 тилде).",
+    p2_t:"Жазылуу Telegram бот", p2_p:"Кызмат → адис → күн → бош убакыт. Бош эмес убакыттар автоматтык жабылат, жокко чыгаруу жана билдирүү бар.",
+    p3_t:"Telegram Mini App дүкөн", p3_p:"Telegram ичиндеги кофекана тиркемеси: бөлүмдөр, сүрөттөр, санды башкаруу жана сервердик баа текшерүүсү.",
+    p4_t:"Сулуулук салонунун лендинги", p4_p:"Сатууга багытталган бир барактуу сайт: кызматтар жана баалар, галерея, пикирлер жана онлайн жазылуу формасы.",
+    p5_t:"Канал авто-постинг", p5_p:"Өзү иштеген канал: күн сайын расмий валюта курстары жана күнүнө 3 жолу IT жаңылыктары (кайталоосуз).",
+    p6_t:"Парсер → Excel отчёт", p6_p:"1 000 товарды (баа, калдык, рейтинг, категория) чогултуп, жалпы жыйынтыгы бар кооз Excel отчёт түзөт.",
+    l_tg:"Telegramдан көрүү →", l_web:"Веб көрүнүш →", l_demo:"Жандуу демо →", l_channel:"Каналды көрүү →", l_excel:"Excel үлгү →", l_code:"Код →", l_similar:"Ушундай буюртма",
+    ord_h2:"30 секундда так план жана баа алыңыз", ord_sub:"Керектүү кызматты тандаңыз — Telegramга жиберүү үчүн даяр билдирүү автоматтык түзүлөт.",
+    ord_step1:"1. Эмне жасаткыңыз келет?", ord_step2:"2. Кошумча мүмкүнчүлүктөр (каалоо боюнча)", ord_step3:"3. Бизнесиңиз жөнүндө кыскача (каалоо боюнча)",
+    add_hosting:"24/7 Сервер хостинг", add_payments:"Онлайн төлөм", add_multilang:"Көп тилдүү интерфейс", add_sheets:"Google Sheets / Админ",
+    ord_placeholder:"Мисалы: кийим дүкөнү, каталог, себет жана буюртма кабыл алган бот керек...",
+    sum_title:"БОЛЖОЛДУУ БАШТАПКЫ БАА", sum_service:"Кызмат", sum_time:"Мөөнөтү", sum_pay:"Төлөм", sum_pay_val:"50% башында / 50% тапшырганда",
+    sum_btn:"Telegramга жөнөтүү →", sum_hint:"@maftunbek_dev чаты даяр текст менен ачылат. Кеңеш берүү акысыз.",
+    proc_h2:"Иштөө тартиби", proc_sub:"Жөнөкөй, ачык жана толугу менен жазуу түрүндө — баарын телефондон көзөмөлдөйсүз.",
+    st1_t:"Тапшырма жана так баа", st1_p:"Эмне керек экенин жазыңыз. Бир нече саатта так план, баа жана мөөнөтүн айтам.",
+    st2_t:"50% алдын ала төлөм", st2_p:"Иш башталат. Жүрүшү боюнча скриншот жана кыска демо видеолорду жиберип турам.",
+    st3_t:"Жандуу текшерүү", st3_p:"Даяр бот же сайтты өзүңүз текшерип көрөсүз. Макулдашылган оңдоолор киргизилет.",
+    st4_t:"Ишке киргизүү", st4_p:"Калган 50% төлөм, бардык код өткөрүлөт. Кааласаңыз 24/7 серверде өзүм кармайм.",
+    faq_h2:"Көп берилүүчү суроолор", faq_sub:"Баштаардан мурун негизги жооптор.",
+    q1:"Төлөм кантип жүргүзүлөт?", a1:"50% башында, 50% даяр ишти текшергенден кийин. Эл аралык Visa карталары жана жергиликтүү төлөмдөр кабыл алынат.",
+    q2:"Үн же видео чалуу керекпи?", a2:"Жок, бардык байланыш Telegramда жазуу түрүндө жүргүзүлөт (KG, RU, UZ, EN, KZ), скриншот жана кыска видеолор менен.",
+    q3:"Ботту серверде ким кармайт?", a3:"Толук код сизге берилет — өз сервериңизге койсоңуз болот же чакан айлык акыга менин серверимде 24/7 иштетем.",
+    q4:"Кийин өзгөртүү керек болсочу?", a4:"Макулдашылган көлөмдөгү оңдоолор ишке киргенге чейин акысыз. Андан кийин да жаңыртуулар үчүн Telegramда байланыштамын.",
+    cta_h2:"Бизнесиңизди автоматташтырууга даярсызбы?", cta_p:"Кыргыз, орус, өзбек, англис же казак тилинде кыскача жазыңыз — так план жана баа менен жооп берем.",
+    cta_btn1:"@maftunbek_dev га жазуу", foot_tag:"Telegram боттор · Mini App · Сайттар · Автоматташтыруу", float_btn:"Буюртма берүү",
+    brief_prefix:"Саламатсызбы! Буюртма бергим келет:", brief_addons:"Кошумча:", brief_note:"Маалымат:"
+  },
+  kk: {
+    title:"Maftunbek Dev — Telegram боттар, Mini App, сайттар және автоматтандыру",
+    nav_services:"Қызметтер", nav_work:"Тірі демолар", nav_order:"Есептеу", nav_process:"Тәртібі", nav_faq:"Сұрақтар", nav_cta:"Тапсырыс беру",
+    hero_eyebrow:"TELEGRAM БОТТАР · MINI APP · САЙТТАР · АВТОМАТТАНДЫРУ",
+    hero_title:"Telegram клиенттерін 24/7 автоматты тапсырысқа айналдырыңыз.",
+    hero_lead:"Дүкен және онлайн жазылу боттарын, Telegram Mini App, сатушы лендинг сайттар мен парсерлерді жасаймын. Қазір 6 тірі демоны тексеріп, 30 секундта бағасын біліңіз.",
+    hero_cta1:"Бағаны есептеу және тапсырыс", hero_cta2:"6 тірі демоны көру",
+    hero_guarantee:"<strong>Тәуекелсіз:</strong> 50% басында, 50% дайын нәтижені тексергеннен кейін. Қоңыраусыз — нақты жазбаша есеп пен демо видеолар.",
+    m_demos:"тірі демо қазір тексеруге дайын", m_days_val:"3–7 күн", m_days:"орташа іске қосу мерзімі", m_hosting:"серверде 24/7 жұмыс",
+    sc_title:"ТІРІ ДЕМО КӨРІНІСІ", sc_t_shop:"Дүкен бот", sc_t_booking:"Жазылу", sc_t_miniapp:"Mini App", sc_t_landing:"Сайт",
+    sc_try:"Демоны ашу →", sc_order:"Осындай тапсырыс",
+    v1_t:"Түнде де клиент жоғалтпаңыз", v1_p:"Клиент 30 секундта бағаны көреді, уақыт таңдайды немесе тапсырыс береді — сіз бос емес кезде де.",
+    v2_t:"Нақты баға, жасырын төлемсіз", v2_p:"Жұмыс басталмай тұрып көлемі, бағасы және мерзімі бекітіледі. Барлық бастапқы код толық сізге беріледі.",
+    v3_t:"24/7 дайын сервер хостингі", v3_p:"Сервермен әуре болмайсыз — ботыңызды өз серверімде 24/7 үздіксіз жұмыс істетіп беремін.",
+    srv_h2:"Қызметтер және ашық бағалар", srv_sub:"Бизнесіңізге сай шешімді таңдаңыз — «Тапсырыс беру» батырмасын басып, Telegram-да дайын жоспар алыңыз.",
+    badge_popular:"ЕҢ ТАНЫМАЛ", badge_fast:"ЖЫЛДАМ ІСКЕ ҚОСУ", badge_premium:"ЖОҒАРЫ САТЫЛЫМ", badge_auto:"АВТОПИЛОТ", badge_data:"ДЕРЕКТЕР ЖӘНЕ EXCEL",
+    t_3_7:"3–7 күн", t_2_5:"2–5 күн", t_5_10:"5–10 күн", t_2_4:"2–4 күн", t_1_3:"1–3 күн",
+    s1_t:"Telegram боттар", s1_p:"Дүкен, онлайн жазылу, өтінім қабылдау, төлем, админ-панель және Google Sheets интеграциясы.",
+    s1_l1:"Каталог, себет және иесіне лезде хабарлама", s1_l2:"Көп тілді (KZ / RU / UZ / EN / KG)", s1_l3:"Толық код + 24/7 хостинг мүмкіндігі",
+    s2_t:"Лендинг сайттар", s2_p:"Жылдам ашылатын, телефонға бейімделген бір беттік сайт — барлық өтінімдер тікелей Telegram-ға келеді.",
+    s2_l1:"Қызметтер, бағалар, галерея және пікірлер", s2_l2:"Өтінімдер лезде Telegram-ға түседі", s2_l3:"SEO және жоғары жылдамдыққа бейімделген",
+    s3_t:"Telegram Mini App", s3_p:"Telegram ішінде қосымша сияқты ашылатын заманауи дүкен: суреттер, бөлімдер, себет және бір басумен тапсырыс.",
+    s3_l1:"Telegram-ның жарық/қараңғы тақырыбына бейімделеді", s3_l2:"Бағалар серверде тексеріледі (қауіпсіз)", s3_l3:"Клиент ешқандай қосымша жүктемейді",
+    s4_t:"Арна авто-постинг", s4_p:"Арнаңыз өзі жұмыс істейді: API, сайт немесе RSS-тен контент алып, кесте бойынша қайталаусыз жариялайды.",
+    s5_t:"Парсер және Excel автоматтандыру", s5_p:"Бәсекелестер бағасын, хабарландырулар мен байланыстарды дайын Excel / Google Sheets-ке жинайды.",
+    btn_order:"Тапсырыс беру →",
+    work_h2:"6 тірі демо — тапсырыстан бұрын тексеріңіз", work_sub:"Төмендегі барлық жобалар қазір жұмыс істеп тұр. Ашып, сынап көріп, сапасына өзіңіз көз жеткізіңіз.",
+    f_all:"Барлығы (6)", f_bots:"Telegram боттар", f_web:"Сайт және Mini App", f_auto:"Автоматтандыру",
+    p1_t:"Дүкен Telegram бот", p1_p:"Каталог, себет, аты/телефон/мекенжай арқылы тапсырыс, тапсырыс тарихы және иесіне лезде хабарлама (3 тілде).",
+    p2_t:"Жазылу Telegram бот", p2_p:"Қызмет → маман → күн → бос уақыт. Бос емес уақыттар автоматты жабылады, бас тарту және хабарлама бар.",
+    p3_t:"Telegram Mini App дүкен", p3_p:"Telegram ішіндегі кофехана қосымшасы: бөлімдер, суреттер, санды басқару және серверлік баға тексеруі.",
+    p4_t:"Сұлулық салонының лендингі", p4_p:"Сатылымға бағытталған бір беттік сайт: қызметтер мен бағалар, галерея, пікірлер және онлайн жазылу формасы.",
+    p5_t:"Арна авто-постинг", p5_p:"Өзі жұмыс істейтін арна: күн сайын ресми валюта бағамдары және күніне 3 рет IT жаңалықтары (қайталаусыз).",
+    p6_t:"Парсер → Excel есеп", p6_p:"1 000 тауарды (баға, қалдық, рейтинг, санат) жинап, жиынтық кестесі бар әдемі Excel есеп жасайды.",
+    l_tg:"Telegram-да көру →", l_web:"Веб нұсқа →", l_demo:"Тірі демо →", l_channel:"Арнаны көру →", l_excel:"Excel үлгісі →", l_code:"Код →", l_similar:"Осындай тапсырыс",
+    ord_h2:"30 секундта нақты жоспар мен баға алыңыз", ord_sub:"Қажетті қызметті таңдаңыз — Telegram-ға жіберуге дайын хабарлама автоматты түрде жасалады.",
+    ord_step1:"1. Не жасатқыңыз келеді?", ord_step2:"2. Қосымша мүмкіндіктер (қалауыңызша)", ord_step3:"3. Бизнесіңіз туралы қысқаша (қалауыңызша)",
+    add_hosting:"24/7 Сервер хостингі", add_payments:"Онлайн төлем", add_multilang:"Көп тілді интерфейс", add_sheets:"Google Sheets / Админ",
+    ord_placeholder:"Мысалы: киім дүкені, каталог, себет және тапсырыс қабылдайтын бот керек...",
+    sum_title:"БОЛЖАМДЫ БАСТАПҚЫ БАҒА", sum_service:"Қызмет", sum_time:"Мерзімі", sum_pay:"Төлем", sum_pay_val:"50% басында / 50% тапсырғанда",
+    sum_btn:"Telegram-ға жіберу →", sum_hint:"@maftunbek_dev чаты дайын мәтінмен ашылады. Кеңес беру тегін.",
+    proc_h2:"Жұмыс тәртібі", proc_sub:"Қарапайым, ашық және толық жазбаша — барлық кезеңді телефоннан бақылайсыз.",
+    st1_t:"Тапсырма және нақты баға", st1_p:"Не қажет екенін жазыңыз. Бірнеше сағат ішінде нақты жоспар, баға және мерзімін айтамын.",
+    st2_t:"50% алдын ала төлем", st2_p:"Жұмыс басталады. Барысы бойынша скриншот пен қысқа демо видеолар жіберіп отырамын.",
+    st3_t:"Тірі тексеру", st3_p:"Дайын бот немесе сайтты өзіңіз сынап көресіз. Келісілген түзетулер енгізіледі.",
+    st4_t:"Іске қосу және тапсыру", st4_p:"Қалған 50% төлем, барлық код тапсырылады. Қаласаңыз 24/7 серверде өзім ұстаймын.",
+    faq_h2:"Жиі қойылатын сұрақтар", faq_sub:"Бастамас бұрын маңызды жауаптар.",
+    q1:"Төлем қалай жасалады?", a1:"50% басында, 50% дайын жұмысты тексергеннен кейін. Халықаралық Visa карталары және жергілікті төлем түрлері қабылданады.",
+    q2:"Дауыс немесе бейне қоңырау қажет пе?", a2:"Жоқ, барлық байланыс Telegram-да жазбаша жүргізіледі (KZ, RU, UZ, EN, KG), скриншот және қысқа демо видеолармен.",
+    q3:"Ботты серверде кім ұстайды?", a3:"Толық код сізге беріледі — өз серверіңізге қоюға немесе шағын айлық төлеммен менің серверімде 24/7 істетуге болады.",
+    q4:"Кейін өзгеріс қажет болса ше?", a4:"Келісілген көлемдегі түзетулер іске қосар алдында тегін. Кейін де жаңартулар үшін Telegram-да байланыстамын.",
+    cta_h2:"Бизнесіңізді автоматтандыруға дайынсыз ба?", cta_p:"Қазақ, орыс, өзбек, ағылшын немесе қырғыз тілінде қысқаша жазыңыз — нақты жоспар мен бағамен жауап беремін.",
+    cta_btn1:"@maftunbek_dev-қа жазу", foot_tag:"Telegram боттар · Mini App · Сайттар · Автоматтандыру", float_btn:"Тапсырыс беру",
+    brief_prefix:"Сәлеметсіз бе! Тапсырыс бергім келеді:", brief_addons:"Қосымша:", brief_note:"Толығырақ:"
+  }
+};
+
+const SHOWCASE = {
+  shop: {
+    srv:"bot", handle:"@MaftunbekShopBot", url:"https://t.me/MaftunbekShopBot", ext:true,
+    rows:{
+      en:[["Catalog & categories","Instant search + photos"],["Cart & checkout","Name, phone & delivery address"],["Owner alert","New order sent in 1 second"]],
+      uz:[["Katalog va bo'limlar","Rasmlar va tezkor tanlash"],["Savat va buyurtma","Ism, telefon va yetkazib berish"],["Adminga xabar","Yangi buyurtma 1 soniyada keladi"]],
+      ru:[["Каталог и разделы","Фото и быстрый выбор"],["Корзина и заказ","Имя, телефон и адрес доставки"],["Уведомление владельцу","Заявка приходит за 1 секунду"]],
+      ky:[["Каталог жана бөлүмдөр","Сүрөттөр жана тез тандоо"],["Себет жана буюртма","Аты, телефон жана дарек"],["Ээсине билдирүү","Жаңы буюртма 1 секундда келет"]],
+      kk:[["Каталог және бөлімдер","Суреттер және жылдам таңдау"],["Себет және тапсырыс","Аты, телефон және мекенжай"],["Иесіне хабарлама","Жаңа тапсырыс 1 секундта келеді"]]
+    }
+  },
+  booking: {
+    srv:"bot", handle:"@MaftunbekBookingBot", url:"https://t.me/MaftunbekBookingBot", ext:true,
+    rows:{
+      en:[["Service & specialist","Step-by-step inline menu"],["Smart time slots","Booked hours hide automatically"],["Client & owner sync","Instant booking & cancel alerts"]],
+      uz:[["Xizmat va usta","Bosqichma-bosqich qulay menyu"],["Aqlli vaqt jadvali","Band vaqtlar avtomatik yopiladi"],["Mijoz va admin","Yozilish va bekor qilish xabari"]],
+      ru:[["Услуга и мастер","Удобное пошаговое меню"],["Умные слоты","Занятые часы скрываются сами"],["Клиент и владелец","Мгновенные записи и отмены"]],
+      ky:[["Кызмат жана адис","Ыңгайлуу кадамдык меню"],["Акылдуу убакыт","Бош эмес сааттар өзү жабылат"],["Кардар жана админ","Жазылуу жана жокко чыгаруу"]],
+      kk:[["Қызмет және маман","Ыңғайлы қадамдық мәзір"],["Ақылды уақыт","Бос емес сағаттар өзі жабылады"],["Клиент және админ","Жазылу және бас тарту хабары"]]
+    }
+  },
+  miniapp: {
+    srv:"miniapp", handle:"Demo Coffee Mini App", url:"miniapp/", ext:false,
+    rows:{
+      en:[["Native Telegram UI","Auto light & dark theme"],["One-tap ordering","Fast cart + WebApp.sendData"],["Server price check","Tamper-proof total calculation"]],
+      uz:[["Telegram ilova ko'rinishi","Yorug' va tungi mavzuga mos"],["Bir bosishda buyurtma","Tezkor savat + WebApp.sendData"],["Serverda tekshiruv","Narxlar serverda qayta hisoblanadi"]],
+      ru:[["Нативный интерфейс","Авто светлая и тёмная тема"],["Заказ в 1 клик","Быстрая корзина + WebApp"],["Проверка на сервере","Защита цен от подмены"]],
+      ky:[["Telegram тиркемеси","Жарык жана караңгы тема"],["Бир басууда буюртма","Тез себет + WebApp.sendData"],["Сервердик текшерүү","Баалар серверде эсептелет"]],
+      kk:[["Telegram қосымшасы","Жарық және қараңғы тақырып"],["Бір басумен тапсырыс","Жылдам себет + WebApp.sendData"],["Серверлік тексеру","Бағалар серверде есептеледі"]]
+    }
+  },
+  landing: {
+    srv:"landing", handle:"Lumière Studio", url:"salon/", ext:false,
+    rows:{
+      en:[["Conversion structure","Services, gallery & reviews"],["Booking form","Validates date & sends to Telegram"],["Mobile-first speed","Loads instantly on any phone"]],
+      uz:[["Sotuvchi tuzilma","Xizmatlar, galereya va sharhlar"],["Ariza formasi","To'g'ridan-to'g'ri Telegramga yuboradi"],["Telefonda tezkor","Har qanday telefonda tez ochiladi"]],
+      ru:[["Продающая структура","Услуги, галерея и отзывы"],["Форма заявки","Отправка сразу в Telegram"],["Скорость на мобильных","Мгновенно открывается с телефона"]],
+      ky:[["Сатуучу түзүм","Кызматтар, галерея жана пикирлер"],["Жазылуу формасы","Түз Telegramга жөнөтөт"],["Телефондо тез","Каалаган телефондо тез ачылат"]],
+      kk:[["Сатушы құрылым","Қызметтер, галерея және пікірлер"],["Өтінім формасы","Тікелей Telegram-ға жібереді"],["Телефонда жылдам","Кез келген телефонда тез ашылады"]]
+    }
+  }
+};
+
+let currentLang = "en";
+let currentShowcase = "shop";
+let selectedSrv = "bot";
+const selectedAddons = new Set();
+
+function detectLang(){
+  const param = new URLSearchParams(location.search).get("lang");
+  if (param && I18N[param]) return param;
+  const saved = localStorage.getItem("mdev_lang");
+  if (saved && I18N[saved]) return saved;
+  const nav = (navigator.language || "en").slice(0,2).toLowerCase();
+  return I18N[nav] ? nav : "en";
+}
+
+function renderShowcase(){
+  const sc = SHOWCASE[currentShowcase];
+  const t = I18N[currentLang];
+  const price = PRICES[currentLang][sc.srv];
+  const rows = sc.rows[currentLang] || sc.rows.en;
+  const attrs = sc.ext ? 'target="_blank" rel="noopener noreferrer"' : "";
+  document.getElementById("scStage").innerHTML = `
+    <div class="sc-head">
+      <strong>${sc.handle}</strong>
+      <span class="sc-status mono">● LIVE</span>
+    </div>
+    <div class="sc-rows">
+      ${rows.map(([k,v]) => `<div class="sc-row"><b>${k}</b><span>${v}</span></div>`).join("")}
+    </div>
+    <div class="sc-foot">
+      <div class="sc-foot-top">
+        <div class="sc-price"><strong>${price}</strong></div>
+        <span class="mono" style="font-size:12px;color:var(--muted)">${TIMES[currentLang][sc.srv]}</span>
+      </div>
+      <div class="sc-actions">
+        <a href="${sc.url}" ${attrs} class="btn subtle">${t.sc_try}</a>
+        <button type="button" class="btn sm" id="scOrderBtn">${t.sc_order}</button>
+      </div>
+    </div>`;
+  document.getElementById("scOrderBtn").onclick = () => pickServiceAndScroll(sc.srv);
+}
+
+function updateSummary(){
+  const t = I18N[currentLang];
+  const srvKeyMap = { bot:"s1_t", landing:"s2_t", miniapp:"s3_t", autopost:"s4_t", scraper:"s5_t" };
+  const addonKeyMap = { hosting:"add_hosting", payments:"add_payments", multilang:"add_multilang", sheets:"add_sheets" };
+  const srvName = t[srvKeyMap[selectedSrv]];
+  document.getElementById("sumPrice").textContent = PRICES[currentLang][selectedSrv];
+  document.getElementById("sumService").textContent = srvName;
+  document.getElementById("sumTime").textContent = TIMES[currentLang][selectedSrv];
+
+  const addonsText = [...selectedAddons].map(a => t[addonKeyMap[a]]).join(", ");
+  const note = document.getElementById("briefNote").value.trim();
+  const lines = [`${t.brief_prefix} ${srvName} (${PRICES[currentLang][selectedSrv]})`];
+  if (addonsText) lines.push(`${t.brief_addons} ${addonsText}`);
+  if (note) lines.push(`${t.brief_note} ${note}`);
+  document.getElementById("sendBriefBtn").href = "https://t.me/maftunbek_dev?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+function applyLang(lang){
+  if (!I18N[lang]) lang = "en";
+  currentLang = lang;
+  localStorage.setItem("mdev_lang", lang);
+  document.documentElement.lang = lang;
+  const t = I18N[lang];
+  document.title = t.title;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key] !== undefined) {
+      if (key === "hero_guarantee") el.innerHTML = t[key];
+      else el.textContent = t[key];
+    }
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (t[key] !== undefined) el.placeholder = t[key];
+  });
+  document.querySelectorAll("[data-price]").forEach(el => {
+    const k = el.dataset.price;
+    if (PRICES[lang][k]) el.textContent = PRICES[lang][k];
+  });
+  document.querySelectorAll(".lang-btn").forEach(b => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  renderShowcase();
+  updateSummary();
+}
+
+function pickServiceAndScroll(srv){
+  selectedSrv = srv;
+  document.querySelectorAll("#serviceOpts .opt-btn").forEach(b => b.classList.toggle("selected", b.dataset.srv === srv));
+  updateSummary();
+  document.getElementById("order").scrollIntoView({ behavior:"smooth" });
+}
+
+document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+document.querySelectorAll("#scTabs .sc-tab").forEach(b => b.addEventListener("click", () => {
+  currentShowcase = b.dataset.sc;
+  document.querySelectorAll("#scTabs .sc-tab").forEach(x => x.classList.toggle("active", x === b));
+  renderShowcase();
+}));
+
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => pickServiceAndScroll(b.dataset.pick)));
+
+document.querySelectorAll("#serviceOpts .opt-btn").forEach(b => b.addEventListener("click", () => {
+  selectedSrv = b.dataset.srv;
+  document.querySelectorAll("#serviceOpts .opt-btn").forEach(x => x.classList.toggle("selected", x === b));
+  updateSummary();
+}));
+
+document.querySelectorAll("#addonOpts .opt-btn").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.addon;
+  if (selectedAddons.has(k)) selectedAddons.delete(k); else selectedAddons.add(k);
+  b.classList.toggle("selected", selectedAddons.has(k));
+  updateSummary();
+}));
+
+document.getElementById("briefNote").addEventListener("input", updateSummary);
+
+document.querySelectorAll("#filterBar .f-btn").forEach(b => b.addEventListener("click", () => {
+  const f = b.dataset.filter;
+  document.querySelectorAll("#filterBar .f-btn").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".work-grid .proj").forEach(p => {
+    p.classList.toggle("hidden", f !== "all" && p.dataset.cat !== f);
+  });
+}));
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", () => {
+  const open = mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  mobileMenu.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.textContent = "☰";
+}));
+
+const y = new Date().getFullYear();
+if (y > 2026) document.getElementById("year").textContent = String(y);
+
+const floatCta = document.querySelector(".float-cta");
+const syncFloat = () => floatCta.classList.toggle("visible", window.scrollY > 360);
+window.addEventListener("scroll", syncFloat, { passive: true });
+syncFloat();
+
+applyLang(detectLang());
+</script>
 </body>
 </html>
