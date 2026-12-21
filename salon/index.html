@@ -3,180 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumière Studio — Hair &amp; Beauty Salon</title>
-<meta name="description" content="Lumière Studio — modern hair and beauty salon demo landing page. Book your appointment online in 30 seconds.">
+<title>Lumière Studio — Hair &amp; Beauty Salon (Live Demo)</title>
+<meta name="description" content="Interactive beauty salon landing page demo with service filter, specialist & time-slot booking, gallery lightbox and instant Telegram lead preview.">
 <meta name="theme-color" content="#faf7f4">
 <link rel="icon" type="image/png" href="../img/avatar.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Lumière Studio — Hair &amp; Beauty Salon (Demo)">
-<meta property="og:description" content="Responsive beauty salon landing page demo with services, gallery, reviews and online booking form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#faf7f4;
-    --ink:#1f1b18;
+    --bg-warm:#f3ece4;
+    --ink:#1e1916;
     --muted:#635952;
-    --accent:#8f6239;
+    --accent:#8c5e35;
     --accent-soft:#b8875a;
-    --accent-dark:#734d2b;
+    --accent-dark:#6e4826;
     --card:#ffffff;
-    --line:#e9e1d9;
+    --line:#e7ded5;
     --radius:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.14}
   a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit;color:inherit}
   img{display:block;max-width:100%}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .demo-bar{
-    background:var(--ink);color:#ede5dc;font-size:13px;padding:8px 0;
-  }
-  .demo-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .demo-bar a{color:#f0cfa9;font-weight:600}
-  .demo-bar a:hover{text-decoration:underline;text-underline-offset:3px}
 
+  /* Demo Top Bar */
+  .demo-bar{background:#12161d;color:#e6edf3;font-size:13px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .demo-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .demo-bar-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .demo-bar a.back{color:#6ee7b7;font-weight:700}
+  .demo-bar a.back:hover{text-decoration:underline}
+  .demo-bar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.07);border-radius:8px;padding:2px}
+  .lang-sw button{
+    background:transparent;border:0;color:#9aa5b4;padding:4px 7px;border-radius:6px;
+    font-size:11.5px;font-weight:700;cursor:pointer;
+  }
+  .lang-sw button.active{background:#fff;color:#12161d}
+  .order-pill{
+    background:#10b981;color:#041b13;padding:5px 11px;border-radius:8px;font-weight:700;font-size:12px;
+  }
+  .order-pill:hover{background:#22c993}
+
+  /* Buttons */
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
     background:var(--accent);color:#fff;padding:13px 26px;border-radius:999px;
-    font-weight:600;border:0;cursor:pointer;font-size:15px;
-    transition:background .2s,transform .15s;white-space:nowrap;
+    font-weight:700;border:0;cursor:pointer;font-size:15px;
+    transition:background .18s,transform .15s;white-space:nowrap;
   }
   .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
   .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
   .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn.sm{padding:9px 16px;font-size:13.5px}
 
-  /* header */
+  /* Header */
   header{
-    position:sticky;top:0;z-index:10;
-    background:rgba(250,247,244,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,247,244,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
   .logo{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700}
   .logo span{color:var(--accent-soft)}
-  .nav ul{display:flex;gap:30px;list-style:none;font-weight:500}
+  .nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:14.5px}
   .nav ul a:hover{color:var(--accent)}
-  @media(max-width:760px){
-    .nav ul{display:none}
-    .nav .btn{padding:10px 18px;font-size:14px}
-  }
+  @media(max-width:760px){.nav ul{display:none}.nav .btn{padding:10px 18px;font-size:14px}}
 
-  /* hero */
-  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding:72px 0 80px}
-  .eyebrow{color:var(--accent);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:16px}
-  .hero h1{font-size:clamp(38px,5.5vw,62px);margin-bottom:20px}
-  .hero p{color:var(--muted);font-size:18px;max-width:480px;margin-bottom:32px}
-  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center;padding:64px 0 72px}
+  .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;margin-bottom:14px}
+  .hero h1{font-size:clamp(36px,5.2vw,60px);margin-bottom:18px}
+  .hero p{color:var(--muted);font-size:17.5px;max-width:480px;margin-bottom:28px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
   .hero-media{
     aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;position:relative;
     background:linear-gradient(160deg,#e9dccf,#d4beaa);
     box-shadow:0 30px 60px -20px rgba(31,27,24,.32);
   }
-  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center}
-  .stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:40px}
+  .hero-media img{width:100%;height:100%;object-fit:cover}
+  .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
   .stats b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:28px}
-  .stats span{color:var(--muted);font-size:14px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding:44px 0 56px}.hero-media{aspect-ratio:16/11}}
+  .stats span{color:var(--muted);font-size:13.5px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding:42px 0 50px}.hero-media{aspect-ratio:16/11}}
 
-  section{padding:80px 0;scroll-margin-top:76px}
-  .head{text-align:center;max-width:620px;margin:0 auto 46px}
-  .head h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+  section{padding:76px 0;scroll-margin-top:76px}
+  .head{text-align:center;max-width:620px;margin:0 auto 36px}
+  .head h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
   .head p{color:var(--muted)}
 
-  /* services */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
-    display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+  /* Category tabs */
+  .cat-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+  .cat-tab{
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;
+    transition:all .16s;
   }
-  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(31,27,24,.22)}
-  .card .ico{font-size:28px;margin-bottom:14px}
-  .card h3{font-size:22px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px;margin-bottom:16px}
-  .price{margin-top:auto;font-weight:700;color:var(--accent)}
+  .cat-tab:hover{border-color:var(--accent);color:var(--ink)}
+  .cat-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-  /* why */
+  /* Services */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    display:flex;flex-direction:column;gap:8px;transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(31,27,24,.2);border-color:#d5c6b7}
+  .card.hidden{display:none}
+  .srv-meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+  .srv-dur{background:var(--bg-warm);padding:3px 9px;border-radius:999px;font-weight:600}
+  .card h3{font-size:21px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .card-foot{
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .price{font-weight:800;font-size:17px;color:var(--accent)}
+  .pick-btn{
+    background:var(--bg-warm);color:var(--ink);border:1px solid var(--line);
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
+    transition:all .15s;
+  }
+  .pick-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* Why */
   .why{background:var(--ink);color:#f3ece5}
   .why .head p{color:#c9bdb2}
-  .why .card{background:#2a2521;border-color:#3a332d}
+  .why .card{background:#292420;border-color:#3a332d}
+  .why .card:hover{border-color:#574b41}
   .why .card p{color:#c9bdb2}
 
-  /* gallery */
+  /* Gallery + Lightbox */
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .gallery figure{aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#e9dfd5,#d9c8b7)}
+  .gallery figure{
+    aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;
+    background:linear-gradient(145deg,#e9dfd5,#d9c8b7);
+  }
   .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-  .gallery figure:hover img{transform:scale(1.04)}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{
+    position:absolute;left:10px;right:10px;bottom:10px;
+    background:rgba(24,20,17,.74);color:#fff;font-size:12px;font-weight:600;
+    padding:5px 10px;border-radius:8px;backdrop-filter:blur(4px);
+  }
   @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}}
 
-  /* reviews */
-  .review p{font-size:16px;color:var(--ink);font-style:italic}
-  .review .who{margin-top:auto;padding-top:12px;font-weight:600;font-size:14px;color:var(--muted)}
-  .stars{color:var(--accent-soft);letter-spacing:2px;margin-bottom:10px}
+  .lightbox{
+    position:fixed;inset:0;z-index:60;background:rgba(15,12,10,.88);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .lightbox.open{display:flex}
+  .lb-box{max-width:720px;width:100%;position:relative}
+  .lb-box img{width:100%;max-height:78vh;object-fit:contain;border-radius:14px}
+  .lb-cap{color:#f3ece5;text-align:center;margin-top:12px;font-size:15px;font-weight:600}
+  .lb-close{
+    position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;
+    border:0;background:#fff;color:#1e1916;font-size:18px;font-weight:800;cursor:pointer;
+  }
 
-  /* booking */
-  .booking{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  .booking h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}
-  .booking .info p{color:var(--muted);margin-bottom:24px}
-  .info-list{list-style:none;display:grid;gap:14px}
-  .info-list li{display:flex;gap:12px}
-  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:grid;gap:16px}
-  label{font-size:14px;font-weight:500;display:grid;gap:6px}
+  /* Reviews */
+  .review p{font-size:15.5px;color:var(--ink);font-style:italic}
+  .review .who{margin-top:auto;padding-top:10px;font-weight:600;font-size:13.5px;color:var(--muted)}
+  .stars{color:var(--accent-soft);letter-spacing:2px}
+
+  /* Interactive Booking */
+  .booking{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:start}
+  .booking h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+  .booking .info p{color:var(--muted);margin-bottom:22px}
+  .info-list{list-style:none;display:grid;gap:12px;margin-bottom:24px}
+  .info-list li{display:flex;gap:10px}
+  .tg-preview{
+    background:#17212b;color:#eef3f8;border-radius:16px;padding:18px;
+    border:1px solid rgba(255,255,255,.1);display:none;
+  }
+  .tg-preview.show{display:block}
+  .tg-preview-top{display:flex;justify-content:space-between;font-size:12px;color:#7cc0ff;font-weight:700;margin-bottom:10px}
+  .tg-bubble{
+    background:#242f3d;border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.55;white-space:pre-line;
+  }
+  .tg-cta{
+    margin-top:12px;display:inline-flex;align-items:center;gap:6px;
+    color:#6ee7b7;font-weight:700;font-size:13px;
+  }
+  .tg-cta:hover{text-decoration:underline}
+
+  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:16px}
+  label.fld{font-size:13.5px;font-weight:600;display:grid;gap:6px}
   input,select{
-    font:inherit;padding:12px 14px;border:1px solid #d9cfc4;border-radius:12px;background:var(--bg);color:var(--ink);
-    width:100%;
+    padding:12px 14px;border:1px solid #d9cfc4;border-radius:12px;background:var(--bg);color:var(--ink);width:100%;
   }
   input:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chip-group{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:var(--bg);border:1px solid #d9cfc4;border-radius:10px;
+    padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;
+  }
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.taken{opacity:.38;text-decoration:line-through;cursor:not-allowed}
   .ok{
     display:none;background:#e8f5ec;color:#1d5a33;border:1px solid #b9dfc6;
-    padding:14px 16px;border-radius:12px;font-weight:500;font-size:14px;
+    padding:13px 15px;border-radius:12px;font-weight:600;font-size:14px;
   }
-  @media(max-width:860px){.booking{grid-template-columns:1fr;gap:32px}.row{grid-template-columns:1fr}form{padding:24px}}
+  @media(max-width:860px){.booking{grid-template-columns:1fr;gap:28px}.row{grid-template-columns:1fr}form{padding:22px}}
 
-  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  footer a{color:var(--accent);font-weight:600}
-
-  .float-tg{
-    position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;
-    background:#1e88c7;display:grid;place-items:center;
-    box-shadow:0 10px 24px rgba(30,136,199,.4);z-index:20;
-    transition:transform .16s;
-  }
-  .float-tg:hover{transform:translateY(-2px)}
-  .float-tg svg{width:26px;fill:#fff}
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{transition-duration:.01ms!important}
-  }
+  footer a{color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
 
 <div class="demo-bar">
   <div class="wrap">
-    <span>Demo landing page built by <b>Maftunbek Dev</b></span>
-    <a href="../">← Back to portfolio</a>
+    <div class="demo-bar-left">
+      <a href="../" class="back" data-i18n="back">← Back to portfolio</a>
+      <span style="color:#9aa5b4" data-i18n="demo_tag">Live Landing Page Demo · Maftunbek Dev</span>
+    </div>
+    <div class="demo-bar-right">
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="uz">UZ</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="ky">KG</button>
+        <button type="button" data-lang="kk">KZ</button>
+      </div>
+      <a class="order-pill" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order similar site →</a>
+    </div>
   </div>
 </div>
 
 <header>
   <div class="wrap nav">
     <a href="#" class="logo">Lumière<span>.</span></a>
-    <nav aria-label="Salon sections">
+    <nav aria-label="Salon navigation">
       <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#book">Contact</a></li>
+        <li><a href="#services" data-i18n="n_srv">Services</a></li>
+        <li><a href="#gallery" data-i18n="n_gal">Gallery</a></li>
+        <li><a href="#reviews" data-i18n="n_rev">Reviews</a></li>
+        <li><a href="#book" data-i18n="n_book">Book</a></li>
       </ul>
     </nav>
-    <a href="#book" class="btn">Book now</a>
+    <a href="#book" class="btn sm" data-i18n="btn_book_top">Book now</a>
   </div>
 </header>
 
@@ -184,21 +259,21 @@
   <div class="wrap">
     <div class="hero">
       <div>
-        <div class="eyebrow">Hair · Nails · Skin</div>
-        <h1>Look your best, feel effortless.</h1>
-        <p>Modern salon with certified stylists, premium products and zero waiting time. Book online in 30 seconds.</p>
+        <div class="eyebrow" data-i18n="eyebrow">Hair · Nails · Skin</div>
+        <h1 data-i18n="h1">Look your best, feel effortless.</h1>
+        <p data-i18n="lead">Modern salon with certified stylists, premium products and zero waiting time. Pick a stylist and free time slot online in 30 seconds.</p>
         <div class="cta">
-          <a href="#book" class="btn">Book an appointment</a>
-          <a href="#services" class="btn ghost">See prices</a>
+          <a href="#book" class="btn" data-i18n="cta1">Book an appointment</a>
+          <a href="#services" class="btn ghost" data-i18n="cta2">See prices</a>
         </div>
         <div class="stats">
-          <div><b>4.9★</b><span>1,200+ reviews</span></div>
-          <div><b>8 yrs</b><span>in business</span></div>
-          <div><b>12</b><span>expert stylists</span></div>
+          <div><b>4.9★</b><span data-i18n="st1">1,200+ reviews</span></div>
+          <div><b>8 yrs</b><span data-i18n="st2">in business</span></div>
+          <div><b>12</b><span data-i18n="st3">expert stylists</span></div>
         </div>
       </div>
       <div class="hero-media">
-        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="Bright modern interior of Lumière hair and beauty salon" width="900" height="1125" onerror="this.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="Lumière Salon Interior" width="900" height="1125" onerror="this.style.display='none'">
       </div>
     </div>
   </div>
@@ -206,51 +281,52 @@
   <section id="services">
     <div class="wrap">
       <div class="head">
-        <h2>Services &amp; prices</h2>
-        <p>Transparent pricing. No hidden fees. All prices include consultation.</p>
+        <h2 data-i18n="srv_h2">Services &amp; prices</h2>
+        <p data-i18n="srv_p">Filter by category and tap any service to pre-fill your booking.</p>
       </div>
-      <div class="grid">
-        <div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Haircut &amp; styling</h3><p>Precision cut, wash and blow-dry tailored to your face shape.</p><div class="price">from $35</div></div>
-        <div class="card"><div class="ico" aria-hidden="true">🎨</div><h3>Coloring</h3><p>Balayage, highlights and full color with ammonia-free products.</p><div class="price">from $80</div></div>
-        <div class="card"><div class="ico" aria-hidden="true">💅</div><h3>Manicure &amp; pedicure</h3><p>Gel, classic or spa — long-lasting results in a sterile setting.</p><div class="price">from $25</div></div>
-        <div class="card"><div class="ico" aria-hidden="true">🌿</div><h3>Facial care</h3><p>Deep cleansing, hydration and anti-age treatments.</p><div class="price">from $50</div></div>
+      <div class="cat-tabs" id="catTabs">
+        <button type="button" class="cat-tab active" data-cat="all" data-i18n="c_all">All</button>
+        <button type="button" class="cat-tab" data-cat="hair" data-i18n="c_hair">Hair</button>
+        <button type="button" class="cat-tab" data-cat="nails" data-i18n="c_nails">Nails</button>
+        <button type="button" class="cat-tab" data-cat="skin" data-i18n="c_skin">Skin</button>
       </div>
+      <div class="grid" id="srvGrid"></div>
     </div>
   </section>
 
   <section class="why">
     <div class="wrap">
       <div class="head">
-        <h2>Why clients choose us</h2>
-        <p>We built the salon we always wanted to visit.</p>
+        <h2 data-i18n="why_h2">Why clients choose us</h2>
+        <p data-i18n="why_p">We built the salon we always wanted to visit.</p>
       </div>
       <div class="grid">
-        <div class="card"><div class="ico" aria-hidden="true">⏱️</div><h3>On time, always</h3><p>Online booking means no queues. Your slot is your slot.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🧴</div><h3>Premium products</h3><p>We work only with professional brands — safe for sensitive skin.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🧼</div><h3>Hospital-grade hygiene</h3><p>Every tool is sterilized after every client. No exceptions.</p></div>
+        <div class="card"><h3 data-i18n="w1_t">On time, always</h3><p data-i18n="w1_p">Online booking with live time slots means zero queues. Your slot is your slot.</p></div>
+        <div class="card"><h3 data-i18n="w2_t">Premium products</h3><p data-i18n="w2_p">We work only with certified professional brands — safe for sensitive skin.</p></div>
+        <div class="card"><h3 data-i18n="w3_t">Hospital-grade hygiene</h3><p data-i18n="w3_p">Every tool is sterilized after every client. No exceptions.</p></div>
       </div>
     </div>
   </section>
 
   <section id="gallery">
     <div class="wrap">
-      <div class="head"><h2>Our work</h2><p>Real results from real clients.</p></div>
-      <div class="gallery">
-        <figure><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=70" alt="Hair styling result" loading="lazy" width="500" height="500" onerror="this.style.display='none'"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=70" alt="Gel manicure result" loading="lazy" width="500" height="500" onerror="this.style.display='none'"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500&q=70" alt="Hair coloring session" loading="lazy" width="500" height="500" onerror="this.style.display='none'"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=70" alt="Facial skincare treatment" loading="lazy" width="500" height="500" onerror="this.style.display='none'"></figure>
+      <div class="head"><h2 data-i18n="gal_h2">Our work</h2><p data-i18n="gal_p">Click any photo to view full size.</p></div>
+      <div class="gallery" id="galleryGrid">
+        <figure data-cap="Balayage &amp; Blow-dry"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=75" alt="Hair styling" loading="lazy"><figcaption>Balayage &amp; Blow-dry</figcaption></figure>
+        <figure data-cap="Gel Manicure"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=75" alt="Gel manicure" loading="lazy"><figcaption>Gel Manicure</figcaption></figure>
+        <figure data-cap="Soft Color &amp; Cut"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=75" alt="Hair coloring" loading="lazy"><figcaption>Soft Color &amp; Cut</figcaption></figure>
+        <figure data-cap="Hydrating Facial"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=75" alt="Facial care" loading="lazy"><figcaption>Hydrating Facial</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section id="reviews" style="padding-top:0">
     <div class="wrap">
-      <div class="head"><h2>What clients say</h2></div>
+      <div class="head"><h2 data-i18n="rev_h2">What clients say</h2></div>
       <div class="grid">
-        <div class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Best balayage I've ever had. Booking took literally 30 seconds."</p><div class="who">— Sample review</div></div>
-        <div class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Super clean, friendly staff, and they actually started on time."</p><div class="who">— Sample review</div></div>
-        <div class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"My go-to place for nails. The gel lasts 3+ weeks every time."</p><div class="who">— Sample review</div></div>
+        <div class="card review"><div class="stars">★★★★★</div><p data-i18n="r1">"Best balayage I've ever had. Booking took literally 30 seconds."</p><div class="who">— Alina K.</div></div>
+        <div class="card review"><div class="stars">★★★★★</div><p data-i18n="r2">"Super clean, friendly staff, and they actually started on time."</p><div class="who">— Dilnoza R.</div></div>
+        <div class="card review"><div class="stars">★★★★★</div><p data-i18n="r3">"My go-to place for nails. The gel lasts 3+ weeks every time."</p><div class="who">— Sofia M.</div></div>
       </div>
     </div>
   </section>
@@ -258,65 +334,190 @@
   <section id="book" style="padding-top:0">
     <div class="wrap booking">
       <div class="info">
-        <h2>Book your visit</h2>
-        <p>Leave your details — we'll confirm your appointment in Telegram or by phone within 10 minutes.</p>
+        <h2 data-i18n="bk_h2">Book your visit</h2>
+        <p data-i18n="bk_p">Choose your service, stylist and free time slot. Submit the form to see how the salon owner receives the booking instantly in Telegram.</p>
         <ul class="info-list">
-          <li><span aria-hidden="true">📍</span> <span>Your City, Main Street 10</span></li>
-          <li><span aria-hidden="true">🕘</span> <span>Every day, 9:00 – 21:00</span></li>
-          <li><span aria-hidden="true">📞</span> <span>+000 00 000 00 00</span></li>
+          <li><span>📍</span> <span>Main Street 10, City Center</span></li>
+          <li><span>🕘</span> <span>09:00 – 21:00</span></li>
+          <li><span>✈️</span> <span>Telegram instant confirmation</span></li>
         </ul>
-      </div>
-      <form id="bookingForm">
-        <label>Your name<input name="name" autocomplete="name" required placeholder="Anna"></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 123 4567"></label>
-        <div class="row">
-          <label>Service
-            <select name="service">
-              <option>Haircut &amp; styling</option>
-              <option>Coloring</option>
-              <option>Manicure &amp; pedicure</option>
-              <option>Facial care</option>
-            </select>
-          </label>
-          <label>Date<input id="bookingDate" name="date" type="date" required></label>
+        <div class="tg-preview" id="tgPreview">
+          <div class="tg-preview-top">
+            <span data-i18n="tg_prev_t">Telegram Owner Notification (Demo)</span>
+            <span>just now</span>
+          </div>
+          <div class="tg-bubble" id="tgBubble"></div>
+          <a class="tg-cta" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="tg_prev_cta">Want this exact system for your business? → @maftunbek_dev</a>
         </div>
-        <button class="btn" type="submit">Request appointment</button>
+      </div>
+
+      <form id="bookingForm">
+        <div class="row">
+          <label class="fld"><span data-i18n="f_name">Your name</span><input name="name" autocomplete="name" required placeholder="Anna"></label>
+          <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+998 90 123 45 67"></label>
+        </div>
+        <div class="row">
+          <label class="fld"><span data-i18n="f_srv">Service</span><select id="srvSelect" name="service"></select></label>
+          <label class="fld"><span data-i18n="f_date">Date</span><input id="bookingDate" name="date" type="date" required></label>
+        </div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:8px" data-i18n="f_spec">Specialist</div>
+          <div class="chip-group" id="specChips">
+            <button type="button" class="chip active" data-spec="Elena (Top Stylist)">Elena · 4.9★</button>
+            <button type="button" class="chip" data-spec="Madina (Colorist)">Madina · 4.9★</button>
+            <button type="button" class="chip" data-spec="Sofia (Nail &amp; Skin)">Sofia · 4.8★</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:8px" data-i18n="f_slot">Available time slots</div>
+          <div class="chip-group" id="slotChips">
+            <button type="button" class="chip taken" disabled>10:00</button>
+            <button type="button" class="chip active" data-slot="11:30">11:30</button>
+            <button type="button" class="chip" data-slot="13:00">13:00</button>
+            <button type="button" class="chip taken" disabled>14:30</button>
+            <button type="button" class="chip" data-slot="16:00">16:00</button>
+            <button type="button" class="chip" data-slot="18:30">18:30</button>
+          </div>
+        </div>
+        <button class="btn" type="submit" data-i18n="f_submit">Request appointment</button>
         <div class="ok" id="ok" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
 </main>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
+  <div class="lb-box">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
-    <span>© Lumière Studio — demo website by <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">Maftunbek Dev</a></span>
-    <span><a href="../">← Back to portfolio</a> · Bookings delivered to Telegram in production</span>
+    <span>© Lumière Studio — demo by <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">Maftunbek Dev</a></span>
+    <span><a href="../" data-i18n="back">← Back to portfolio</a></span>
   </div>
 </footer>
 
-<a class="float-tg" href="#book" aria-label="Jump to booking form">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6 9.6 19c.4 0 .6-.2.8-.4l1.9-1.8 4 2.9c.7.4 1.3.2 1.5-.7l2.7-12.6c.3-1.1-.4-1.6-1.1-1.3L3.6 10.9c-1.1.4-1 1-.2 1.3l4 1.2 9.3-5.9c.4-.3.8-.1.5.2z"/></svg>
-</a>
-
 <script>
-  const dateInput = document.getElementById("bookingDate");
-  const today = new Date().toISOString().split("T")[0];
-  dateInput.min = today;
+const SERVICES = [
+  {id:"cut", cat:"hair", dur:"45 min", price:"$35", name:{en:"Haircut & styling",uz:"Soch kesish va ukladka",ru:"Стрижка и укладка",ky:"Чач кыркуу жана жасалгалоо",kk:"Шаш қию және сәндеу"}, desc:{en:"Precision cut, wash and blow-dry tailored to your face shape.",uz:"Yuz shaklingizga mos kesish, yuvish va ukladka.",ru:"Точная стрижка, мытьё и укладка по форме лица.",ky:"Бет формасына ылайык кыркуу жана жасалгалоо.",kk:"Бет пішініне сай қию, жуу және сәндеу."}},
+  {id:"color", cat:"hair", dur:"120 min", price:"$80", name:{en:"Balayage & coloring",uz:"Balayaj va bo'yash",ru:"Балаяж и окрашивание",ky:"Балаяж жана боёо",kk:"Балаяж және бояу"}, desc:{en:"Natural highlights and full color with ammonia-free products.",uz:"Ammiaksiz professional bo'yoqlar bilan yumshoq bo'yash.",ru:"Мягкое окрашивание безаммиачными составами.",ky:"Аммиаксыз профессионал боёктор менен боёо.",kk:"Аммиаксыз кәсіби бояулармен жұмсақ бояу."}},
+  {id:"mani", cat:"nails", dur:"60 min", price:"$25", name:{en:"Gel manicure",uz:"Gel manikyur",ru:"Гель-маникюр",ky:"Гель маникюр",kk:"Гель маникюр"}, desc:{en:"Sterile hardware manicure with 3+ week long-lasting gel.",uz:"Steril apparat manikyur va 3+ hafta turadigan gel qoplama.",ru:"Стерильный аппаратный маникюр со стойким покрытием.",ky:"Стерилдүү аппараттык маникюр жана туруктуу гель.",kk:"Стерильді аппараттық маникюр және төзімді гель."}},
+  {id:"pedi", cat:"nails", dur:"70 min", price:"$35", name:{en:"Spa pedicure",uz:"Spa pedikyur",ru:"Спа-педикюр",ky:"Спа педикюр",kk:"Спа педикюр"}, desc:{en:"Full care, exfoliation, massage and polish in a private chair.",uz:"To'liq parvarish, massaj va chiroyli qoplama.",ru:"Полный уход, пилинг, массаж и покрытие.",ky:"Толук кам көрүү, массаж жана каптоо.",kk:"Толық күтім, массаж және жабын."}},
+  {id:"facial", cat:"skin", dur:"60 min", price:"$50", name:{en:"Deep hydrating facial",uz:"Yuzni chuqur namlantirish",ru:"Глубокое увлажнение лица",ky:"Бетти терең нымдаштыруу",kk:"Бетті терең ылғалдандыру"}, desc:{en:"Gentle cleansing, hydration mask and glow serum.",uz:"Yumshoq tozalash, namlantiruvchi niqob va parvarish.",ru:"Бережное очищение, увлажняющая маска и сыворотка.",ky:"Жумшак тазалоо, нымдаштыруучу маска жана кам көрүү.",kk:"Жұмсақ тазарту, ылғалдандырушы маска және күтім."}},
+  {id:"brows", cat:"skin", dur:"35 min", price:"$20", name:{en:"Brow shaping & tint",uz:"Qosh shakli va bo'yash",ru:"Коррекция и окрашивание бровей",ky:"Каш формасы жана боёо",kk:"Қас пішіні және бояу"}, desc:{en:"Clean architecture and natural tint lasting up to 4 weeks.",uz:"Tabiiy shakl berish va 4 haftagacha saqlanadigan rang.",ru:"Архитектура и естественный оттенок до 4 недель.",ky:"Табигый форма берүү жана 4 жумага чейин боёк.",kk:"Табиғи пішін және 4 аптаға дейінгі реңк."}}
+];
 
-  // Demo: in production the form is sent to the owner's Telegram via a small backend / bot API.
-  const form = document.getElementById("bookingForm");
-  const ok = document.getElementById("ok");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const service = String(data.get("service") || "");
-    const date = String(data.get("date") || "");
-    ok.textContent = `✅ Demo preview: thanks, ${name}! Your "${service}" request for ${date} would be sent straight to the salon owner's Telegram.`;
-    ok.style.display = "block";
-    form.reset();
-    dateInput.min = today;
+const L = {
+  en:{back:"← Back to portfolio",demo_tag:"Live Landing Page Demo · Maftunbek Dev",order_site:"Order similar site →",n_srv:"Services",n_gal:"Gallery",n_rev:"Reviews",n_book:"Book",btn_book_top:"Book now",eyebrow:"Hair · Nails · Skin",h1:"Look your best, feel effortless.",lead:"Modern salon with certified stylists, premium products and zero waiting time. Pick a stylist and free time slot online in 30 seconds.",cta1:"Book an appointment",cta2:"See prices",st1:"1,200+ reviews",st2:"in business",st3:"expert stylists",srv_h2:"Services & prices",srv_p:"Filter by category and tap any service to pre-fill your booking.",c_all:"All",c_hair:"Hair",c_nails:"Nails",c_skin:"Skin",pick:"Select →",why_h2:"Why clients choose us",why_p:"We built the salon we always wanted to visit.",w1_t:"On time, always",w1_p:"Online booking with live time slots means zero queues.",w2_t:"Premium products",w2_p:"Certified professional brands safe for sensitive skin.",w3_t:"Hospital-grade hygiene",w3_p:"Every tool is sterilized after every client.",gal_h2:"Our work",gal_p:"Click any photo to view full size.",rev_h2:"What clients say",r1:'"Best balayage I\'ve ever had. Booking took literally 30 seconds."',r2:'"Super clean, friendly staff, and they actually started on time."',r3:'"My go-to place for nails. The gel lasts 3+ weeks every time."',bk_h2:"Book your visit",bk_p:"Choose your service, stylist and free time slot. Submit to preview the instant Telegram notification the owner receives.",f_name:"Your name",f_phone:"Phone",f_srv:"Service",f_date:"Date",f_spec:"Specialist",f_slot:"Available time slots",f_submit:"Request appointment",tg_prev_t:"Telegram Owner Notification (Demo)",tg_prev_cta:"Want this exact system for your business? → @maftunbek_dev",ok_msg:"✅ Booking preview generated! See the Telegram owner notification on the left."},
+  uz:{back:"← Portfolioga qaytish",demo_tag:"Jonli Landing Demo · Maftunbek Dev",order_site:"Shunday sayt buyurtma →",n_srv:"Xizmatlar",n_gal:"Galereya",n_rev:"Sharhlar",n_book:"Yozilish",btn_book_top:"Yozilish",eyebrow:"Soch · Tirnoq · Yuz parvarishi",h1:"O'zingizga ishonch, navbatsiz xizmat.",lead:"Sertifikatlangan ustalar, sifatli mahsulotlar va kutishlarsiz xizmat. 30 soniyada usta va bo'sh vaqtni tanlab onlayn yoziling.",cta1:"Onlayn yozilish",cta2:"Narxlarni ko'rish",st1:"1 200+ sharh",st2:"yillik tajriba",st3:"malakali usta",srv_h2:"Xizmatlar va narxlar",srv_p:"Bo'limni tanlang — istalgan xizmatni bossangiz, yozilish formasiga avtomatik tushadi.",c_all:"Hammasi",c_hair:"Soch",c_nails:"Tirnoq",c_skin:"Yuz",pick:"Tanlash →",why_h2:"Nega bizni tanlashadi?",why_p:"Har bir detal mijoz qulayligi uchun o'ylangan.",w1_t:"Navbatsiz va o'z vaqtida",w1_p:"Onlayn yozilish va jonli vaqt jadvali tufayli kutish yo'q.",w2_t:"Sifatli mahsulotlar",w2_p:"Faqat sertifikatlangan professional kosmetika ishlatiladi.",w3_t:"100% steril gigiyena",w3_p:"Har bir asbob har bir mijozdan so'ng sterillanadi.",gal_h2:"Ishlarimiz",gal_p:"Kattalashtirib ko'rish uchun rasmga bosing.",rev_h2:"Mijozlar fikri",r1:'"Eng zo\'r balayaj! Yozilish bor-yo\'g\'i 30 soniya oldi."',r2:'"Juda ozoda, xushmuomala jamoa va roppa-rosa vaqtida boshlashdi."',r3:'"Manikyur uchun doim shu yerga kelaman — 3 haftadan ko\'p turadi."',bk_h2:"Qabulga yozilish",bk_p:"Xizmat, usta va bo'sh vaqtni tanlang. Yuborganingizda salon egasiga Telegramda qanday xabar borishini ko'rasiz.",f_name:"Ismingiz",f_phone:"Telefon",f_srv:"Xizmat",f_date:"Sana",f_spec:"Usta",f_slot:"Bo'sh vaqtlar",f_submit:"Yozilishni tasdiqlash",tg_prev_t:"Salon egasiga Telegram xabari (Demo)",tg_prev_cta:"Biznesingizga shunday sayt kerakmi? → @maftunbek_dev",ok_msg:"✅ Ariza namunasi tayyor! Chap tomonda Telegramga boradigan xabarni ko'ring."},
+  ru:{back:"← Назад в портфолио",demo_tag:"Живое демо лендинга · Maftunbek Dev",order_site:"Заказать такой сайт →",n_srv:"Услуги",n_gal:"Галерея",n_rev:"Отзывы",n_book:"Запись",btn_book_top:"Записаться",eyebrow:"Волосы · Ногти · Уход",h1:"Безупречный образ без ожидания.",lead:"Сертифицированные мастера, премиальная косметика и запись за 30 секунд. Выберите услугу, мастера и свободное время онлайн.",cta1:"Записаться онлайн",cta2:"Смотреть цены",st1:"1 200+ отзывов",st2:"лет работы",st3:"топ-мастеров",srv_h2:"Услуги и цены",srv_p:"Фильтруйте по категориям и нажмите «Выбрать», чтобы сразу подставить услугу в форму.",c_all:"Все",c_hair:"Волосы",c_nails:"Ногти",c_skin:"Уход",pick:"Выбрать →",why_h2:"Почему выбирают нас",why_p:"Салон, в который хочется возвращаться.",w1_t:"Всегда вовремя",w1_p:"Онлайн-запись со свободными слотами — никаких очередей.",w2_t:"Премиум-уход",w2_p:"Только сертифицированные составы для чувствительной кожи.",w3_t:"Стерильность 100%",w3_p:"Инструменты проходят полную стерилизацию после каждого клиента.",gal_h2:"Наши работы",gal_p:"Нажмите на фото, чтобы открыть крупнее.",rev_h2:"Отзывы клиентов",r1:'"Лучший балаяж! Записалась буквально за 30 секунд."',r2:'"Очень чисто, приветливые мастера и приняли ровно по времени."',r3:'"Хожу сюда на маникюр — покрытие держится больше 3 недель."',bk_h2:"Онлайн-запись",bk_p:"Выберите услугу, мастера и свободный слот — увидите, какое уведомление мгновенно приходит владельцу в Telegram.",f_name:"Ваше имя",f_phone:"Телефон",f_srv:"Услуга",f_date:"Дата",f_spec:"Мастер",f_slot:"Свободное время",f_submit:"Отправить заявку",tg_prev_t:"Уведомление владельцу в Telegram (Демо)",tg_prev_cta:"Нужен такой же сайт для вашего бизнеса? → @maftunbek_dev",ok_msg:"✅ Готово! Посмотрите пример уведомления в Telegram слева."},
+  ky:{back:"← Портфолиого кайтуу",demo_tag:"Жандуу лендинг демо · Maftunbek Dev",order_site:"Ушундай сайт буюртма →",n_srv:"Кызматтар",n_gal:"Галерея",n_rev:"Пикирлер",n_book:"Жазылуу",btn_book_top:"Жазылуу",eyebrow:"Чач · Тырмак · Бет кам көрүү",h1:"Сулуулук жана кезексиз тейлөө.",lead:"Тажрыйбалуу адистер, сапаттуу каражаттар жана 30 секундда онлайн жазылуу. Адисти жана бош убакытты азыр тандаңыз.",cta1:"Онлайн жазылуу",cta2:"Бааларды көрүү",st1:"1 200+ пикир",st2:"жылдык тажрыйба",st3:"мыкты адис",srv_h2:"Кызматтар жана баалар",srv_p:"Категорияны тандап, кызматты бассаңыз формага дароо түшөт.",c_all:"Баары",c_hair:"Чач",c_nails:"Тырмак",c_skin:"Бет",pick:"Тандоо →",why_h2:"Эмне үчүн бизди тандашат?",why_p:"Ар бир кардар үчүн жогорку стандарт.",w1_t:"Дайыма өз убагында",w1_p:"Жандуу убакыт графиги — кезек күтүү жок.",w2_t:"Премиум каражаттар",w2_p:"Сертификатталган коопсуз профессионал бренддер.",w3_t:"Толук стерилдүүлүк",w3_p:"Ар бир кардардан кийин шаймандар стерилденет.",gal_h2:"Биздин иштер",gal_p:"Чоңойтуп көрүү үчүн сүрөттү басыңыз.",rev_h2:"Кардарлардын пикирлери",r1:'"Эң мыкты балаяж! Жазылуу болгону 30 секунд алды."',r2:'"Абдан таза, сылык жамаат жана так убагында башташты."',r3:'"Маникюр 3 жумадан ашык сакталат, дайыма ушул жерге келем."',bk_h2:"Кабыл алууга жазылуу",bk_p:"Кызмат, адис жана бош убакытты тандаңыз — салон ээсине Telegramга кандай билдирүү барарын көрөсүз.",f_name:"Атыңыз",f_phone:"Телефон",f_srv:"Кызмат",f_date:"Күнү",f_spec:"Адис",f_slot:"Бош убакыттар",f_submit:"Жазылууну жөнөтүү",tg_prev_t:"Ээсине Telegram билдирүүсү (Демо)",tg_prev_cta:"Бизнесиңизге ушундай сайт керекпи? → @maftunbek_dev",ok_msg:"✅ Даяр! Сол жакта Telegramга барчу билдирүүнү көрүңүз."},
+  kk:{back:"← Портфолиоға оралу",demo_tag:"Тірі лендинг демо · Maftunbek Dev",order_site:"Осындай сайт тапсырыс →",n_srv:"Қызметтер",n_gal:"Галерея",n_rev:"Пікірлер",n_book:"Жазылу",btn_book_top:"Жазылу",eyebrow:"Шаш · Тырнақ · Бет күтімі",h1:"Мінсіз келбет, кезексіз қызмет.",lead:"Сертификатталған мамандар, сапалы косметика және 30 секундта онлайн жазылу. Маман мен бос уақытты қазір таңдаңыз.",cta1:"Онлайн жазылу",cta2:"Бағаларды көру",st1:"1 200+ пікір",st2:"жыл тәжірибе",st3:"үздік маман",srv_h2:"Қызметтер мен бағалар",srv_p:"Санатты таңдап, қызметті бассаңыз формаға автоматты түрде түседі.",c_all:"Барлығы",c_hair:"Шаш",c_nails:"Тырнақ",c_skin:"Бет",pick:"Таңдау →",why_h2:"Неліктен бізді таңдайды?",why_p:"Әр клиентке жоғары стандарт.",w1_t:"Әрдайым уақытында",w1_p:"Тірі уақыт кестесі — ешқандай кезек жоқ.",w2_t:"Премиум өнімдер",w2_p:"Сезімтал теріге қауіпсіз сертификатталған брендтер.",w3_t:"100% стерильділік",w3_p:"Әр клиенттен кейін барлық құрал стерильденеді.",gal_h2:"Біздің жұмыстар",gal_p:"Үлкейтіп көру үшін суретті басыңыз.",rev_h2:"Клиенттер пікірі",r1:'"Ең керемет балаяж! Жазылу небәрі 30 секунд алды."',r2:'"Өте таза, сыпайы ұжым және дәл уақытында қабылдады."',r3:'"Маникюр 3 аптадан артық сақталады, үнемі осында келемін."',bk_h2:"Қабылдауға жазылу",bk_p:"Қызмет, маман және бос уақытты таңдаңыз — салон иесіне Telegram-ға қандай хабарлама баратынын көресіз.",f_name:"Атыңыз",f_phone:"Телефон",f_srv:"Қызмет",f_date:"Күні",f_spec:"Маман",f_slot:"Бос уақыттар",f_submit:"Өтінім жіберу",tg_prev_t:"Иесіне Telegram хабарламасы (Демо)",tg_prev_cta:"Бизнесіңізге осындай сайт керек пе? → @maftunbek_dev",ok_msg:"✅ Дайын! Сол жақта Telegram-ға баратын хабарламаны көріңіз."}
+};
+
+let lang = (() => {
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p && L[p]) return p;
+  const s = localStorage.getItem("mdev_lang");
+  return (s && L[s]) ? s : "en";
+})();
+let activeCat = "all";
+let selectedSpec = "Elena (Top Stylist)";
+let selectedSlot = "11:30";
+
+const dateInput = document.getElementById("bookingDate");
+const today = new Date().toISOString().split("T")[0];
+dateInput.min = today;
+dateInput.value = today;
+
+function renderServices(){
+  const t = L[lang];
+  const grid = document.getElementById("srvGrid");
+  grid.innerHTML = SERVICES.map(s => `
+    <article class="card ${activeCat !== 'all' && s.cat !== activeCat ? 'hidden' : ''}">
+      <div class="srv-meta"><span class="srv-dur">${s.dur}</span></div>
+      <h3>${s.name[lang]}</h3>
+      <p>${s.desc[lang]}</p>
+      <div class="card-foot">
+        <span class="price">${s.price}</span>
+        <button type="button" class="pick-btn" data-srv-id="${s.id}">${t.pick}</button>
+      </div>
+    </article>`).join("");
+  grid.querySelectorAll(".pick-btn").forEach(b => b.onclick = () => {
+    document.getElementById("srvSelect").value = b.dataset.srvId;
+    document.getElementById("book").scrollIntoView({behavior:"smooth"});
   });
+
+  const sel = document.getElementById("srvSelect");
+  const prev = sel.value;
+  sel.innerHTML = SERVICES.map(s => `<option value="${s.id}">${s.name[lang]} (${s.price})</option>`).join("");
+  if (prev) sel.value = prev;
+}
+
+function applyLang(l){
+  lang = L[l] ? l : "en";
+  localStorage.setItem("mdev_lang", lang);
+  document.documentElement.lang = lang;
+  const t = L[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+  });
+  document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  renderServices();
+}
+
+document.querySelectorAll(".lang-sw button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+document.querySelectorAll("#catTabs .cat-tab").forEach(b => b.onclick = () => {
+  activeCat = b.dataset.cat;
+  document.querySelectorAll("#catTabs .cat-tab").forEach(x => x.classList.toggle("active", x === b));
+  renderServices();
+});
+document.querySelectorAll("#specChips .chip").forEach(b => b.onclick = () => {
+  selectedSpec = b.dataset.spec;
+  document.querySelectorAll("#specChips .chip").forEach(x => x.classList.toggle("active", x === b));
+});
+document.querySelectorAll("#slotChips .chip:not(:disabled)").forEach(b => b.onclick = () => {
+  selectedSlot = b.dataset.slot;
+  document.querySelectorAll("#slotChips .chip:not(:disabled)").forEach(x => x.classList.toggle("active", x === b));
+});
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+document.querySelectorAll("#galleryGrid figure").forEach(fig => fig.onclick = () => {
+  document.getElementById("lbImg").src = fig.querySelector("img").src;
+  document.getElementById("lbCap").textContent = fig.dataset.cap || "";
+  lb.classList.add("open");
+});
+document.getElementById("lbClose").onclick = () => lb.classList.remove("open");
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+
+// Form submit -> realistic Telegram owner preview
+document.getElementById("bookingForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = String(fd.get("name") || "").trim();
+  const phone = String(fd.get("phone") || "").trim();
+  const srvObj = SERVICES.find(s => s.id === fd.get("service")) || SERVICES[0];
+  const date = String(fd.get("date") || today);
+
+  document.getElementById("tgBubble").textContent =
+    `🔔 New Salon Booking\n\n` +
+    `✂️ Service: ${srvObj.name[lang]} (${srvObj.price})\n` +
+    `👩 Specialist: ${selectedSpec}\n` +
+    `📅 Date & time: ${date} at ${selectedSlot}\n` +
+    `👤 Client: ${name}\n` +
+    `📞 Phone: ${phone}`;
+  document.getElementById("tgPreview").classList.add("show");
+  const ok = document.getElementById("ok");
+  ok.textContent = L[lang].ok_msg;
+  ok.style.display = "block";
+});
+
+applyLang(lang);
 </script>
 </body>
 </html>

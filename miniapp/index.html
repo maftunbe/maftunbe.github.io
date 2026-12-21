@@ -3,59 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Demo Mini App — Maftunbek Dev</title>
-<meta name="description" content="Telegram Mini App coffee shop demo by Maftunbek Dev. Browse categories, add items to cart, and send orders to Telegram with server-side price validation.">
+<title>Demo Coffee Mini App — Maftunbek Dev</title>
+<meta name="description" content="Interactive Telegram Mini App shop demo: search, category tabs, product details, slide-up cart drawer, and server-side price validation.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
     --bg:var(--tg-theme-bg-color,#ffffff);
-    --text:var(--tg-theme-text-color,#1c1c1e);
-    --hint:var(--tg-theme-hint-color,#6e6e73);
-    --btn:var(--tg-theme-button-color,#1e6fd9);
+    --text:var(--tg-theme-text-color,#14171c);
+    --hint:var(--tg-theme-hint-color,#6b7280);
+    --btn:var(--tg-theme-button-color,#10b981);
     --btn-text:var(--tg-theme-button-text-color,#ffffff);
-    --card:var(--tg-theme-secondary-bg-color,#f2f2f7);
+    --card:var(--tg-theme-secondary-bg-color,#f3f4f6);
+    --line:rgba(128,128,128,.16);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:var(--bg);color:var(--text);
-    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
-    max-width:720px;margin:0 auto;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));
+    max-width:760px;margin:0 auto;
   }
+  button,input{font:inherit;color:inherit}
+
+  /* Web preview bar (hidden inside Telegram) */
   .preview-bar{
     display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-    padding:9px 16px;font-size:12.5px;background:#0d1117;color:#e6edf3;
+    padding:9px 16px;font-size:12.5px;background:#0f141c;color:#e6edf3;
   }
-  .preview-bar a{color:#7ee0b5;font-weight:600;text-decoration:none}
+  .preview-bar a{color:#6ee7b7;font-weight:700;text-decoration:none}
   .preview-bar a:hover{text-decoration:underline}
-  header{padding:18px 16px 8px}
-  header h1{font-size:22px;letter-spacing:-.01em}
-  header p{color:var(--hint);font-size:14px;margin-top:2px}
-  .tabs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
+  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);border-radius:7px;padding:2px}
+  .lang-sw button{
+    background:transparent;border:0;color:#9aa5b4;padding:3px 6px;border-radius:5px;
+    font-size:11px;font-weight:700;cursor:pointer;
+  }
+  .lang-sw button.active{background:#fff;color:#0f141c}
+
+  /* Header */
+  header{
+    padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  header h1{font-size:21px;letter-spacing:-.02em}
+  header p{color:var(--hint);font-size:13px;margin-top:2px}
+  .cart-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 13px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .cart-count{
+    background:var(--btn);color:var(--btn-text);border-radius:999px;
+    min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;
+  }
+
+  /* Search & Sticky Tabs */
+  .controls{
+    position:sticky;top:0;z-index:8;background:var(--bg);
+    padding:6px 16px 10px;border-bottom:1px solid var(--line);
+  }
+  .search-wrap{position:relative;margin-bottom:10px}
+  .search-wrap input{
+    width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 14px 10px 36px;font-size:14.5px;outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--btn)}
+  .search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6;pointer-events:none}
+  .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
   .tab{
-    border:0;background:var(--card);color:var(--text);padding:8px 15px;border-radius:999px;
-    font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;
+    border:0;background:var(--card);color:var(--text);padding:7px 14px;border-radius:999px;
+    font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;
   }
   .tab.on{background:var(--btn);color:var(--btn-text)}
-  .tab:focus-visible,.qty button:focus-visible,.fallback:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 16px}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 16px}
   @media(min-width:580px){.grid{grid-template-columns:repeat(3,1fr)}}
-  .item{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .img-box{aspect-ratio:1;position:relative;background:rgba(142,142,147,.16);display:grid;place-items:center;overflow:hidden}
+  .empty{grid-column:1/-1;text-align:center;color:var(--hint);padding:36px 16px;font-size:14.5px}
+  .item{
+    background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    border:1px solid var(--line);transition:transform .15s;
+  }
+  .img-box{
+    aspect-ratio:1;position:relative;background:rgba(142,142,147,.16);
+    display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  }
   .img-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .img-fallback{font-size:38px;display:none}
+  .tag-pill{
+    position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px);
+  }
   .badge{
     position:absolute;top:8px;right:8px;background:var(--btn);color:var(--btn-text);
     border-radius:999px;min-width:26px;height:26px;display:none;align-items:center;
-    justify-content:center;font-weight:700;font-size:13px;padding:0 8px;
-    box-shadow:0 2px 6px rgba(0,0,0,.22);
+    justify-content:center;font-weight:800;font-size:13px;padding:0 8px;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
   }
-  .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
-  .name{font-weight:600;font-size:15px}
+  .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .name{font-weight:700;font-size:15px;cursor:pointer}
   .desc{color:var(--hint);font-size:12.5px;flex:1}
   .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-  .price{font-weight:700}
+  .price{font-weight:800;font-size:15px}
   .qty{display:flex;align-items:center;gap:6px}
   .qty button{
     width:30px;height:30px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-text);
@@ -63,55 +113,150 @@
     display:inline-flex;align-items:center;justify-content:center;
   }
   .qty .minus{display:none;background:transparent;color:var(--btn);border:2px solid var(--btn)}
+
+  /* Bottom Order Bar (Web preview) */
+  .fallback-bar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    width:calc(100% - 32px);max-width:728px;display:none;gap:8px;z-index:15;
+  }
   .fallback{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));
-    width:calc(100% - 32px);max-width:688px;
-    padding:15px 18px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);
-    font-size:16px;font-weight:600;display:none;cursor:pointer;
-    box-shadow:0 10px 24px rgba(0,0,0,.22);
+    flex:1;padding:14px 18px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);
+    font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.24);
   }
+  .cart-open-btn{
+    padding:14px 16px;border:1px solid var(--line);border-radius:14px;
+    background:var(--bg);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;
+    box-shadow:0 12px 28px rgba(0,0,0,.18);
+  }
+
+  /* Bottom Sheet Modal (Product detail, Cart Drawer & Receipt) */
+  .sheet-backdrop{
+    position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .sheet-backdrop.open{display:flex}
+  .sheet{
+    background:var(--bg);color:var(--text);width:100%;max-width:560px;
+    border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));
+    max-height:86vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(0,0,0,.3);
+  }
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .sheet-head h2{font-size:18px;font-weight:800}
+  .close-btn{
+    width:32px;height:32px;border-radius:50%;border:0;background:var(--card);color:var(--text);
+    font-size:16px;font-weight:700;cursor:pointer;
+  }
+  .detail-img{width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:14px;background:var(--card)}
+  .detail-img img{width:100%;height:100%;object-fit:cover}
+  .detail-meta{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px}
+  .cart-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .cart-row-name{font-weight:700;font-size:14.5px}
+  .cart-row-sub{font-size:12.5px;color:var(--hint)}
+  .cart-total{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 0;font-size:17px;font-weight:800;
+  }
+  .sheet-btn{
+    width:100%;padding:14px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-text);
+    font-size:15.5px;font-weight:700;cursor:pointer;
+  }
+  .sheet-btn.sec{background:var(--card);color:var(--text);margin-top:8px}
+  .receipt-box{
+    background:#17212b;color:#eef3f8;border-radius:14px;padding:14px;
+    font-size:13.5px;line-height:1.55;white-space:pre-line;margin-bottom:14px;
+  }
+  .receipt-links{display:grid;gap:8px}
+  .receipt-links a{
+    display:block;text-align:center;padding:12px;border-radius:12px;font-weight:700;text-decoration:none;
+    font-size:14.5px;
+  }
+  .receipt-links a.primary{background:var(--btn);color:var(--btn-text)}
+  .receipt-links a.outline{background:var(--card);color:var(--text)}
+
   .note{color:var(--hint);font-size:12px;text-align:center;padding:18px 16px}
-  .note a{color:var(--btn);text-decoration:none;font-weight:600}
-  .toast{
-    position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-    background:#1c1c1e;color:#fff;padding:12px 18px;border-radius:12px;
-    font-size:14px;display:none;z-index:20;max-width:92%;text-align:center;
-    box-shadow:0 10px 28px rgba(0,0,0,.3);
-  }
+  .note a{color:var(--btn);text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 <div class="preview-bar" id="previewBar">
-  <a href="../">← Portfolio</a>
-  <span>Web preview · <a href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer">Open in Telegram →</a></span>
+  <a href="../" data-i18n="back">← Portfolio</a>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <div class="lang-sw">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="uz">UZ</button>
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="ky">KG</button>
+      <button type="button" data-lang="kk">KZ</button>
+    </div>
+    <a href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer" data-i18n="open_tg">Open in Telegram →</a>
+  </div>
 </div>
+
 <header>
-  <h1>☕ Demo Coffee Shop</h1>
-  <p>Tap + to add items · order right inside Telegram</p>
+  <div>
+    <h1>☕ Demo Coffee Shop</h1>
+    <p data-i18n="subtitle">Tap any item for details or + to add to cart</p>
+  </div>
+  <button type="button" class="cart-pill" id="headerCartBtn" aria-label="Open cart">
+    🛒 <span class="cart-count" id="headerCount">0</span>
+  </button>
 </header>
-<nav class="tabs" id="tabs" aria-label="Product categories"></nav>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-ico" aria-hidden="true">🔍</span>
+    <input id="searchInput" type="search" placeholder="Search coffee, desserts...">
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Product categories"></nav>
+</div>
+
 <main class="grid" id="grid"></main>
-<p class="note">Demo Mini App by <b>Maftunbek Dev</b> · <a href="https://maftunbe.github.io">maftunbe.github.io</a></p>
-<button class="fallback" id="fallback" type="button"></button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="note">Demo Mini App by <b>Maftunbek Dev</b> · <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a></p>
+
+<div class="fallback-bar" id="fallbackBar">
+  <button class="cart-open-btn" id="openCartBtn" type="button">🛒</button>
+  <button class="fallback" id="fallback" type="button"></button>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheetContent"></div>
+</div>
 
 <script>
-// Catalog (must stay synced with bots/miniapp-bot/bot.py — prices are re-checked server-side)
+// Catalog — IDs 1..8 and prices stay 100% synced with bots/miniapp-bot/bot.py
 const PRODUCTS = [
-  {id:1,cat:"Coffee",emoji:"☕",name:"Cappuccino",desc:"Double shot, silky milk",price:3.5,img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=70"},
-  {id:2,cat:"Coffee",emoji:"🥛",name:"Latte",desc:"Mild & creamy",price:3.8,img:"https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&q=70"},
-  {id:3,cat:"Coffee",emoji:"☕",name:"Flat White",desc:"Strong & smooth",price:4.0,img:"https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=400&q=70"},
-  {id:4,cat:"Coffee",emoji:"🧊",name:"Iced Americano",desc:"Cold, bold, refreshing",price:3.2,img:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=70"},
-  {id:5,cat:"Desserts",emoji:"🍰",name:"Cheesecake",desc:"New York style",price:4.5,img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=70"},
-  {id:6,cat:"Desserts",emoji:"🥐",name:"Croissant",desc:"Fresh, butter",price:2.5,img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=70"},
-  {id:7,cat:"Desserts",emoji:"🍫",name:"Brownie",desc:"Dark chocolate",price:3.0,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=70"},
-  {id:8,cat:"Merch",emoji:"🥤",name:"Branded mug",desc:"Ceramic, 350 ml",price:9.0,img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=70"},
+  {id:1,cat:"Coffee",tag:"250 ml",emoji:"☕",name:"Cappuccino",desc:"Double espresso shot with silky steamed microfoam.",price:3.5,img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=75"},
+  {id:2,cat:"Coffee",tag:"300 ml",emoji:"🥛",name:"Latte",desc:"Smooth single origin espresso with creamy milk.",price:3.8,img:"https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=500&q=75"},
+  {id:3,cat:"Coffee",tag:"200 ml",emoji:"☕",name:"Flat White",desc:"Bold double ristretto balanced with velvety milk.",price:4.0,img:"https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=500&q=75"},
+  {id:4,cat:"Coffee",tag:"350 ml",emoji:"🧊",name:"Iced Americano",desc:"Chilled double shot over crystal ice — crisp and bold.",price:3.2,img:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&q=75"},
+  {id:5,cat:"Desserts",tag:"140 g",emoji:"🍰",name:"Cheesecake",desc:"Classic New York creamy cheesecake on butter biscuit base.",price:4.5,img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&q=75"},
+  {id:6,cat:"Desserts",tag:"85 g",emoji:"🥐",name:"Croissant",desc:"Warm, flaky French butter croissant baked every morning.",price:2.5,img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=75"},
+  {id:7,cat:"Desserts",tag:"110 g",emoji:"🍫",name:"Brownie",desc:"Rich dark Belgian chocolate brownie with fudge center.",price:3.0,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=75"},
+  {id:8,cat:"Merch",tag:"350 ml",emoji:"🥤",name:"Branded mug",desc:"Matte ceramic coffee mug, dishwasher safe.",price:9.0,img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&q=75"}
 ];
+
+const UI = {
+  en:{back:"← Portfolio",open_tg:"Open in Telegram →",subtitle:"Tap any item for details or + to add to cart",search:"Search coffee, desserts...",all:"All",empty:"No items match your search.",cart:"Your Cart",cart_empty:"Your cart is empty. Tap + on any product to add it.",total:"Total",clear:"Clear cart",checkout:"Place Order",add:"Add to cart",order_lbl:"Order",items_lbl:"items",item_lbl:"item",receipt_t:"Order Sent to Bot (Preview)",receipt_tg:"Try real checkout in @MaftunbekAIBot →",receipt_order:"Order a Mini App for your store →"},
+  uz:{back:"← Portfolio",open_tg:"Telegramda ochish →",subtitle:"Batafsil ko'rish uchun mahsulotni yoki savatga + ni bosing",search:"Qahva, shirinlik qidirish...",all:"Hammasi",empty:"Hech narsa topilmadi.",cart:"Savatingiz",cart_empty:"Savat bo'sh. Mahsulot qo'shish uchun + tugmasini bosing.",total:"Jami",clear:"Savatni tozalash",checkout:"Buyurtma berish",add:"Savatga qo'shish",order_lbl:"Buyurtma",items_lbl:"ta",item_lbl:"ta",receipt_t:"Botga yuboriladigan buyurtma (Demo)",receipt_tg:"Haqiqiy botda sinash: @MaftunbekAIBot →",receipt_order:"Do'koningizga Mini App buyurtma →"},
+  ru:{back:"← Портфолио",open_tg:"Открыть в Telegram →",subtitle:"Нажмите на товар для деталей или + чтобы добавить",search:"Поиск кофе, десертов...",all:"Все",empty:"Ничего не найдено.",cart:"Корзина",cart_empty:"Корзина пуста. Нажмите + на любом товаре.",total:"Итого",clear:"Очистить",checkout:"Оформить заказ",add:"В корзину",order_lbl:"Заказать",items_lbl:"шт.",item_lbl:"шт.",receipt_t:"Заказ для бота (Превью)",receipt_tg:"Попробовать в @MaftunbekAIBot →",receipt_order:"Заказать Mini App для вашего магазина →"},
+  ky:{back:"← Портфолио",open_tg:"Telegramдан ачуу →",subtitle:"Толук көрүү үчүн товарды же себетке + басыңыз",search:"Кофе, десерт издөө...",all:"Баары",empty:"Эч нерсе табылган жок.",cart:"Себет",cart_empty:"Себет бош. Кошуу үчүн + баскычын басыңыз.",total:"Жалпы",clear:"Тазалоо",checkout:"Буюртма берүү",add:"Себетке кошуу",order_lbl:"Буюртма",items_lbl:"даана",item_lbl:"даана",receipt_t:"Ботко жиберилчү буюртма (Демо)",receipt_tg:"Чыныгы ботто көрүү: @MaftunbekAIBot →",receipt_order:"Дүкөнүңүзгө Mini App буюртма →"},
+  kk:{back:"← Портфолио",open_tg:"Telegram-да ашу →",subtitle:"Толық көру үшін тауарды немесе себетке + басыңыз",search:"Кофе, десерт іздеу...",all:"Барлығы",empty:"Ештеңе табылмады.",cart:"Себет",cart_empty:"Себет бос. Қосу үшін + батырмасын басыңыз.",total:"Барлығы",clear:"Тазалау",checkout:"Тапсырыс беру",add:"Себетке қосу",order_lbl:"Тапсырыс",items_lbl:"дана",item_lbl:"дана",receipt_t:"Ботқа жіберілетін тапсырыс (Демо)",receipt_tg:"Нақты ботта көру: @MaftunbekAIBot →",receipt_order:"Дүкеніңізге Mini App тапсырыс →"}
+};
+
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const inTelegram = !!(tg && tg.initData);
 const cart = {};
 let current = "All";
-let toastTimer = null;
+let query = "";
+let lang = (() => {
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p && UI[p]) return p;
+  const s = localStorage.getItem("mdev_lang");
+  return (s && UI[s]) ? s : "en";
+})();
 
 if (tg) { tg.ready(); tg.expand(); }
 
@@ -122,11 +267,25 @@ const count = () => Object.values(cart).reduce((a,b) => a+b, 0);
 
 if (!inTelegram) $("previewBar").style.display = "flex";
 
+function applyLang(l){
+  lang = UI[l] ? l : "en";
+  localStorage.setItem("mdev_lang", lang);
+  const t = UI[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
+  $("searchInput").placeholder = t.search;
+  document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  renderTabs();
+  renderGrid();
+  updateButton();
+}
+
 function renderTabs(){
   const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
-  $("tabs").innerHTML = cats.map(c =>
-    `<button type="button" class="tab ${c===current?'on':''}" aria-pressed="${c===current}" data-c="${c}">${c}</button>`
-  ).join("");
+  $("tabs").innerHTML = cats.map(c => {
+    const n = c === "All" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c).length;
+    const label = c === "All" ? UI[lang].all : c;
+    return `<button type="button" class="tab ${c===current?'on':''}" data-c="${c}">${label} (${n})</button>`;
+  }).join("");
   $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {
     current = b.dataset.c;
     renderTabs();
@@ -135,28 +294,38 @@ function renderTabs(){
 }
 
 function renderGrid(){
-  const list = PRODUCTS.filter(p => current==="All" || p.cat===current);
+  const q = query.trim().toLowerCase();
+  const list = PRODUCTS.filter(p =>
+    (current === "All" || p.cat === current) &&
+    (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+  );
+  if (!list.length) {
+    $("grid").innerHTML = `<div class="empty">${UI[lang].empty}</div>`;
+    return;
+  }
   $("grid").innerHTML = list.map(p => `
     <article class="item">
-      <div class="img-box">
+      <div class="img-box" data-open="${p.id}">
         <img src="${p.img}" alt="${p.name}" loading="lazy" width="400" height="400" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
         <span class="img-fallback" aria-hidden="true">${p.emoji}</span>
+        <span class="tag-pill">${p.tag}</span>
         <span class="badge" id="b${p.id}"></span>
       </div>
       <div class="info">
-        <div class="name">${p.name}</div>
+        <div class="name" data-open="${p.id}">${p.name}</div>
         <div class="desc">${p.desc}</div>
         <div class="row">
           <span class="price">${money(p.price)}</span>
           <span class="qty">
-            <button type="button" class="minus" id="m${p.id}" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button>
-            <button type="button" class="plus" data-id="${p.id}" aria-label="Add one ${p.name}">+</button>
+            <button type="button" class="minus" id="m${p.id}" data-id="${p.id}" aria-label="Remove ${p.name}">−</button>
+            <button type="button" class="plus" data-id="${p.id}" aria-label="Add ${p.name}">+</button>
           </span>
         </div>
       </div>
     </article>`).join("");
   $("grid").querySelectorAll(".plus").forEach(b => b.onclick = () => change(+b.dataset.id, 1));
   $("grid").querySelectorAll(".minus").forEach(b => b.onclick = () => change(+b.dataset.id, -1));
+  $("grid").querySelectorAll("[data-open]").forEach(el => el.onclick = () => openDetail(+el.dataset.open));
   list.forEach(p => paintItem(p.id));
 }
 
@@ -177,21 +346,68 @@ function change(id, d){
 }
 
 function updateButton(){
-  const n = count(), label = `Order · ${n} item${n>1?'s':''} · ${money(total())}`;
+  const n = count(), t = UI[lang];
+  $("headerCount").textContent = n;
+  const unit = n === 1 ? t.item_lbl : t.items_lbl;
+  const label = `${t.order_lbl} · ${n} ${unit} · ${money(total())}`;
   if (inTelegram) {
     if (n) { tg.MainButton.setText(label); tg.MainButton.show(); } else tg.MainButton.hide();
   } else {
     $("fallback").textContent = label;
-    $("fallback").style.display = n ? "block" : "none";
+    $("fallbackBar").style.display = n ? "flex" : "none";
   }
 }
 
-function showToast(msg){
-  const t = $("toast");
-  t.textContent = msg;
-  t.style.display = "block";
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.style.display = "none"; }, 4500);
+function openSheet(html){
+  $("sheetContent").innerHTML = html;
+  $("sheetBackdrop").classList.add("open");
+  const close = $("sheetContent").querySelector(".close-btn");
+  if (close) close.onclick = closeSheet;
+}
+function closeSheet(){ $("sheetBackdrop").classList.remove("open"); }
+
+function openDetail(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const q = cart[id] || 0;
+  openSheet(`
+    <div class="sheet-head"><h2>${p.name}</h2><button type="button" class="close-btn" aria-label="Close">✕</button></div>
+    <div class="detail-img"><img src="${p.img}" alt="${p.name}"></div>
+    <p style="color:var(--hint);font-size:14.5px">${p.desc}</p>
+    <div class="detail-meta"><span style="color:var(--hint);font-size:13.5px">${p.cat} · ${p.tag}</span><strong style="font-size:20px">${money(p.price)}</strong></div>
+    <button type="button" class="sheet-btn" id="detailAdd">${UI[lang].add} (${q ? q + ' → ' + (q+1) : '1'})</button>
+  `);
+  $("detailAdd").onclick = () => { change(id, 1); closeSheet(); };
+}
+
+function openCart(){
+  const t = UI[lang];
+  const entries = Object.entries(cart).map(([id,q]) => ({p: PRODUCTS.find(x => x.id === +id), q})).filter(x => x.p);
+  if (!entries.length) {
+    openSheet(`
+      <div class="sheet-head"><h2>${t.cart}</h2><button type="button" class="close-btn" aria-label="Close">✕</button></div>
+      <p style="color:var(--hint);padding:16px 0">${t.cart_empty}</p>
+    `);
+    return;
+  }
+  openSheet(`
+    <div class="sheet-head"><h2>${t.cart} (${count()})</h2><button type="button" class="close-btn" aria-label="Close">✕</button></div>
+    ${entries.map(({p,q}) => `
+      <div class="cart-row">
+        <div><div class="cart-row-name">${p.name}</div><div class="cart-row-sub">${money(p.price)} × ${q} = ${money(p.price*q)}</div></div>
+        <span class="qty">
+          <button type="button" class="minus" style="display:inline-flex" data-cd="${p.id}">−</button>
+          <button type="button" class="plus" data-cu="${p.id}">+</button>
+        </span>
+      </div>`).join("")}
+    <div class="cart-total"><span>${t.total}</span><span>${money(total())}</span></div>
+    <button type="button" class="sheet-btn" id="cartSubmit">${t.checkout} · ${money(total())}</button>
+    <button type="button" class="sheet-btn sec" id="cartClear">${t.clear}</button>
+  `);
+  $("sheetContent").querySelectorAll("[data-cu]").forEach(b => b.onclick = () => { change(+b.dataset.cu, 1); openCart(); });
+  $("sheetContent").querySelectorAll("[data-cd]").forEach(b => b.onclick = () => { change(+b.dataset.cd, -1); openCart(); });
+  $("cartClear").onclick = () => { Object.keys(cart).forEach(k => delete cart[k]); renderGrid(); updateButton(); closeSheet(); };
+  $("cartSubmit").onclick = submit;
 }
 
 function submit(){
@@ -200,15 +416,31 @@ function submit(){
   if (inTelegram) {
     tg.sendData(JSON.stringify({items}));
   } else {
-    showToast("✅ In Telegram this order goes straight to the shop bot. Try it: t.me/MaftunbekAIBot");
+    const t = UI[lang];
+    const lines = items.map(({id,q}) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return `• ${p.name} × ${q} = ${money(p.price * q)}`;
+    }).join("\n");
+    openSheet(`
+      <div class="sheet-head"><h2>${t.receipt_t}</h2><button type="button" class="close-btn" aria-label="Close">✕</button></div>
+      <div class="receipt-box">🔔 New Mini App Order (server-verified)\n\n${lines}\n\nTotal: ${money(total())}</div>
+      <div class="receipt-links">
+        <a class="primary" href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer">${t.receipt_tg}</a>
+        <a class="outline" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">${t.receipt_order}</a>
+      </div>
+    `);
   }
 }
 
-if (inTelegram) tg.MainButton.onClick(submit);
+$("sheetBackdrop").onclick = e => { if (e.target === $("sheetBackdrop")) closeSheet(); };
+$("headerCartBtn").onclick = openCart;
+$("openCartBtn").onclick = openCart;
 $("fallback").onclick = submit;
-renderTabs();
-renderGrid();
-updateButton();
+$("searchInput").oninput = e => { query = e.target.value; renderGrid(); };
+document.querySelectorAll(".lang-sw button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+if (inTelegram) tg.MainButton.onClick(submit);
+
+applyLang(lang);
 </script>
 </body>
 </html>
