@@ -119,22 +119,57 @@
   .trust-strip strong{color:var(--ink);font-weight:800}
 
   .hero-media{position:relative}
-  .hero-frame{
-    border-radius:28px 28px 28px 8px;overflow:hidden;border:1px solid var(--line);
-    box-shadow:var(--shadow);background:var(--bg-soft);aspect-ratio:16/10;
+  .hero-collage{
+    display:grid;grid-template-columns:1.18fr .82fr;grid-template-rows:1.12fr .88fr;
+    gap:14px;height:490px;
   }
-  .hero-frame img{width:100%;height:100%;object-fit:cover}
+  .hc-tile{
+    position:relative;overflow:hidden;border-radius:22px;
+    border:1px solid var(--line);background:var(--bg-soft);box-shadow:var(--shadow);
+  }
+  .hc-tile.hc-main{grid-row:1 / span 2;border-radius:28px 18px 18px 8px}
+  .hc-tile img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .45s ease}
+  .hc-tile.hc-inter img{object-position:center center}
+  .hc-tile:hover img{transform:scale(1.04)}
+  .hc-cap{
+    position:absolute;left:12px;bottom:12px;
+    background:rgba(27,22,19,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#FAF7F2;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+  }
   .hero-float{
-    position:absolute;left:-20px;bottom:-18px;background:rgba(255,255,255,.94);
-    backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;
-    padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;max-width:290px;
+    position:absolute;right:14px;bottom:-22px;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;
+    padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;max-width:255px;z-index:2;
   }
   .hero-float-ic{
-    width:40px;height:40px;border-radius:12px;background:var(--gold-tint);
-    color:var(--gold-dark);display:grid;place-items:center;font-size:19px;flex-shrink:0;
+    width:36px;height:36px;border-radius:11px;background:var(--gold-tint);
+    color:var(--gold-dark);display:grid;place-items:center;font-size:17px;flex-shrink:0;
   }
-  .hero-float b{display:block;font-size:13.5px;color:var(--ink);line-height:1.25}
-  .hero-float span{font-size:12px;color:var(--muted)}
+  .hero-float b{display:block;font-size:13px;color:var(--ink);line-height:1.2}
+  .hero-float span{font-size:11.5px;color:var(--muted)}
+
+  /* Lookbook */
+  .look-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .look-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+  }
+  .look-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow)}
+  .look-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-soft)}
+  .look-img img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .45s ease}
+  .look-card:hover .look-img img{transform:scale(1.04)}
+  .look-badge{
+    position:absolute;top:14px;left:14px;
+    background:rgba(255,255,255,.92);color:var(--ink);font-size:11.5px;font-weight:800;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  }
+  .look-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .look-body h3{font-size:21px}
+  .look-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+  .look-meta strong{color:var(--ink);font-size:16px;font-weight:800}
+  .look-btn{margin-top:auto;width:100%}
 
   /* Sections */
   section{padding:72px 0}
@@ -309,13 +344,16 @@
 
   @media(max-width:960px){
     .hero,.booking-wrap{grid-template-columns:1fr;gap:34px}
-    .srv-grid,.masters-grid,.rev-grid{grid-template-columns:1fr 1fr}
-    .hero-float{left:12px;bottom:12px}
+    .srv-grid,.masters-grid,.rev-grid,.look-grid{grid-template-columns:1fr 1fr}
+    .hero-collage{height:420px}
+    .hero-float{left:10px;top:10px}
   }
   @media(max-width:680px){
     .nav-links{display:none}
     .demo-tag{display:none}
-    .srv-grid,.masters-grid,.rev-grid,.row{grid-template-columns:1fr}
+    .srv-grid,.masters-grid,.rev-grid,.look-grid,.row{grid-template-columns:1fr}
+    .hero-collage{height:350px;gap:10px}
+    .hero-float{display:none}
     section{padding:52px 0}
     .hero{padding:32px 0 46px}
     form.bk-form,.sales-banner{padding:24px}
@@ -383,17 +421,38 @@
       </div>
     </div>
     <div class="hero-media">
-      <div class="hero-frame">
-        <img src="../img/salon-hero.jpg" alt="Lumière Studio sunlit luxury beauty salon interior" width="1280" height="800" fetchpriority="high">
+      <div class="hero-collage">
+        <div class="hc-tile hc-main">
+          <img src="../img/salon-look-1.jpg" alt="Sunlit honey-blonde balayage waves portrait at Lumière Studio" width="768" height="1024" fetchpriority="high">
+          <span class="hc-cap" data-i18n="hc1">Balayage &amp; Waves</span>
+        </div>
+        <div class="hc-tile">
+          <img src="../img/salon-look-2.jpg" alt="Glossy silk blowout and nude manicure portrait" width="768" height="1024">
+          <span class="hc-cap" data-i18n="hc2">Silk Blowout</span>
+        </div>
+        <div class="hc-tile hc-inter">
+          <img src="../img/salon-hero.jpg" alt="Lumière Studio sunlit luxury beauty salon interior" width="1280" height="720" loading="lazy">
+        </div>
       </div>
       <div class="hero-float">
         <div class="hero-float-ic" aria-hidden="true">✈</div>
         <div>
           <b data-i18n="float_t">Instant Telegram alert</b>
-          <span data-i18n="float_p">Booking arrives to owner in 1 sec</span>
+          <span data-i18n="float_p">Booking arrives in 1 sec</span>
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="lookbook" class="wrap" style="padding-top:20px;padding-bottom:36px">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="lb_eyebrow">Live Lookbook</div>
+        <h2 data-i18n="lb_h2">Real hairstyles, real glow</h2>
+      </div>
+      <p data-i18n="lb_p">Fall in love with a look? Tap it once to book that exact transformation with the right master.</p>
+    </div>
+    <div class="look-grid" id="lookGrid"></div>
   </section>
 
   <section id="services" class="wrap">
@@ -570,6 +629,12 @@ const SERVICES = [
   {id:"vip", cat:"vip", dur:150, uz:{t:"VIP «All-In» Transformatsiya", d:"Ukladka + gel manikyur + express yuz parvarishi + kofe."}, ru:{t:"VIP пакет «Преображение»", d:"Укладка + маникюр + экспресс-уход + кофе."}, en:{t:"VIP Signature Package", d:"Blowout + gel manicure + glow facial + champagne."}, price:{uz:"620 000 so'm", ru:"7 200 ₽", en:"$150"}},
 ];
 
+const LOOKBOOK = [
+  {img:"../img/salon-look-1.jpg", srv:"balayage", spec:"Madina (Colorist)", master:"Madina", uz:{t:"Honey Balayaj & To'lqinlar", b:"Top tanlov"}, ru:{t:"Медовый балаяж и волны", b:"Хит сезона"}, en:{t:"Honey Balayage & Waves", b:"Most booked"}, price:{uz:"850 000 so'm", ru:"9 500 ₽", en:"$165"}},
+  {img:"../img/salon-look-2.jpg", srv:"cut", spec:"Elena (Top Stylist)", master:"Elena", uz:{t:"Silk Blowout & Kesim", b:"Yaltiroq natija"}, ru:{t:"Silk Blowout и стрижка", b:"Блеск и объём"}, en:{t:"Silk Blowout & Cut", b:"Glossy finish"}, price:{uz:"220 000 so'm", ru:"2 500 ₽", en:"$55"}},
+  {img:"../img/salon-look-3.jpg", srv:"vip", spec:"Sofia (Nail & Skin)", master:"Sofia", uz:{t:"Hollywood Waves & Glow", b:"VIP obraz"}, ru:{t:"Голливудские волны & Glow", b:"VIP образ"}, en:{t:"Hollywood Waves & Glow", b:"VIP look"}, price:{uz:"620 000 so'm", ru:"7 200 ₽", en:"$150"}},
+];
+
 const MASTERS = [
   {init:"E", name:"Elena", role:{uz:"Top Stylist · 8 yil", ru:"Топ-стилист · 8 лет", en:"Top Stylist · 8 yrs"}, spec:"Elena (Top Stylist)", rate:"4.9★", next:"11:30"},
   {init:"M", name:"Madina", role:{uz:"Senior Colorist · 7 yil", ru:"Колорист · 7 лет", en:"Senior Colorist · 7 yrs"}, spec:"Madina (Colorist)", rate:"4.9★", next:"16:00"},
@@ -585,7 +650,9 @@ const I18N = {
     lead:"A calm luxury studio with certified masters, transparent prices, and zero waiting. Choose your service, stylist, and exact time in 3 taps.",
     cta1:"Book in 30 seconds", cta2:"Services & prices",
     tr1:"1,400+ reviews", tr2:"years of craft", tr3:"sterile tools",
-    float_t:"Instant Telegram alert", float_p:"Booking arrives to owner in 1 sec",
+    float_t:"Instant Telegram alert", float_p:"Booking arrives in 1 sec",
+    hc1:"Balayage & Waves", hc2:"Silk Blowout",
+    lb_eyebrow:"Live Lookbook", lb_h2:"Real hairstyles, real glow", lb_p:"Fall in love with a look? Tap it once to book that exact transformation with the right master.", lb_btn:"Book this look →",
     srv_eyebrow:"Transparent Menu", srv_h2:"Services & pricing", srv_p:"Exact duration and upfront prices. Tap any service to pre-fill your 30-second booking.",
     c_all:"All", c_hair:"Hair", c_nails:"Nails", c_skin:"Skin", c_vip:"VIP Packages", pick:"Select →",
     m_eyebrow:"Artisans", m_h2:"Book by master", m_p:"Pick the stylist whose signature work matches your vibe and lock in their next open slot.",
@@ -614,7 +681,9 @@ const I18N = {
     lead:"Sertifikatlangan ustalar, ochiq narxlar va kutishlarsiz xizmat. 3 marta bosib o'zingizga qulay usta va bo'sh vaqtni 30 soniyada band qiling.",
     cta1:"30 soniyada yozilish", cta2:"Xizmatlar va narxlar",
     tr1:"1 400+ sharh", tr2:"yillik tajriba", tr3:"steril asboblar",
-    float_t:"Telegramga tezkor xabar", float_p:"Ariza salon egasiga 1 soniyada boradi",
+    float_t:"Telegramga tezkor xabar", float_p:"Ariza 1 soniyada boradi",
+    hc1:"Balayaj & Ukladka", hc2:"Silk Blowout",
+    lb_eyebrow:"Jonli Lookbook", lb_h2:"Haqiqiy obrazlar, jonli natija", lb_p:"Turmak yoqdimi? Bir marta bosib, aynan shu natija uchun o'z ustasiga yoziling.", lb_btn:"Shu turmakka yozilish →",
     srv_eyebrow:"Aniq narxlar", srv_h2:"Xizmatlar va narxlar", srv_p:"Har bir xizmatning vaqti va narxi ochiq. Tanlasangiz, yozilish formasiga avtomatik tushadi.",
     c_all:"Hammasi", c_hair:"Soch", c_nails:"Tirnoq", c_skin:"Yuz", c_vip:"VIP Paketlar", pick:"Tanlash →",
     m_eyebrow:"Ustalar", m_h2:"Usta bo'yicha yozilish", m_p:"O'zingizga yoqqan ustani va uning eng yaqin bo'sh vaqtini bir bosishda tanlang.",
@@ -643,7 +712,9 @@ const I18N = {
     lead:"Спокойный премиум-салон с сертифицированными мастерами, открытыми ценами и без ожидания. Выберите услугу и время за 30 секунд.",
     cta1:"Записаться за 30 сек", cta2:"Услуги и цены",
     tr1:"1 400+ отзывов", tr2:"лет опыта", tr3:"стерильные инструменты",
-    float_t:"Заявка в Telegram", float_p:"Приходит владельцу за 1 секунду",
+    float_t:"Заявка в Telegram", float_p:"Приходит за 1 секунду",
+    hc1:"Балаяж и волны", hc2:"Silk Blowout",
+    lb_eyebrow:"Живой Lookbook", lb_h2:"Реальные образы и сияние", lb_p:"Понравилась укладка? Нажмите один раз — запишитесь именно на этот образ к мастеру.", lb_btn:"Записаться на образ →",
     srv_eyebrow:"Открытый прайс", srv_h2:"Услуги и цены", srv_p:"Точное время и стоимость без сюрпризов. Нажмите на услугу для быстрой записи.",
     c_all:"Все", c_hair:"Волосы", c_nails:"Ногти", c_skin:"Уход", c_vip:"VIP пакеты", pick:"Выбрать →",
     m_eyebrow:"Мастера", m_h2:"Запись к мастеру", m_p:"Выберите своего специалиста и ближайшее свободное окно в один клик.",
@@ -762,6 +833,36 @@ function updatePreview(custom){
     `${t("tg_src")}`;
 }
 
+function renderLookbook(){
+  const grid = $("#lookGrid");
+  if(!grid) return;
+  grid.innerHTML = LOOKBOOK.map(item=>`
+    <article class="look-card">
+      <div class="look-img">
+        <img src="${item.img}" alt="${item[lang].t}" loading="lazy" width="768" height="1024">
+        <span class="look-badge">${item[lang].b}</span>
+      </div>
+      <div class="look-body">
+        <h3>${item[lang].t}</h3>
+        <div class="look-meta">
+          <span>${item.master}</span>
+          <strong>${item.price[lang]}</strong>
+        </div>
+        <button type="button" class="btn gold sm look-btn" data-lsrv="${item.srv}" data-lspec="${item.spec}">${t("lb_btn")}</button>
+      </div>
+    </article>
+  `).join("");
+  grid.querySelectorAll(".look-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      $("#srvSelect").value = btn.dataset.lsrv;
+      selectedSpec = btn.dataset.lspec;
+      document.querySelectorAll("#specChips .chip").forEach(c=>c.classList.toggle("active",c.dataset.spec===selectedSpec));
+      updatePreview();
+      $("#book").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
 function applyLang(next){
   lang = I18N[next] ? next : "en";
   document.documentElement.lang = lang;
@@ -769,6 +870,7 @@ function applyLang(next){
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent = t(el.dataset.i18n)});
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{el.innerHTML = t(el.dataset.i18nHtml)});
   renderServices();
+  renderLookbook();
   renderMasters();
   updatePreview();
 }

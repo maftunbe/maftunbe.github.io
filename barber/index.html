@@ -124,22 +124,57 @@
   .trust-strip strong{color:var(--ink);font-weight:800}
 
   .hero-media{position:relative}
-  .hero-frame{
-    border-radius:24px;overflow:hidden;border:1px solid var(--line-gold);
-    box-shadow:var(--shadow);background:var(--card);aspect-ratio:16/10;
+  .hero-collage{
+    display:grid;grid-template-columns:1.18fr .82fr;grid-template-rows:1.12fr .88fr;
+    gap:14px;height:490px;
   }
-  .hero-frame img{width:100%;height:100%;object-fit:cover}
+  .hc-tile{
+    position:relative;overflow:hidden;border-radius:18px;
+    border:1px solid var(--line-gold);background:var(--card);box-shadow:var(--shadow);
+  }
+  .hc-tile.hc-main{grid-row:1 / span 2;border-radius:24px 16px 16px 16px}
+  .hc-tile img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .45s ease}
+  .hc-tile.hc-inter img{object-position:center center}
+  .hc-tile:hover img{transform:scale(1.04)}
+  .hc-cap{
+    position:absolute;left:12px;bottom:12px;
+    background:rgba(9,9,11,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:var(--gold-bright);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line-gold);
+  }
   .hero-float{
-    position:absolute;left:-18px;bottom:-18px;background:rgba(20,21,26,.94);
+    position:absolute;right:14px;bottom:-22px;background:rgba(20,21,26,.95);
     backdrop-filter:blur(10px);border:1px solid var(--line-gold);border-radius:16px;
-    padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;max-width:290px;
+    padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;max-width:255px;z-index:2;
   }
   .hero-float-ic{
-    width:40px;height:40px;border-radius:11px;background:var(--gold-tint);
-    color:var(--gold);display:grid;place-items:center;font-size:19px;flex-shrink:0;
+    width:36px;height:36px;border-radius:10px;background:var(--gold-tint);
+    color:var(--gold);display:grid;place-items:center;font-size:17px;flex-shrink:0;
   }
-  .hero-float b{display:block;font-size:13.5px;color:var(--ink);line-height:1.25}
-  .hero-float span{font-size:12px;color:var(--muted)}
+  .hero-float b{display:block;font-size:13px;color:var(--ink);line-height:1.2}
+  .hero-float span{font-size:11.5px;color:var(--muted)}
+
+  /* Style Lookbook */
+  .look-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .look-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+  }
+  .look-card:hover{transform:translateY(-4px);border-color:var(--line-gold);box-shadow:var(--shadow)}
+  .look-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2)}
+  .look-img img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .45s ease}
+  .look-card:hover .look-img img{transform:scale(1.04)}
+  .look-badge{
+    position:absolute;top:14px;left:14px;
+    background:rgba(9,9,11,.84);color:var(--gold-bright);font-size:11px;font-weight:800;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--line-gold);letter-spacing:.04em;
+  }
+  .look-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .look-body h3{font-size:21px;color:var(--ink)}
+  .look-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+  .look-meta strong{color:var(--gold-bright);font-size:16px;font-weight:800}
+  .look-btn{margin-top:auto;width:100%}
 
   /* Sections */
   section{padding:72px 0}
@@ -309,13 +344,16 @@
 
   @media(max-width:960px){
     .hero,.booking-wrap{grid-template-columns:1fr;gap:34px}
-    .srv-grid,.barbers-grid,.rev-grid{grid-template-columns:1fr 1fr}
-    .hero-float{left:12px;bottom:12px}
+    .srv-grid,.barbers-grid,.rev-grid,.look-grid{grid-template-columns:1fr 1fr}
+    .hero-collage{height:420px}
+    .hero-float{left:10px;top:10px}
   }
   @media(max-width:680px){
     .nav-links{display:none}
     .demo-tag{display:none}
-    .srv-grid,.barbers-grid,.rev-grid,.row{grid-template-columns:1fr}
+    .srv-grid,.barbers-grid,.rev-grid,.look-grid,.row{grid-template-columns:1fr}
+    .hero-collage{height:350px;gap:10px}
+    .hero-float{display:none}
     section{padding:52px 0}
     .hero{padding:32px 0 46px}
     form.bk-form,.sales-banner{padding:24px}
@@ -383,17 +421,38 @@
       </div>
     </div>
     <div class="hero-media">
-      <div class="hero-frame">
-        <img src="../img/barber-hero.jpg" alt="NOIR Barber Club dark luxury interior with vintage leather chairs" width="1280" height="800" fetchpriority="high">
+      <div class="hero-collage">
+        <div class="hc-tile hc-main">
+          <img src="../img/barber-look-1.jpg" alt="Precision skin fade and sculpted beard portrait at NOIR Barber Club" width="768" height="1024" fetchpriority="high">
+          <span class="hc-cap" data-i18n="hc1">Precision Skin Fade</span>
+        </div>
+        <div class="hc-tile">
+          <img src="../img/barber-look-2.jpg" alt="Textured scissor cut and razor beard portrait" width="768" height="1024">
+          <span class="hc-cap" data-i18n="hc2">Scissor &amp; Beard</span>
+        </div>
+        <div class="hc-tile hc-inter">
+          <img src="../img/barber-hero.jpg" alt="NOIR Barber Club dark luxury interior with vintage leather chairs" width="1280" height="720" loading="lazy">
+        </div>
       </div>
       <div class="hero-float">
         <div class="hero-float-ic" aria-hidden="true">⚡</div>
         <div>
           <b data-i18n="float_t">Instant Telegram booking</b>
-          <span data-i18n="float_p">Zero phone calls, zero queues</span>
+          <span data-i18n="float_p">Zero calls, zero queues</span>
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="lookbook" class="wrap" style="padding-top:20px;padding-bottom:36px">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="lb_eyebrow">Style Lookbook</div>
+        <h2 data-i18n="lb_h2">Signature cuts, sharp emotion</h2>
+      </div>
+      <p data-i18n="lb_p">Pick the cut you want to walk out with — tap once to reserve your chair with the right master barber.</p>
+    </div>
+    <div class="look-grid" id="lookGrid"></div>
   </section>
 
   <section id="services" class="wrap">
@@ -569,6 +628,12 @@ const SERVICES = [
   {id:"vip", cat:"vip", dur:105, uz:{t:"VIP Club Ritual", d:"Soch + soqol + qora maska + bosh massaji + ichimlik."}, ru:{t:"VIP Club Ритуал", d:"Стрижка + борода + чёрная маска + массаж головы."}, en:{t:"VIP Club Ritual", d:"Cut, royal shave, charcoal mask, scalp massage & drink."}, price:{uz:"270 000 so'm", ru:"3 900 ₽", en:"$95"}},
 ];
 
+const LOOKBOOK = [
+  {img:"../img/barber-look-1.jpg", srv:"fade", spec:"Aziz (Senior Fade)", master:"Aziz", uz:{t:"Precision Skin Fade", b:"Top tanlov"}, ru:{t:"Precision Skin Fade", b:"Хит клуба"}, en:{t:"Precision Skin Fade", b:"Most booked"}, price:{uz:"120 000 so'm", ru:"1 800 ₽", en:"$40"}},
+  {img:"../img/barber-look-2.jpg", srv:"scissor", spec:"Sardor (Scissor Cut)", master:"Sardor", uz:{t:"Textured Crop & Soqol", b:"Toza kontur"}, ru:{t:"Текстурный кроп и борода", b:"Чёткий контур"}, en:{t:"Textured Crop & Beard", b:"Sharp line-up"}, price:{uz:"140 000 so'm", ru:"2 100 ₽", en:"$48"}},
+  {img:"../img/barber-look-3.jpg", srv:"combo", spec:"Timur (Beard & Razor)", master:"Timur", uz:{t:"Executive Slick-Back VIP", b:"VIP Kombo"}, ru:{t:"Executive Slick-Back VIP", b:"VIP комбо"}, en:{t:"Executive Slick-Back VIP", b:"VIP Combo"}, price:{uz:"190 000 so'm", ru:"2 900 ₽", en:"$68"}},
+];
+
 const BARBERS = [
   {init:"A", name:"Aziz", role:{uz:"Senior Fade Master · 7 yil", ru:"Senior Fade Master · 7 лет", en:"Senior Fade Master · 7 yrs"}, spec:"Aziz (Senior Fade)", rate:"4.9★", next:"12:30"},
   {init:"T", name:"Timur", role:{uz:"Beard & Razor · 6 yil", ru:"Борода и бритва · 6 лет", en:"Beard & Razor Architect · 6 yrs"}, spec:"Timur (Beard & Razor)", rate:"4.9★", next:"14:00"},
@@ -584,7 +649,9 @@ const I18N = {
     lead:"A private men's grooming club with senior fade masters, razor shaves, complimentary espresso, and instant chair booking in 3 taps.",
     cta1:"Book your chair", cta2:"Service menu",
     tr1:"2,100+ clients", tr2:"master barbers", tr3:"☕ Free espresso & hot towel",
-    float_t:"Instant Telegram booking", float_p:"Zero phone calls, zero queues",
+    float_t:"Instant Telegram booking", float_p:"Zero calls, zero queues",
+    hc1:"Precision Skin Fade", hc2:"Scissor & Beard",
+    lb_eyebrow:"Style Lookbook", lb_h2:"Signature cuts, sharp emotion", lb_p:"Pick the cut you want to walk out with — tap once to reserve your chair with the right master barber.", lb_btn:"Book this style →",
     srv_eyebrow:"Menu & Timing", srv_h2:"Services & combo pricing", srv_p:"Exact minutes and upfront pricing. Tap any service to reserve your chair in seconds.",
     c_all:"All", c_hair:"Hair", c_beard:"Beard", c_vip:"VIP Combo", pick:"Book →",
     m_eyebrow:"The Crew", m_h2:"Master barbers", m_p:"Skin fades, beard sculpting, or classic scissor work — book straight with your barber.",
@@ -614,6 +681,8 @@ const I18N = {
     cta1:"Kreslo band qilish", cta2:"Narxlar menyusi",
     tr1:"2 100+ mijoz", tr2:"master barber", tr3:"☕ Bepul kofe va issiq sochiq",
     float_t:"Telegramga tezkor bron", float_p:"Qo'ng'iroqsiz va navbatsiz",
+    hc1:"Precision Skin Fade", hc2:"Qaychi & Soqol",
+    lb_eyebrow:"Jonli Lookbook", lb_h2:"Haqiqiy soch turmaklari", lb_p:"O'zingizga yoqqan uslubni tanlang — bir marta bosib aynan shu natija uchun kreslo band qiling.", lb_btn:"Shu uslubga yozilish →",
     srv_eyebrow:"Menyu va vaqt", srv_h2:"Xizmatlar va kombo narxlar", srv_p:"Aniq daqiqa va ochiq narxlar. Xizmatni bosing — kreslo darhol tanlanadi.",
     c_all:"Hammasi", c_hair:"Soch", c_beard:"Soqol", c_vip:"VIP Kombo", pick:"Tanlash →",
     m_eyebrow:"Jamoa", m_h2:"Master barberlar", m_p:"Skin fade, soqol dizayni yoki klassika — o'z barberingizga to'g'ridan-to'g'ri yoziling.",
@@ -643,6 +712,8 @@ const I18N = {
     cta1:"Занять кресло", cta2:"Прайс-лист",
     tr1:"2 100+ клиентов", tr2:"топ-барберов", tr3:"☕ Эспрессо и горячее полотенце",
     float_t:"Заявка сразу в Telegram", float_p:"Без звонков и ожидания",
+    hc1:"Precision Skin Fade", hc2:"Ножницы и борода",
+    lb_eyebrow:"Живой Lookbook", lb_h2:"Характерные мужские стрижки", lb_p:"Выберите образ, с которым хотите выйти из клуба — запись в один клик к нужному барберу.", lb_btn:"Записаться на стиль →",
     srv_eyebrow:"Меню и время", srv_h2:"Услуги и комбо-пакеты", srv_p:"Точное время и открытые цены. Нажмите на услугу для быстрой брони.",
     c_all:"Все", c_hair:"Волосы", c_beard:"Борода", c_vip:"VIP комбо", pick:"Выбрать →",
     m_eyebrow:"Команда", m_h2:"Мастер-барберы", m_p:"Skin fade, моделирование бороды или классика — запись напрямую к вашему мастеру.",
@@ -761,6 +832,36 @@ function updatePreview(custom){
     `${t("tg_src")}`;
 }
 
+function renderLookbook(){
+  const grid = $("#lookGrid");
+  if(!grid) return;
+  grid.innerHTML = LOOKBOOK.map(item=>`
+    <article class="look-card">
+      <div class="look-img">
+        <img src="${item.img}" alt="${item[lang].t}" loading="lazy" width="768" height="1024">
+        <span class="look-badge">${item[lang].b}</span>
+      </div>
+      <div class="look-body">
+        <h3>${item[lang].t}</h3>
+        <div class="look-meta">
+          <span>${item.master}</span>
+          <strong>${item.price[lang]}</strong>
+        </div>
+        <button type="button" class="btn sm look-btn" data-lsrv="${item.srv}" data-lspec="${item.spec}">${t("lb_btn")}</button>
+      </div>
+    </article>
+  `).join("");
+  grid.querySelectorAll(".look-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      $("#srvSelect").value = btn.dataset.lsrv;
+      selectedSpec = btn.dataset.lspec;
+      document.querySelectorAll("#specChips .chip").forEach(c=>c.classList.toggle("active",c.dataset.spec===selectedSpec));
+      updatePreview();
+      $("#book").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
 function applyLang(next){
   lang = I18N[next] ? next : "en";
   document.documentElement.lang = lang;
@@ -768,6 +869,7 @@ function applyLang(next){
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent = t(el.dataset.i18n)});
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{el.innerHTML = t(el.dataset.i18nHtml)});
   renderServices();
+  renderLookbook();
   renderBarbers();
   updatePreview();
 }
