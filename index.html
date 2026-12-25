@@ -217,7 +217,7 @@
   }
   .srv-card:nth-child(4),.srv-card:nth-child(5){grid-column:span 3}
   .srv-card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
-  .srv-card.featured{background:linear-gradient(160deg,#132422 0%,var(--panel) 70%);border-color:rgba(16,185,129,.35)}
+  .srv-card.featured{order:-1;background:linear-gradient(160deg,#132422 0%,var(--panel) 70%);border-color:rgba(16,185,129,.35)}
   .srv-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .srv-tag{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
   .srv-time{font-size:12px;color:var(--muted)}
@@ -473,19 +473,19 @@
 <main class="wrap">
   <section class="hero" aria-label="Introduction">
     <div>
-      <div class="eyebrow mono" data-i18n="hero_eyebrow">TELEGRAM BOTS · MINI APPS · WEBSITES · AUTOMATION</div>
-      <h1 data-i18n="hero_title">Turn Telegram visitors into paying clients — automatically, 24/7.</h1>
-      <p class="hero-lead" data-i18n="hero_lead">I build Telegram shop &amp; booking bots, Mini Apps, high-converting landing pages, and data scrapers. Test 6 live demos right now, get a fixed price in 30 seconds, and launch in 3–7 days.</p>
+      <div class="eyebrow mono" data-i18n="hero_eyebrow">SMALL BUSINESS WEBSITES · TELEGRAM AUTOMATION</div>
+      <h1 data-i18n="hero_title">A clear, mobile-ready website for your small business.</h1>
+      <p class="hero-lead" data-i18n="hero_lead">Start with a one-page site that presents your services, prices and contact details clearly on any screen. I also build Telegram bots, Mini Apps and data tools; explore the demos below.</p>
       <div class="cta-row">
-        <a href="#order" class="btn" data-i18n="hero_cta1">Calculate price &amp; order</a>
-        <a href="#work" class="btn ghost" data-i18n="hero_cta2">Try 6 live demos</a>
+        <a href="#order" class="btn" data-pick="landing" data-i18n="hero_cta1">Plan my business website</a>
+        <a href="salon/" class="btn ghost" data-i18n="hero_cta2">See the website demo</a>
       </div>
       <div class="guarantee-note">
-        <span data-i18n="hero_guarantee"><strong>Zero risk:</strong> 50% upfront, 50% after you test the live result. No calls needed — clear written updates &amp; demo videos.</span>
+        <span data-i18n="hero_guarantee">We agree on the scope, price and timeline before work starts. You can review the result before handover.</span>
       </div>
       <div class="metrics">
         <div class="metric"><b>6</b><span data-i18n="m_demos">live demos ready to test</span></div>
-        <div class="metric"><b data-i18n="m_days_val">3–7d</b><span data-i18n="m_days">average launch time</span></div>
+        <div class="metric"><b data-i18n="m_days_val">2–5 days</b><span data-i18n="m_days">one-page website estimate</span></div>
         <div class="metric"><b>24/7</b><span data-i18n="m_hosting">server hosting available</span></div>
       </div>
     </div>
@@ -530,7 +530,7 @@
       </div>
     </div>
     <div class="services-grid">
-      <article class="srv-card featured">
+      <article class="srv-card">
         <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_popular">MOST POPULAR</span><span class="srv-time" data-i18n="t_3_7">3–7 days</span></div>
         <h3 data-i18n="s1_t">Telegram Bots</h3>
         <p data-i18n="s1_p">Online shops, appointment booking, lead capture, payments, admin panel &amp; Google Sheets sync.</p>
@@ -545,17 +545,17 @@
         </div>
       </article>
 
-      <article class="srv-card">
-        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_fast">FAST LAUNCH</span><span class="srv-time" data-i18n="t_2_5">2–5 days</span></div>
-        <h3 data-i18n="s2_t">Landing Pages</h3>
-        <p data-i18n="s2_p">Fast, mobile-first one-page websites built to convert traffic, with forms sent directly to your Telegram.</p>
+      <article class="srv-card featured">
+        <div class="srv-top"><span class="srv-tag mono" data-i18n="badge_popular">GOOD FIT FOR SMALL BUSINESSES</span><span class="srv-time" data-i18n="t_2_5">2–5 days</span></div>
+        <h3 data-i18n="s2_t">One-page business websites</h3>
+        <p data-i18n="s2_p">A clear, mobile-friendly page for a local business, with its services, prices, contact details and a direct way to get in touch.</p>
         <ul class="srv-list">
-          <li data-i18n="s2_l1">Services, pricing, gallery &amp; reviews</li>
-          <li data-i18n="s2_l2">Instant Telegram lead notifications</li>
-          <li data-i18n="s2_l3">SEO-ready &amp; blazing fast loading</li>
+          <li data-i18n="s2_l1">Services, prices, contact details &amp; gallery</li>
+          <li data-i18n="s2_l2">WhatsApp or Telegram contact button</li>
+          <li data-i18n="s2_l3">Responsive layout for phones and computers</li>
         </ul>
         <div class="srv-foot">
-          <span class="srv-price" data-price="landing">from $120</span>
+          <span class="srv-price" data-price="landing">$30–$50</span>
           <button type="button" class="srv-order" data-pick="landing" data-i18n="btn_order">Order this →</button>
         </div>
       </article>
@@ -884,11 +884,11 @@
 
 <script>
 const PRICES = {
-  en: { bot:"from $150", landing:"from $120", miniapp:"from $300", autopost:"from $100", scraper:"from $60" },
-  uz: { bot:"800 000 so'mdan", landing:"1 000 000 so'mdan", miniapp:"3 000 000 so'mdan", autopost:"1 000 000 so'mdan", scraper:"500 000 so'mdan" },
-  ru: { bot:"от 5 000 ₽", landing:"от 7 000 ₽", miniapp:"от 25 000 ₽", autopost:"от 8 000 ₽", scraper:"от 3 000 ₽" },
-  ky: { bot:"$150 баштап", landing:"$120 баштап", miniapp:"$300 баштап", autopost:"$100 баштап", scraper:"$60 баштап" },
-  kk: { bot:"$150 бастап", landing:"$120 бастап", miniapp:"$300 бастап", autopost:"$100 бастап", scraper:"$60 бастап" }
+  en: { bot:"from $150", landing:"$30–$50", miniapp:"from $300", autopost:"from $100", scraper:"from $60" },
+  uz: { bot:"800 000 so'mdan", landing:"$30–$50", miniapp:"3 000 000 so'mdan", autopost:"1 000 000 so'mdan", scraper:"500 000 so'mdan" },
+  ru: { bot:"от 5 000 ₽", landing:"$30–$50", miniapp:"от 25 000 ₽", autopost:"от 8 000 ₽", scraper:"от 3 000 ₽" },
+  ky: { bot:"$150 баштап", landing:"$30–$50", miniapp:"$300 баштап", autopost:"$100 баштап", scraper:"$60 баштап" },
+  kk: { bot:"$150 бастап", landing:"$30–$50", miniapp:"$300 бастап", autopost:"$100 бастап", scraper:"$60 бастап" }
 };
 
 const TIMES = {
@@ -903,35 +903,35 @@ const I18N = {
   en: {
     title:"TapFlow — Telegram Bots, Mini Apps, Websites & Automation",
     nav_services:"Services", nav_work:"Live Demos", nav_order:"Estimate", nav_process:"Process", nav_faq:"FAQ", nav_cta:"Order now",
-    hero_eyebrow:"TELEGRAM BOTS · MINI APPS · WEBSITES · AUTOMATION",
-    hero_title:"Turn Telegram visitors into paying clients — automatically, 24/7.",
-    hero_lead:"I build Telegram shop & booking bots, Mini Apps, high-converting landing pages, and data scrapers. Test 6 live demos right now, get a fixed price in 30 seconds, and launch in 3–7 days.",
-    hero_cta1:"Calculate price & order", hero_cta2:"Try 6 live demos",
-    hero_guarantee:"<strong>Zero risk:</strong> 50% upfront, 50% after you test the live result. No calls needed — clear written updates & demo videos.",
-    m_demos:"live demos ready to test", m_days_val:"3–7d", m_days:"average launch time", m_hosting:"server hosting available",
+     hero_eyebrow:"SMALL BUSINESS WEBSITES · TELEGRAM AUTOMATION",
+     hero_title:"A clear, mobile-ready website for your small business.",
+     hero_lead:"Start with a one-page site that presents your services, prices and contact details clearly on any screen. I also build Telegram bots, Mini Apps and data tools; explore the demos below.",
+     hero_cta1:"Plan my business website", hero_cta2:"See the website demo",
+     hero_guarantee:"We agree on the scope, price and timeline before work starts. You can review the result before handover.",
+     m_demos:"live demos ready to explore", m_days_val:"2–5 days", m_days:"one-page website estimate", m_hosting:"server hosting available",
     sc_title:"LIVE DEMO PREVIEW", sc_t_shop:"Shop Bot", sc_t_booking:"Booking", sc_t_miniapp:"Mini App", sc_t_landing:"Landing",
     sc_try:"Open live demo →", sc_order:"Order similar",
     v1_t:"Stop losing leads at night", v1_p:"Clients see prices, pick a time slot, or place an order in 30 seconds — even while you sleep or work.",
     v2_t:"Fixed price, no surprises", v2_p:"Exact scope and deadline agreed before start. Full source code is yours upon delivery.",
     v3_t:"Turnkey 24/7 hosting", v3_p:"Don't want to deal with servers? I deploy and keep your bot running 24/7 with monitoring.",
     srv_h2:"Services & transparent pricing", srv_sub:"Pick what fits your business — click \"Order\" to get an instant plan and exact quote in Telegram.",
-    badge_popular:"MOST POPULAR", badge_fast:"FAST LAUNCH", badge_premium:"HIGH CONVERSION", badge_auto:"AUTOPILOT", badge_data:"DATA & REPORTS",
+     badge_popular:"GOOD FIT FOR SMALL BUSINESSES", badge_fast:"FAST LAUNCH", badge_premium:"HIGH CONVERSION", badge_auto:"AUTOPILOT", badge_data:"DATA & REPORTS",
     t_3_7:"3–7 days", t_2_5:"2–5 days", t_5_10:"5–10 days", t_2_4:"2–4 days", t_1_3:"1–3 days",
     s1_t:"Telegram Bots", s1_p:"Online shops, appointment booking, lead capture, payments, admin panel & Google Sheets sync.",
     s1_l1:"Catalog, cart & instant owner alerts", s1_l2:"Multi-language (UZ / RU / EN / KG / KZ)", s1_l3:"Full source code + optional 24/7 hosting",
-    s2_t:"Landing Pages", s2_p:"Fast, mobile-first one-page websites built to convert traffic, with forms sent directly to your Telegram.",
-    s2_l1:"Services, pricing, gallery & reviews", s2_l2:"Instant Telegram lead notifications", s2_l3:"SEO-ready & blazing fast loading",
+     s2_t:"One-page business websites", s2_p:"A clear, mobile-friendly page for a local business, with its services, prices, contact details and a direct way to get in touch.",
+     s2_l1:"Services, prices, contact details & gallery", s2_l2:"WhatsApp or Telegram contact button", s2_l3:"Responsive layout for phones and computers",
     s3_t:"Telegram Mini Apps", s3_p:"A real app-style store or catalog inside Telegram: photos, categories, cart and one-tap checkout.",
     s3_l1:"Adapts to user's Telegram light/dark theme", s3_l2:"Server-side price validation (tamper-proof)", s3_l3:"Zero app downloads required for clients",
     s4_t:"Channel Auto-Posting", s4_p:"Your Telegram channel runs itself: scheduled posts pulled from APIs, websites or RSS with auto-formatting and duplicate protection.",
     s5_t:"Web Scraping & Excel Automation", s5_p:"Collect competitor prices, listings, or contacts into styled Excel / Google Sheets reports — one-time or daily on schedule.",
     btn_order:"Order this →",
-    work_h2:"6 live demos — test before you order", work_sub:"Every project below is live right now. Open them, click through, and see the exact quality you will receive.",
+     work_h2:"6 live demos — test before you order", work_sub:"Explore sample projects below. They show the demo experience; your project details are agreed before work starts.",
     f_all:"All (6)", f_bots:"Telegram Bots", f_web:"Web & Mini App", f_auto:"Automation",
     p1_t:"Shop Telegram bot", p1_p:"Catalog, cart, checkout with name / phone / address, order history and instant order notifications to the owner in 3 languages.",
     p2_t:"Booking Telegram bot", p2_p:"Service → specialist → date → free time slot. Taken slots disappear automatically, clients can cancel, and the owner is notified instantly.",
     p3_t:"Telegram Mini App shop", p3_p:"App-style coffee shop inside Telegram: categories, photos, quantity controls, native Order button and automatic theme matching with server-side price checks.",
-    p4_t:"Beauty salon landing page", p4_p:"Conversion-focused one-page site: services & prices, gallery, reviews and an online booking form. Fully responsive.",
+     p4_t:"Beauty salon website demo", p4_p:"Responsive sample with services, prices, gallery, demo reviews and a booking form preview.",
     p4b_t:"Dark luxury barbershop site", p4b_p:"Editorial obsidian & gold club site: combo menu, master barbers, 3-tap booking modal and instant Telegram lead preview.",
     p5_t:"Channel auto-posting", p5_p:"A Telegram channel that runs itself: daily official currency rates (Central Bank API) and top tech stories 3× a day with duplicate tracking in SQLite.",
     p6_t:"Web scraper → Excel report", p6_p:"Collects 1,000 products (price, stock, rating, category) and builds a styled Excel report with a per-category summary sheet.",
@@ -959,35 +959,35 @@ const I18N = {
   uz: {
     title:"TapFlow — Telegram botlar, Mini App, saytlar va avtomatlashtirish",
     nav_services:"Xizmatlar", nav_work:"Jonli demolar", nav_order:"Hisoblash", nav_process:"Jarayon", nav_faq:"Savollar", nav_cta:"Buyurtma berish",
-    hero_eyebrow:"TELEGRAM BOTLAR · MINI APP · SAYTLAR · AVTOMATLASHTIRISH",
-    hero_title:"Telegram mijozlaringizni 24/7 avtomatik buyurtmaga aylantiring.",
-    hero_lead:"Biznesingiz uchun do'kon va yozilish botlari, Telegram Mini App, sotuvchi landing saytlar hamda parserlar yasab beraman. Hoziroq 6 ta jonli demoni sinab ko'ring va 30 soniyada narxni biling.",
-    hero_cta1:"Narxni hisoblash va buyurtma", hero_cta2:"6 ta jonli demoni ko'rish",
-    hero_guarantee:"<strong>Xavfsiz to'lov:</strong> 50% boshida, 50% tayyor ishni tekshirganingizdan keyin. Qo'ng'iroqlarsiz — aniq yozma hisobot va demo videolar.",
-    m_demos:"jonli demo hoziroq sinash uchun", m_days_val:"3–7 kun", m_days:"o'rtacha tayyorlash muddati", m_hosting:"serverda 24/7 ishlab turadi",
+    hero_eyebrow:"KICHIK BIZNES SAYTLARI · TELEGRAM AVTOMATLASHTIRISH",
+    hero_title:"Kichik biznesingiz uchun tushunarli, telefonga mos sayt.",
+    hero_lead:"Xizmatlaringiz, narxlaringiz va aloqa ma'lumotlaringizni har qanday ekranda aniq ko'rsatadigan bir sahifali saytdan boshlaymiz. Telegram bot, Mini App va ma'lumot vositalarini ham qilaman — quyida demolar bor.",
+    hero_cta1:"Sayt rejasini tanlash", hero_cta2:"Sayt demosini ko'rish",
+    hero_guarantee:"Ishdan oldin vazifa, narx va muddatni kelishamiz. Tayyor natijani topshirishdan oldin ko'rib chiqasiz.",
+    m_demos:"ko'rib chiqish uchun demo", m_days_val:"2–5 kun", m_days:"bir sahifali sayt muddati", m_hosting:"serverda 24/7 ishlatish xizmati",
     sc_title:"JONLI DEMO KO'RINISHI", sc_t_shop:"Do'kon bot", sc_t_booking:"Yozilish", sc_t_miniapp:"Mini App", sc_t_landing:"Sayt",
     sc_try:"Jonli demoni ochish →", sc_order:"Shunga o'xshash buyurtma",
     v1_t:"Tunda ham mijoz yo'qotmang", v1_p:"Mijoz 30 soniyada narxni ko'radi, vaqt tanlaydi yoki buyurtma beradi — siz band bo'lganingizda ham.",
     v2_t:"Aniq narx, yashirin to'lovsiz", v2_p:"Ish boshlanishidan oldin hajm, narx va muddat kelishiladi. Barcha kod to'liq sizga topshiriladi.",
     v3_t:"24/7 tayyor server xostingi", v3_p:"Server bilan ovora bo'lishingiz shart emas — botingizni o'z serverimda 24/7 uzluksiz ishlatib beraman.",
     srv_h2:"Xizmatlar va aniq narxlar", srv_sub:"Biznesingizga mosini tanlang — «Buyurtma» tugmasini bosing va Telegramda tayyor reja oling.",
-    badge_popular:"ENG OMMABOP", badge_fast:"TEZ ISHGA TUSHIRISH", badge_premium:"YUQORI SOTUV", badge_auto:"AVTOPILOT", badge_data:"MA'LUMOT VA EXCEL",
+    badge_popular:"KICHIK BIZNES UCHUN MOS", badge_fast:"TEZ ISHGA TUSHIRISH", badge_premium:"YUQORI SOTUV", badge_auto:"AVTOPILOT", badge_data:"MA'LUMOT VA EXCEL",
     t_3_7:"3–7 kun", t_2_5:"2–5 kun", t_5_10:"5–10 kun", t_2_4:"2–4 kun", t_1_3:"1–3 kun",
     s1_t:"Telegram botlar", s1_p:"Do'kon, onlayn yozilish, ariza qabul qilish, Click/Payme to'lov, admin panel va Google Sheets integratsiya.",
     s1_l1:"Katalog, savat va adminga darhol xabar", s1_l2:"Ko'p tilli (UZ / RU / EN / KG / KZ)", s1_l3:"To'liq kod + 24/7 server imkoniyati",
-    s2_t:"Landing saytlar", s2_p:"Tez ochiladigan, telefonga mos 1 sahifali sayt — barcha arizalar to'g'ridan-to'g'ri Telegramingizga tushadi.",
-    s2_l1:"Xizmatlar, narxlar, galereya va sharhlar", s2_l2:"Arizalar darhol Telegramga keladi", s2_l3:"SEO va yuqori tezlikka moslangan",
+    s2_t:"Bir sahifali biznes saytlari", s2_p:"Mahalliy biznes uchun xizmatlar, narxlar, aloqa ma'lumotlari va bog'lanish yo'li aniq ko'rsatilgan, telefonga mos sahifa.",
+    s2_l1:"Xizmatlar, narxlar, aloqa va galereya", s2_l2:"WhatsApp yoki Telegram aloqa tugmasi", s2_l3:"Telefon va kompyuterga mos dizayn",
     s3_t:"Telegram Mini App", s3_p:"Telegram ichida ilova kabi ochiladigan zamonaviy do'kon: rasmlar, bo'limlar, savat va bir bosishda buyurtma.",
     s3_l1:"Telegram yorug'/tungi mavzusiga moslashadi", s3_l2:"Narxlar serverda tekshiriladi (xavfsiz)", s3_l3:"Mijoz hech qanday ilova yuklamaydi",
     s4_t:"Kanal avto-posting", s4_p:"Kanalingiz o'zi ishlaydi: API, sayt yoki RSS dan kontent olib, jadval bo'yicha chiroyli formatda dublikatsiz joylaydi.",
     s5_t:"Parser va Excel avtomatlashtirish", s5_p:"Raqobatchi narxlari, e'lonlar yoki kontaktlarni tayyor Excel / Google Sheets jadvaliga yig'ib beradi.",
     btn_order:"Buyurtma berish →",
-    work_h2:"6 ta jonli demo — buyurtmadan oldin sinab ko'ring", work_sub:"Quyidagi barcha loyihalar hozir ishlab turibdi. Ochib ko'ring va sifatiga o'zingiz ishonch hosil qiling.",
+    work_h2:"6 ta demo — buyurtmadan oldin ko'rib chiqing", work_sub:"Quyida namunaviy loyihalar bor. Ular demo ko'rinishini ko'rsatadi; sizning loyiha tafsilotlaringiz ish boshlanishidan oldin kelishiladi.",
     f_all:"Hammasi (6)", f_bots:"Telegram botlar", f_web:"Sayt va Mini App", f_auto:"Avtomatlashtirish",
     p1_t:"Do'kon Telegram bot", p1_p:"Katalog, savat, ism/telefon/manzil bilan buyurtma, buyurtmalar tarixi va egasiga darhol bildirishnoma (3 tilda).",
     p2_t:"Yozilish Telegram bot", p2_p:"Xizmat → usta → sana → bo'sh vaqt. Band qilingan vaqtlar avtomatik yopiladi, bekor qilish va adminga xabar bor.",
     p3_t:"Telegram Mini App do'kon", p3_p:"Telegram ichidagi qahvaxona ilovasi: bo'limlar, rasmlar, miqdor tugmalari, Telegram tugmasi va serverda narx tekshiruvi.",
-    p4_t:"Go'zallik saloni landing sayti", p4_p:"Sotuvga yo'naltirilgan 1 sahifali sayt: xizmat va narxlar, galereya, sharhlar hamda onlayn yozilish formasi.",
+    p4_t:"Go'zallik saloni sayt demosi", p4_p:"Xizmatlar, narxlar, galereya, demo sharhlar va yozilish formasi ko'rinishi bor, telefonga mos namuna.",
     p4b_t:"Barbershop dark luxury sayti", p4b_p:"Premium qora-oltin klub uslubidagi sayt: kombo narxlar, master barberlar, 3 bosishda bron oynasi va Telegram xabar namunasi.",
     p5_t:"Kanal avto-posting", p5_p:"O'zi ishlaydigan kanal: har kuni Markaziy bank valyuta kurslari va kuniga 3 marta texnologiya yangiliklari (dublikatsiz).",
     p6_t:"Parser → Excel hisobot", p6_p:"1 000 ta mahsulotni (narx, qoldiq, reyting, toifa) yig'ib, toifalar bo'yicha jamlangan chiroyli Excel hisobot tuzadi.",
@@ -1015,35 +1015,35 @@ const I18N = {
   ru: {
     title:"TapFlow — Telegram-боты, Mini App, сайты и автоматизация",
     nav_services:"Услуги", nav_work:"Живые демо", nav_order:"Расчёт", nav_process:"Этапы", nav_faq:"Вопросы", nav_cta:"Заказать",
-    hero_eyebrow:"TELEGRAM-БОТЫ · MINI APP · САЙТЫ · АВТОМАТИЗАЦИЯ",
-    hero_title:"Превратите аудиторию Telegram в стабильные заявки — 24/7 на автопилоте.",
-    hero_lead:"Разрабатываю боты-магазины и онлайн-запись, Telegram Mini App, продающие лендинги и парсеры. Попробуйте 6 живых демо прямо сейчас и получите расчёт за 30 секунд.",
-    hero_cta1:"Рассчитать и заказать", hero_cta2:"Попробовать 6 демо",
-    hero_guarantee:"<strong>Без рисков:</strong> 50% предоплата, 50% после проверки готовой работы. Без созвонов — чёткая переписка и видео-демо этапов.",
-    m_demos:"живых демо можно проверить сейчас", m_days_val:"3–7 дн", m_days:"средний срок запуска", m_hosting:"хостинг и поддержка 24/7",
+    hero_eyebrow:"САЙТЫ ДЛЯ МАЛОГО БИЗНЕСА · АВТОМАТИЗАЦИЯ В TELEGRAM",
+    hero_title:"Понятный сайт для вашего малого бизнеса, удобный на телефоне.",
+    hero_lead:"Начнём с одностраничного сайта, где услуги, цены и контакты ясно показаны на любом экране. Также делаю Telegram-ботов, Mini App и инструменты для данных — демо ниже.",
+    hero_cta1:"Выбрать план сайта", hero_cta2:"Посмотреть демо сайта",
+    hero_guarantee:"До начала работы согласуем задачу, цену и срок. Готовый результат можно проверить до передачи.",
+    m_demos:"демо можно посмотреть", m_days_val:"2–5 дней", m_days:"оценка для одностраничного сайта", m_hosting:"хостинг 24/7 доступен",
     sc_title:"ИНТЕРАКТИВНОЕ ДЕМО", sc_t_shop:"Магазин", sc_t_booking:"Запись", sc_t_miniapp:"Mini App", sc_t_landing:"Лендинг",
     sc_try:"Открыть демо →", sc_order:"Заказать похожий",
     v1_t:"Не теряйте клиентов ночью", v1_p:"Клиент видит цены, выбирает слот или оформляет заказ за 30 секунд — даже пока вы заняты или спите.",
     v2_t:"Фиксированная цена", v2_p:"Точный объём и сроки фиксируем до старта. Исходный код полностью передаётся вам.",
     v3_t:"Запуск под ключ 24/7", v3_p:"Не хотите разбираться с серверами? Размещу бота на своём сервере и обеспечу стабильную работу 24/7.",
     srv_h2:"Услуги и прозрачные цены", srv_sub:"Выберите решение под ваш бизнес — нажмите «Заказать», чтобы сразу получить план и точную стоимость в Telegram.",
-    badge_popular:"ПОПУЛЯРНОЕ", badge_fast:"БЫСТРЫЙ СТАРТ", badge_premium:"МАКСИМУМ КОНВЕРСИИ", badge_auto:"АВТОПИЛОТ", badge_data:"ДАННЫЕ И EXCEL",
+    badge_popular:"ДЛЯ МАЛОГО БИЗНЕСА", badge_fast:"БЫСТРЫЙ СТАРТ", badge_premium:"МАКСИМУМ КОНВЕРСИИ", badge_auto:"АВТОПИЛОТ", badge_data:"ДАННЫЕ И EXCEL",
     t_3_7:"3–7 дней", t_2_5:"2–5 дней", t_5_10:"5–10 дней", t_2_4:"2–4 дня", t_1_3:"1–3 дня",
     s1_t:"Telegram-боты", s1_p:"Магазины, онлайн-запись, сбор заявок, приём оплаты, админ-панель и выгрузка в Google Таблицы.",
     s1_l1:"Каталог, корзина и мгновенные заявки владельцу", s1_l2:"Мультиязычность (RU / UZ / EN / KG / KZ)", s1_l3:"Исходный код + опция хостинга 24/7",
-    s2_t:"Лендинги", s2_p:"Быстрые адаптивные одностраничники с высокой конверсией — заявки сразу приходят вам в Telegram.",
-    s2_l1:"Услуги, прайс, галерея и отзывы", s2_l2:"Мгновенная отправка заявок в Telegram", s2_l3:"SEO-оптимизация и мгновенная загрузка",
+    s2_t:"Одностраничные сайты для бизнеса", s2_p:"Понятная мобильная страница для местного бизнеса: услуги, цены, контакты и удобный способ связаться.",
+    s2_l1:"Услуги, цены, контакты и галерея", s2_l2:"Кнопка связи WhatsApp или Telegram", s2_l3:"Адаптация для телефона и компьютера",
     s3_t:"Telegram Mini App", s3_p:"Полноценный магазин-приложение прямо внутри Telegram: фото, категории, корзина и заказ в один клик.",
     s3_l1:"Подстраивается под светлую/тёмную тему Telegram", s3_l2:"Проверка цен на сервере (защита от подмены)", s3_l3:"Клиентам не нужно скачивать приложение",
     s4_t:"Автопостинг в канал", s4_p:"Ваш канал ведётся сам: публикации по расписанию из API, сайтов или RSS с автоформатированием и защитой от дублей.",
     s5_t:"Парсинг и Excel-автоматизация", s5_p:"Сбор цен конкурентов, объявлений и контактов в оформленный Excel / Google Sheets — разово или ежедневно.",
     btn_order:"Заказать →",
-    work_h2:"6 живых демо — проверьте до оплаты", work_sub:"Все проекты ниже работают прямо сейчас. Откройте, покликайте и оцените качество своими глазами.",
+    work_h2:"6 демо — посмотрите перед заказом", work_sub:"Ниже представлены примеры проектов. Это демо; детали вашей задачи согласуем до начала работы.",
     f_all:"Все (6)", f_bots:"Telegram-боты", f_web:"Сайты и Mini App", f_auto:"Автоматизация",
     p1_t:"Бот-магазин в Telegram", p1_p:"Каталог, корзина, оформление с именем/телефоном/адресом, история заказов и мгновенные уведомления владельцу на 3 языках.",
     p2_t:"Бот онлайн-записи", p2_p:"Услуга → мастер → дата → свободное время. Занятые слоты скрываются сами, есть отмена и уведомление владельцу.",
     p3_t:"Telegram Mini App магазин", p3_p:"Кофейня внутри Telegram: категории, фото, количество, нативная кнопка заказа, адаптация под тему и проверка цен на сервере.",
-    p4_t:"Лендинг салона красоты", p4_p:"Продающий одностраничник: услуги и цены, галерея, отзывы и форма онлайн-записи. Полная адаптивность.",
+    p4_t:"Демо сайта салона красоты", p4_p:"Адаптивный пример с услугами, ценами, галереей, демо-отзывами и предварительным просмотром записи.",
     p4b_t:"Сайт барбершопа (Dark Luxury)", p4b_p:"Премиум клубный стиль: комбо-прайс, мастера, модальная бронь в 3 клика и превью уведомлений в Telegram.",
     p5_t:"Автопостинг в канал", p5_p:"Канал работает сам: ежедневные курсы валют (API ЦБ) и топ IT-новостей 3 раза в день без дубликатов.",
     p6_t:"Парсер → Excel-отчёт", p6_p:"Собирает 1 000 товаров (цена, остаток, рейтинг, категория) и формирует красивый Excel со сводной таблицей.",
@@ -1071,35 +1071,35 @@ const I18N = {
   ky: {
     title:"TapFlow — Telegram боттор, Mini App, сайттар жана автоматташтыруу",
     nav_services:"Кызматтар", nav_work:"Жандуу демолор", nav_order:"Эсептөө", nav_process:"Тартиби", nav_faq:"Суроолор", nav_cta:"Буюртма берүү",
-    hero_eyebrow:"TELEGRAM БОТТОР · MINI APP · САЙТТАР · АВТОМАТТАШТЫРУУ",
-    hero_title:"Telegram кардарларыңызды 24/7 автоматтык буюртмага айландырыңыз.",
-    hero_lead:"Дүкөн жана жазылуу ботторун, Telegram Mini App, сатуучу лендинг сайттарды жана парсерлерди жасап берем. Азыр эле 6 жандуу демону текшерип, 30 секундда баасын билиңиз.",
-    hero_cta1:"Бааны эсептөө жана буюртма", hero_cta2:"6 жандуу демону көрүү",
-    hero_guarantee:"<strong>Тобокелсиз:</strong> 50% башында, 50% даяр ишти текшергенден кийин. Чалууларсыз — так жазуу жүзүндөгү отчёт жана демо видеолор.",
-    m_demos:"жандуу демо азыр текшерүүгө даяр", m_days_val:"3–7 күн", m_days:"орточо даярдоо мөөнөтү", m_hosting:"серверде 24/7 иштетүү",
+    hero_eyebrow:"ЧАКАН БИЗНЕС САЙТТАРЫ · TELEGRAM АВТОМАТТАШТЫРУУ",
+    hero_title:"Чакан бизнесиңиз үчүн түшүнүктүү, телефонго ылайыктуу сайт.",
+    hero_lead:"Кызматтарыңызды, бааларыңызды жана байланыш маалыматыңызды ар бир экранда так көрсөткөн бир беттүү сайттан баштайбыз. Telegram ботторун, Mini App жана маалымат куралдарын да жасайм — демолор төмөндө.",
+    hero_cta1:"Сайт планын тандоо", hero_cta2:"Сайт демосун көрүү",
+    hero_guarantee:"Иш башталганга чейин тапшырманы, бааны жана мөөнөттү макулдашабыз. Даяр натыйжаны өткөрүп берүүдөн мурун карап чыгасыз.",
+    m_demos:"көрүүгө даяр демолор", m_days_val:"2–5 күн", m_days:"бир беттүү сайттын мөөнөтү", m_hosting:"серверде 24/7 иштетүү",
     sc_title:"ЖАНДУУ ДЕМО КӨРҮНҮШҮ", sc_t_shop:"Дүкөн бот", sc_t_booking:"Жазылуу", sc_t_miniapp:"Mini App", sc_t_landing:"Сайт",
     sc_try:"Демону ачуу →", sc_order:"Ушундай буюртма",
     v1_t:"Түнкүсүн да кардар жоготпоңуз", v1_p:"Кардар 30 секундда бааны көрөт, убакыт тандайт же буюртма берет — сиз бош эмес кезде да.",
     v2_t:"Так баа, жашыруун төлөмсүз", v2_p:"Иш башталганга чейин көлөмү, баасы жана мөөнөтү бекитилет. Бардык код толугу менен сизге өткөрүлөт.",
     v3_t:"24/7 даяр сервер хостинги", v3_p:"Сервер менен убара болбойсуз — ботуңузду өз серверимде 24/7 үзгүлтүксүз иштетип берем.",
     srv_h2:"Кызматтар жана ачык баалар", srv_sub:"Бизнесиңизге ылайыктуусун тандаңыз — «Буюртма берүү» баскычын басып, Telegram аркылуу даяр план алыңыз.",
-    badge_popular:"ЭҢ ПОПУЛЯРДУУ", badge_fast:"ТЕЗ БАШТОО", badge_premium:"ЖОГОРКУ САТУУ", badge_auto:"АВТОПИЛОТ", badge_data:"МААЛЫМАТ ЖАНА EXCEL",
+    badge_popular:"ЧАКАН БИЗНЕСКЕ ЫЛАЙЫК", badge_fast:"ТЕЗ БАШТОО", badge_premium:"ЖОГОРКУ САТУУ", badge_auto:"АВТОПИЛОТ", badge_data:"МААЛЫМАТ ЖАНА EXCEL",
     t_3_7:"3–7 күн", t_2_5:"2–5 күн", t_5_10:"5–10 күн", t_2_4:"2–4 күн", t_1_3:"1–3 күн",
     s1_t:"Telegram боттор", s1_p:"Дүкөн, онлайн жазылуу, арыз кабыл алуу, төлөм, админ-панель жана Google Sheets интеграциясы.",
     s1_l1:"Каталог, себет жана ээсине заматта билдирүү", s1_l2:"Көп тилдүү (KG / RU / UZ / EN / KZ)", s1_l3:"Толук код + 24/7 хостинг мүмкүнчүлүгү",
-    s2_t:"Лендинг сайттар", s2_p:"Тез ачылган, телефонго ыңгайлуу бир барактуу сайт — бардык арыздар түз Telegramга келет.",
-    s2_l1:"Кызматтар, баалар, галерея жана пикирлер", s2_l2:"Арыздар заматта Telegramга түшөт", s2_l3:"SEO жана тез жүктөлүүгө ылайыкталган",
+    s2_t:"Бизнес үчүн бир беттүү сайттар", s2_p:"Жергиликтүү бизнес үчүн кызматтарды, бааларды, байланыш маалыматын жана байланыш жолун так көрсөткөн, телефонго ылайыктуу бет.",
+    s2_l1:"Кызматтар, баалар, байланыш жана галерея", s2_l2:"WhatsApp же Telegram байланыш баскычы", s2_l3:"Телефонго жана компьютерге ылайыктуу",
     s3_t:"Telegram Mini App", s3_p:"Telegram ичинде тиркемедей ачылган заманбап дүкөн: сүрөттөр, бөлүмдөр, себет жана бир басууда буюртма.",
     s3_l1:"Telegramдын жарык/караңгы темасына ыңгайлашат", s3_l2:"Баалар серверде текшерилет (коопсуз)", s3_l3:"Кардар эч кандай тиркеме жүктөбөйт",
     s4_t:"Канал авто-постинг", s4_p:"Каналыңыз өзү иштейт: API, сайт же RSSтен контент алып, график боюнча кайталоосуз жарыялайт.",
     s5_t:"Парсер жана Excel автоматташтыруу", s5_p:"Атаандаштардын бааларын, жарыяларды же байланыштарды даяр Excel / Google Sheetsке чогултат.",
     btn_order:"Буюртма берүү →",
-    work_h2:"6 жандуу демо — буюртмадан мурун текшериңиз", work_sub:"Төмөнкү долбоорлордун баары азыр иштеп турат. Ачып, сынап көрүп, сапатына өзүңүз ишениңиз.",
+    work_h2:"6 демо — буюртмадан мурун көрүп чыгыңыз", work_sub:"Төмөндө үлгү долбоорлор бар. Бул демолор; сиздин долбоордун шарттарын иш башталганга чейин макулдашабыз.",
     f_all:"Баары (6)", f_bots:"Telegram боттор", f_web:"Сайт жана Mini App", f_auto:"Автоматташтыруу",
     p1_t:"Дүкөн Telegram бот", p1_p:"Каталог, себет, аты/телефон/дарек менен буюртма, буюртмалар тарыхы жана ээсине заматта билдирүү (3 тилде).",
     p2_t:"Жазылуу Telegram бот", p2_p:"Кызмат → адис → күн → бош убакыт. Бош эмес убакыттар автоматтык жабылат, жокко чыгаруу жана билдирүү бар.",
     p3_t:"Telegram Mini App дүкөн", p3_p:"Telegram ичиндеги кофекана тиркемеси: бөлүмдөр, сүрөттөр, санды башкаруу жана сервердик баа текшерүүсү.",
-    p4_t:"Сулуулук салонунун лендинги", p4_p:"Сатууга багытталган бир барактуу сайт: кызматтар жана баалар, галерея, пикирлер жана онлайн жазылуу формасы.",
+    p4_t:"Сулуулук салонунун сайт демосу", p4_p:"Кызматтары, баалары, галереясы, демо пикирлери жана жазылуу формасынын алдын ала көрүнүшү бар үлгү.",
     p4b_t:"Барбершоп сайты (Dark Luxury)", p4b_p:"Кара-алтын премиум клуб стили: комбо баалар, мастерлер, 3 баскычта брон жана Telegram билдирүү үлгүсү.",
     p5_t:"Канал авто-постинг", p5_p:"Өзү иштеген канал: күн сайын расмий валюта курстары жана күнүнө 3 жолу IT жаңылыктары (кайталоосуз).",
     p6_t:"Парсер → Excel отчёт", p6_p:"1 000 товарды (баа, калдык, рейтинг, категория) чогултуп, жалпы жыйынтыгы бар кооз Excel отчёт түзөт.",
@@ -1127,35 +1127,35 @@ const I18N = {
   kk: {
     title:"TapFlow — Telegram боттар, Mini App, сайттар және автоматтандыру",
     nav_services:"Қызметтер", nav_work:"Тірі демолар", nav_order:"Есептеу", nav_process:"Тәртібі", nav_faq:"Сұрақтар", nav_cta:"Тапсырыс беру",
-    hero_eyebrow:"TELEGRAM БОТТАР · MINI APP · САЙТТАР · АВТОМАТТАНДЫРУ",
-    hero_title:"Telegram клиенттерін 24/7 автоматты тапсырысқа айналдырыңыз.",
-    hero_lead:"Дүкен және онлайн жазылу боттарын, Telegram Mini App, сатушы лендинг сайттар мен парсерлерді жасаймын. Қазір 6 тірі демоны тексеріп, 30 секундта бағасын біліңіз.",
-    hero_cta1:"Бағаны есептеу және тапсырыс", hero_cta2:"6 тірі демоны көру",
-    hero_guarantee:"<strong>Тәуекелсіз:</strong> 50% басында, 50% дайын нәтижені тексергеннен кейін. Қоңыраусыз — нақты жазбаша есеп пен демо видеолар.",
-    m_demos:"тірі демо қазір тексеруге дайын", m_days_val:"3–7 күн", m_days:"орташа іске қосу мерзімі", m_hosting:"серверде 24/7 жұмыс",
+    hero_eyebrow:"ШАҒЫН БИЗНЕСКЕ САЙТ · TELEGRAM АВТОМАТТАНДЫРУ",
+    hero_title:"Шағын бизнесіңізге арналған түсінікті, телефонға ыңғайлы сайт.",
+    hero_lead:"Қызметтеріңізді, бағаларыңызды және байланыс мәліметтерін кез келген экранда анық көрсететін бір беттік сайттан бастайық. Telegram боттарын, Mini App және дерек құралдарын да жасаймын — демолар төменде.",
+    hero_cta1:"Сайт жоспарын таңдау", hero_cta2:"Сайт демосын көру",
+    hero_guarantee:"Жұмысқа дейін міндетті, бағаны және мерзімді келісеміз. Дайын нәтижені тапсыру алдында қарап шығасыз.",
+    m_demos:"көруге дайын демолар", m_days_val:"2–5 күн", m_days:"бір беттік сайт мерзімі", m_hosting:"серверде 24/7 жұмыс",
     sc_title:"ТІРІ ДЕМО КӨРІНІСІ", sc_t_shop:"Дүкен бот", sc_t_booking:"Жазылу", sc_t_miniapp:"Mini App", sc_t_landing:"Сайт",
     sc_try:"Демоны ашу →", sc_order:"Осындай тапсырыс",
     v1_t:"Түнде де клиент жоғалтпаңыз", v1_p:"Клиент 30 секундта бағаны көреді, уақыт таңдайды немесе тапсырыс береді — сіз бос емес кезде де.",
     v2_t:"Нақты баға, жасырын төлемсіз", v2_p:"Жұмыс басталмай тұрып көлемі, бағасы және мерзімі бекітіледі. Барлық бастапқы код толық сізге беріледі.",
     v3_t:"24/7 дайын сервер хостингі", v3_p:"Сервермен әуре болмайсыз — ботыңызды өз серверімде 24/7 үздіксіз жұмыс істетіп беремін.",
     srv_h2:"Қызметтер және ашық бағалар", srv_sub:"Бизнесіңізге сай шешімді таңдаңыз — «Тапсырыс беру» батырмасын басып, Telegram-да дайын жоспар алыңыз.",
-    badge_popular:"ЕҢ ТАНЫМАЛ", badge_fast:"ЖЫЛДАМ ІСКЕ ҚОСУ", badge_premium:"ЖОҒАРЫ САТЫЛЫМ", badge_auto:"АВТОПИЛОТ", badge_data:"ДЕРЕКТЕР ЖӘНЕ EXCEL",
+    badge_popular:"ШАҒЫН БИЗНЕСКЕ САЙ", badge_fast:"ЖЫЛДАМ ІСКЕ ҚОСУ", badge_premium:"ЖОҒАРЫ САТЫЛЫМ", badge_auto:"АВТОПИЛОТ", badge_data:"ДЕРЕКТЕР ЖӘНЕ EXCEL",
     t_3_7:"3–7 күн", t_2_5:"2–5 күн", t_5_10:"5–10 күн", t_2_4:"2–4 күн", t_1_3:"1–3 күн",
     s1_t:"Telegram боттар", s1_p:"Дүкен, онлайн жазылу, өтінім қабылдау, төлем, админ-панель және Google Sheets интеграциясы.",
     s1_l1:"Каталог, себет және иесіне лезде хабарлама", s1_l2:"Көп тілді (KZ / RU / UZ / EN / KG)", s1_l3:"Толық код + 24/7 хостинг мүмкіндігі",
-    s2_t:"Лендинг сайттар", s2_p:"Жылдам ашылатын, телефонға бейімделген бір беттік сайт — барлық өтінімдер тікелей Telegram-ға келеді.",
-    s2_l1:"Қызметтер, бағалар, галерея және пікірлер", s2_l2:"Өтінімдер лезде Telegram-ға түседі", s2_l3:"SEO және жоғары жылдамдыққа бейімделген",
+    s2_t:"Бизнеске арналған бір беттік сайттар", s2_p:"Жергілікті бизнеске арналған түсінікті, телефонға ыңғайлы бет: қызметтер, бағалар, байланыс және хабарласу жолы.",
+    s2_l1:"Қызметтер, бағалар, байланыс және галерея", s2_l2:"WhatsApp немесе Telegram байланыс батырмасы", s2_l3:"Телефон мен компьютерге бейімделген",
     s3_t:"Telegram Mini App", s3_p:"Telegram ішінде қосымша сияқты ашылатын заманауи дүкен: суреттер, бөлімдер, себет және бір басумен тапсырыс.",
     s3_l1:"Telegram-ның жарық/қараңғы тақырыбына бейімделеді", s3_l2:"Бағалар серверде тексеріледі (қауіпсіз)", s3_l3:"Клиент ешқандай қосымша жүктемейді",
     s4_t:"Арна авто-постинг", s4_p:"Арнаңыз өзі жұмыс істейді: API, сайт немесе RSS-тен контент алып, кесте бойынша қайталаусыз жариялайды.",
     s5_t:"Парсер және Excel автоматтандыру", s5_p:"Бәсекелестер бағасын, хабарландырулар мен байланыстарды дайын Excel / Google Sheets-ке жинайды.",
     btn_order:"Тапсырыс беру →",
-    work_h2:"6 тірі демо — тапсырыстан бұрын тексеріңіз", work_sub:"Төмендегі барлық жобалар қазір жұмыс істеп тұр. Ашып, сынап көріп, сапасына өзіңіз көз жеткізіңіз.",
+    work_h2:"6 демо — тапсырыстан бұрын қарап шығыңыз", work_sub:"Төменде үлгі жобалар берілген. Бұл демо; сіздің жобаңыздың шарттарын жұмысқа дейін келісеміз.",
     f_all:"Барлығы (6)", f_bots:"Telegram боттар", f_web:"Сайт және Mini App", f_auto:"Автоматтандыру",
     p1_t:"Дүкен Telegram бот", p1_p:"Каталог, себет, аты/телефон/мекенжай арқылы тапсырыс, тапсырыс тарихы және иесіне лезде хабарлама (3 тілде).",
     p2_t:"Жазылу Telegram бот", p2_p:"Қызмет → маман → күн → бос уақыт. Бос емес уақыттар автоматты жабылады, бас тарту және хабарлама бар.",
     p3_t:"Telegram Mini App дүкен", p3_p:"Telegram ішіндегі кофехана қосымшасы: бөлімдер, суреттер, санды басқару және серверлік баға тексеруі.",
-    p4_t:"Сұлулық салонының лендингі", p4_p:"Сатылымға бағытталған бір беттік сайт: қызметтер мен бағалар, галерея, пікірлер және онлайн жазылу формасы.",
+    p4_t:"Сұлулық салоны сайтының демосы", p4_p:"Қызметтер, бағалар, галерея, демо пікірлер және жазылу формасының алдын ала көрінісі бар үлгі.",
     p4b_t:"Барбершоп сайты (Dark Luxury)", p4b_p:"Қара-алтын премиум клуб стилі: комбо бағалар, мастерлер, 3 қадамда брон және Telegram хабарлама үлгісі.",
     p5_t:"Арна авто-постинг", p5_p:"Өзі жұмыс істейтін арна: күн сайын ресми валюта бағамдары және күніне 3 рет IT жаңалықтары (қайталаусыз).",
     p6_t:"Парсер → Excel есеп", p6_p:"1 000 тауарды (баға, қалдық, рейтинг, санат) жинап, жиынтық кестесі бар әдемі Excel есеп жасайды.",
