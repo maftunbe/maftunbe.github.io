@@ -131,7 +131,7 @@
     <div class="chat" id="chat"></div>
     <div class="tg-foot">
       <span>Interactive Web Simulator · tap buttons above</span>
-      <span style="color:#6ee7b7;font-weight:700">● Online 24/7</span>
+      <span style="color:#6ee7b7;font-weight:700">● Demo simulator · no messages sent</span>
     </div>
   </section>
 </main>
@@ -223,7 +223,7 @@ function showCart(){
 
 function finishOrder(lines, total){
   addMsg("user", "🚀 Confirm Order");
-  addMsg("bot", `🎉 Order #1042 confirmed!\n\n👇 Owner instantly receives in Telegram:\n\n🔔 NEW ORDER #1042\n${lines}\nTotal: $${total.toFixed(2)}\n👤 Client: Demo User · 📞 +998 90 123 45 67`, [
+  addMsg("bot", `🧪 Demo order preview #1042\n\nNo real order or Telegram message was sent.\n\n🔔 SAMPLE ORDER\n${lines}\nTotal: $${total.toFixed(2)}\n👤 Client: Demo User · 📞 +998 XX XXX XX XX`, [
     [["↺ Try again", startShop]]
   ]);
 }

@@ -199,6 +199,7 @@
   <div>
     <h1>☕ Demo Coffee Shop</h1>
     <p data-i18n="subtitle">Tap any item for details or + to add to cart</p>
+    <p class="demo-notice" style="margin:8px 0 0;color:#9a5b00;font-size:13px;font-weight:700">Demo only · sample products and prices · checkout does not create a real order.</p>
   </div>
   <button type="button" class="cart-pill" id="headerCartBtn" aria-label="Open cart">
     🛒 <span class="cart-count" id="headerCount">0</span>
@@ -239,8 +240,8 @@ const PRODUCTS = [
 ];
 
 const UI = {
-  en:{back:"← Portfolio",open_tg:"Open in Telegram →",subtitle:"Tap any item for details or + to add to cart",search:"Search coffee, desserts...",all:"All",empty:"No items match your search.",cart:"Your Cart",cart_empty:"Your cart is empty. Tap + on any product to add it.",total:"Total",clear:"Clear cart",checkout:"Place Order",add:"Add to cart",order_lbl:"Order",items_lbl:"items",item_lbl:"item",receipt_t:"Order Sent to Bot (Preview)",receipt_tg:"Try real checkout in @MaftunbekAIBot →",receipt_order:"Order a Mini App for your store →"},
-  uz:{back:"← Portfolio",open_tg:"Telegramda ochish →",subtitle:"Batafsil ko'rish uchun mahsulotni yoki savatga + ni bosing",search:"Qahva, shirinlik qidirish...",all:"Hammasi",empty:"Hech narsa topilmadi.",cart:"Savatingiz",cart_empty:"Savat bo'sh. Mahsulot qo'shish uchun + tugmasini bosing.",total:"Jami",clear:"Savatni tozalash",checkout:"Buyurtma berish",add:"Savatga qo'shish",order_lbl:"Buyurtma",items_lbl:"ta",item_lbl:"ta",receipt_t:"Botga yuboriladigan buyurtma (Demo)",receipt_tg:"Haqiqiy botda sinash: @MaftunbekAIBot →",receipt_order:"Do'koningizga Mini App buyurtma →"},
+  en:{back:"← Portfolio",open_tg:"Open demo bot →",subtitle:"Tap any item for details or + to add to cart",search:"Search coffee, desserts...",all:"All",empty:"No items match your search.",cart:"Your Cart",cart_empty:"Your cart is empty. Tap + on any product to add it.",total:"Total",clear:"Clear cart",checkout:"Preview order",add:"Add to cart",order_lbl:"Order",items_lbl:"items",item_lbl:"item",receipt_t:"Demo order preview · not sent",receipt_tg:"Open demo bot →",receipt_order:"Order a Mini App for your store →"},
+  uz:{back:"← Portfolio",open_tg:"Demo botni ochish →",subtitle:"Batafsil ko'rish uchun mahsulotni yoki savatga + ni bosing",search:"Qahva, shirinlik qidirish...",all:"Hammasi",empty:"Hech narsa topilmadi.",cart:"Savatingiz",cart_empty:"Savat bo'sh. Mahsulot qo'shish uchun + tugmasini bosing.",total:"Jami",clear:"Savatni tozalash",checkout:"Buyurtma ko'rinishi",add:"Savatga qo'shish",order_lbl:"Buyurtma",items_lbl:"ta",item_lbl:"ta",receipt_t:"Demo buyurtma ko'rinishi · yuborilmadi",receipt_tg:"Demo botni ochish →",receipt_order:"Do'koningizga Mini App buyurtma →"},
   ru:{back:"← Портфолио",open_tg:"Открыть в Telegram →",subtitle:"Нажмите на товар для деталей или + чтобы добавить",search:"Поиск кофе, десертов...",all:"Все",empty:"Ничего не найдено.",cart:"Корзина",cart_empty:"Корзина пуста. Нажмите + на любом товаре.",total:"Итого",clear:"Очистить",checkout:"Оформить заказ",add:"В корзину",order_lbl:"Заказать",items_lbl:"шт.",item_lbl:"шт.",receipt_t:"Заказ для бота (Превью)",receipt_tg:"Попробовать в @MaftunbekAIBot →",receipt_order:"Заказать Mini App для вашего магазина →"},
   ky:{back:"← Портфолио",open_tg:"Telegramдан ачуу →",subtitle:"Толук көрүү үчүн товарды же себетке + басыңыз",search:"Кофе, десерт издөө...",all:"Баары",empty:"Эч нерсе табылган жок.",cart:"Себет",cart_empty:"Себет бош. Кошуу үчүн + баскычын басыңыз.",total:"Жалпы",clear:"Тазалоо",checkout:"Буюртма берүү",add:"Себетке кошуу",order_lbl:"Буюртма",items_lbl:"даана",item_lbl:"даана",receipt_t:"Ботко жиберилчү буюртма (Демо)",receipt_tg:"Чыныгы ботто көрүү: @MaftunbekAIBot →",receipt_order:"Дүкөнүңүзгө Mini App буюртма →"},
   kk:{back:"← Портфолио",open_tg:"Telegram-да ашу →",subtitle:"Толық көру үшін тауарды немесе себетке + басыңыз",search:"Кофе, десерт іздеу...",all:"Барлығы",empty:"Ештеңе табылмады.",cart:"Себет",cart_empty:"Себет бос. Қосу үшін + батырмасын басыңыз.",total:"Барлығы",clear:"Тазалау",checkout:"Тапсырыс беру",add:"Себетке қосу",order_lbl:"Тапсырыс",items_lbl:"дана",item_lbl:"дана",receipt_t:"Ботқа жіберілетін тапсырыс (Демо)",receipt_tg:"Нақты ботта көру: @MaftunbekAIBot →",receipt_order:"Дүкеніңізге Mini App тапсырыс →"}
@@ -254,7 +255,8 @@ let query = "";
 let lang = (() => {
   const p = new URLSearchParams(location.search).get("lang");
   if (p && UI[p]) return p;
-  const s = localStorage.getItem("mdev_lang");
+  let s = "";
+  try { s = localStorage.getItem("mdev_lang") || ""; } catch (_) {}
   return (s && UI[s]) ? s : "en";
 })();
 
@@ -269,7 +271,7 @@ if (!inTelegram) $("previewBar").style.display = "flex";
 
 function applyLang(l){
   lang = UI[l] ? l : "en";
-  localStorage.setItem("mdev_lang", lang);
+  try { localStorage.setItem("mdev_lang", lang); } catch (_) {}
   const t = UI[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
   $("searchInput").placeholder = t.search;

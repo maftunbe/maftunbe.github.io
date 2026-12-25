@@ -350,7 +350,7 @@
   }
   @media(max-width:680px){
     .nav-links{display:none}
-    .demo-tag{display:none}
+    .demo-tag{display:inline;max-width:96px;font-size:10px;line-height:1.2;white-space:normal}
     .srv-grid,.barbers-grid,.rev-grid,.look-grid,.row{grid-template-columns:1fr}
     .hero-collage{height:350px;gap:10px}
     .hero-float{display:none}
@@ -406,7 +406,7 @@
 <main id="top">
   <section class="wrap hero">
     <div>
-      <div class="live-pill"><span class="pulse" aria-hidden="true"></span><span data-i18n="live_badge">3 chairs open today</span></div>
+      <div class="live-pill"><span class="pulse" aria-hidden="true"></span><span data-i18n="live_badge">Sample availability · demo only</span></div>
       <div class="eyebrow" data-i18n="eyebrow">Cuts · Beard · Hot Towel</div>
       <h1 data-i18n-html="h1">Precision cuts, <em>club-level</em> craft.</h1>
       <p class="hero-lead" data-i18n="lead">A private men's grooming club with senior fade masters, razor shaves, complimentary espresso, and instant chair booking in 3 taps.</p>
@@ -517,10 +517,10 @@
       <div class="booking-info">
         <div class="eyebrow" data-i18n="bk_eyebrow">Direct Booking</div>
         <h2 data-i18n="bk_h2">Reserve your chair now</h2>
-        <p data-i18n="bk_p">Test the flow below — the barbershop admin instantly receives this exact clean booking card in Telegram.</p>
+        <p data-i18n="bk_p">Try the booking preview below. This demo does not send an appointment or Telegram message.</p>
         <div class="tg-preview" id="tgPreview">
           <div class="tg-head">
-            <span data-i18n="tg_prev_t">Telegram Admin Notification (Live Demo)</span>
+            <span data-i18n="tg_prev_t">DEMO PREVIEW · no message sent</span>
             <span class="tg-badge">● LIVE</span>
           </div>
           <div class="tg-bubble" id="tgBubble"></div>
@@ -531,7 +531,7 @@
       <form class="bk-form" id="bookingForm">
         <div class="row">
           <label class="fld"><span data-i18n="f_name">Your name</span><input name="name" autocomplete="name" required placeholder="Bekzod"></label>
-          <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+998 90 123 45 67"></label>
+          <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+998 XX XXX XX XX"></label>
         </div>
         <div class="row">
           <label class="fld"><span data-i18n="f_srv">Service</span><select id="srvSelect" name="service"></select></label>
@@ -557,7 +557,7 @@
           </div>
         </div>
         <button class="btn" type="submit" data-i18n="f_submit">Reserve chair</button>
-        <div class="ok" id="ok" role="status" aria-live="polite"></div>
+        <div class="ok" id="ok" role="status" aria-live="polite"></div><p class="demo-note">Demo only: no real appointment is sent. Use sample contact details.</p>
       </form>
     </div>
   </section>
@@ -602,7 +602,7 @@
       <label class="fld"><span data-i18n="f_srv">Service</span><select id="qbSrv" name="service"></select></label>
       <div class="row">
         <label class="fld"><span data-i18n="f_name">Your name</span><input name="name" required placeholder="Bekzod"></label>
-        <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" required placeholder="+998 90 123 45 67"></label>
+        <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" required placeholder="+998 XX XXX XX XX"></label>
       </div>
       <div>
         <div class="chip-label" data-i18n="f_slot">Available time slots</div>
@@ -644,7 +644,7 @@ const I18N = {
   en:{
     back:"← Portfolio", demo_tag:"Dark Luxury Barbershop Demo · TapFlow Studio", order_site:"Order similar →",
     n_srv:"Services", n_barbers:"Barbers", n_rev:"Reviews", n_book:"Book", btn_book_top:"Book chair",
-    live_badge:"3 chairs open today", eyebrow:"Cuts · Beard · Hot Towel",
+    live_badge:"Sample availability · demo only", eyebrow:"Cuts · Beard · Hot Towel",
     h1:"Precision cuts, <em>club-level</em> craft.",
     lead:"A private men's grooming club with senior fade masters, razor shaves, complimentary espresso, and instant chair booking in 3 taps.",
     cta1:"Book your chair", cta2:"Service menu",
@@ -661,8 +661,8 @@ const I18N = {
     r2:'"Dark lounge vibe, espresso on arrival, razor beard line-up was sharp for two weeks."',
     r3:'"Finally no waiting on Instagram DMs to find out who\'s free tonight."',
     bk_eyebrow:"Direct Booking", bk_h2:"Reserve your chair now",
-    bk_p:"Test the flow below — the barbershop admin instantly receives this exact clean booking card in Telegram.",
-    tg_prev_t:"Telegram Admin Notification (Live Demo)", tg_prev_cta:"Want this exact site for your barbershop? → @TapFlowStudioBot",
+    bk_p:"Try the booking preview below. This demo does not send an appointment or Telegram message.",
+    tg_prev_t:"DEMO PREVIEW · no message sent", tg_prev_cta:"Want this site for your barbershop? → @TapFlowStudioBot",
     f_name:"Your name", f_phone:"Phone", f_srv:"Service", f_date:"Date", f_spec:"Barber", f_slot:"Available time slots", f_submit:"Reserve chair",
     ok_msg:"✅ Chair reserved (demo)! Check the Telegram admin alert on the left.",
     sb_t:"Want a dark luxury site like this for your barbershop?",
@@ -675,7 +675,7 @@ const I18N = {
   uz:{
     back:"← Portfolio", demo_tag:"Barbershop Dark Luxury Demo · TapFlow Studio", order_site:"Shunday sayt →",
     n_srv:"Xizmatlar", n_barbers:"Barberlar", n_rev:"Sharhlar", n_book:"Band qilish", btn_book_top:"Kreslo band",
-    live_badge:"Bugun 3 ta bo'sh o'rin qoldi", eyebrow:"Soch · Soqol · Issiq sochiq",
+    live_badge:"Namuna vaqtlar · faqat demo", eyebrow:"Soch · Soqol · Issiq sochiq",
     h1:"Aniq uslub, <em>klub darajasidagi</em> xizmat.",
     lead:"Tajribali fade ustalari, britva qirish, bepul espresso va navbatsiz 3 bosishda kreslo band qilish tizimi.",
     cta1:"Kreslo band qilish", cta2:"Narxlar menyusi",
@@ -692,7 +692,7 @@ const I18N = {
     r2:'"Dark atmosfera, bepul kofe, soqol konturi 2 hafta mukammal turdi."',
     r3:'"Nihoyat Direct\'da javob kutmasdan bugungi bo\'sh vaqtni darhol ko\'rdim."',
     bk_eyebrow:"To'g'ridan-to'g'ri", bk_h2:"Kresloni hozir band qiling",
-    bk_p:"Pastda sinab ko'ring — barbershop egasining Telegramiga aynan shu ko'rinishdagi ariza darhol boradi.",
+    bk_p:"Quyidagi bron ko'rinishini sinang. Demo haqiqiy yozuv yoki Telegram xabari yubormaydi.",
     tg_prev_t:"Barbershop adminiga Telegram xabar (Demo)", tg_prev_cta:"Barbershopingizga shunday sayt kerakmi? → @TapFlowStudioBot",
     f_name:"Ismingiz", f_phone:"Telefon", f_srv:"Xizmat", f_date:"Sana", f_spec:"Barber", f_slot:"Bo'sh vaqtlar", f_submit:"Kreslo band qilish",
     ok_msg:"✅ Bron namunasi tayyor! Chapdagi Telegram xabarini ko'ring.",
@@ -706,7 +706,7 @@ const I18N = {
   ru:{
     back:"← Портфолио", demo_tag:"Демо Dark Luxury барбершопа · TapFlow Studio", order_site:"Заказать такой →",
     n_srv:"Услуги", n_barbers:"Барберы", n_rev:"Отзывы", n_book:"Запись", btn_book_top:"Занять кресло",
-    live_badge:"Сегодня 3 свободных кресла", eyebrow:"Стрижка · Борода · Горячее полотенце",
+    live_badge:"Пример доступности · только демо", eyebrow:"Стрижка · Борода · Горячее полотенце",
     h1:"Чёткий стиль — <em>клубный уровень</em> сервиса.",
     lead:"Мужской барбер-клуб: топ-мастера по фейду, опасное бритьё, бесплатный эспрессо и запись за 3 клика без звонков.",
     cta1:"Занять кресло", cta2:"Прайс-лист",
@@ -814,7 +814,7 @@ function renderBarbers(){
 function updatePreview(custom){
   const f = $("#bookingForm");
   const name = (custom && custom.name) || f.name.value.trim() || "Bekzod";
-  const phone = (custom && custom.phone) || f.phone.value.trim() || "+998 90 123 45 67";
+  const phone = (custom && custom.phone) || f.phone.value.trim() || "+998 XX XXX XX XX";
   const sid = (custom && custom.srv) || $("#srvSelect").value || SERVICES[0].id;
   const s = SERVICES.find(x=>x.id===sid) || SERVICES[0];
   const date = f.date.value || tomorrow;
