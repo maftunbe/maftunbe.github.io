@@ -3,55 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Scraper → Excel Explorer (Live Demo) — TapFlow</title>
-<meta name="description" content="Interactive demo of 1,000 scraped products exported to Excel with category summary, search, filters and sorting.">
+<title>Web Scraper → Excel BI Explorer (Live Demo) — TapFlow</title>
+<meta name="description" content="Interactive analytics dashboard for 1,000 scraped catalog items exported to formatted Excel with live category chart, filters and sorting.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
-  :root{--bg:#090c10;--panel:#131a24;--line:rgba(255,255,255,.09);--ink:#f2f5f9;--muted:#9aa5b4;--accent:#10b981}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  :root{
+    --bg:#070a0f;
+    --panel:#0e131d;
+    --panel-2:#151c2a;
+    --line:rgba(255,255,255,.09);
+    --ink:#f3f6fb;
+    --muted:#95a3b8;
+    --accent:#10b981;
+    --accent-bright:#34d399;
+    --cyan:#38bdf8;
+    --amber:#f59e0b;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    background:
+      radial-gradient(640px 360px at 85% 0%, rgba(56,189,248,.11), transparent 65%),
+      var(--bg);
+    color:var(--ink);line-height:1.55;overflow-x:clip;
+  }
+  h1,h2{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   a{color:inherit;text-decoration:none}
   button,input,select{font:inherit;color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  .topbar{background:#0e131b;border-bottom:1px solid var(--line);padding:12px 0;font-size:13.5px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(7,10,15,.85);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:12px 0;font-size:13.5px;
+  }
   .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .back{color:#6ee7b7;font-weight:700}
-  .actions{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#041b13;padding:8px 15px;border-radius:10px;font-weight:800;font-size:13px}
+  .back{color:var(--accent-bright);font-weight:700}
+  .actions{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#031b12;
+    padding:8px 15px;border-radius:10px;font-weight:800;font-size:13px;border:0;cursor:pointer;
+  }
   .btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-  header{padding:34px 0 22px}
-  header h1{font-size:clamp(24px,3.6vw,36px);font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
-  header p{color:var(--muted);max-width:680px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
-  @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .kpi b{display:block;font-size:24px;font-weight:800;color:var(--accent)}
+
+  header.hero{padding:36px 0 24px}
+  header.hero h1{font-size:clamp(26px, 3.8vw, 42px);margin-bottom:8px}
+  header.hero p{color:var(--muted);max-width:700px;font-size:15px}
+
+  /* KPI Strip */
+  .kpis{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;margin:24px 0}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .kpi b{display:block;font-size:28px;font-weight:800;color:var(--accent-bright);line-height:1.1;margin-bottom:4px}
   .kpi span{font-size:12.5px;color:var(--muted)}
+
+  /* Live Category Bar Chart */
+  .chart-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;margin-bottom:24px;
+  }
+  .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .chart-head h2{font-size:17px}
+  .chart-head span{font-size:12.5px;color:var(--muted)}
+  .bars{display:grid;gap:9px}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 78px;gap:12px;align-items:center;font-size:13px}
+  .bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--cyan));transform-origin:0 50%}
+
+  /* Toolbar */
   .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-  .tabs{display:flex;gap:8px}
-  .tab{background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted)}
-  .tab.active{background:var(--ink);color:#090c10;border-color:var(--ink)}
+  .tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px}
+  .tab{background:transparent;border:0;padding:8px 15px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+  .tab.active{background:var(--ink);color:var(--bg)}
   .filters{display:flex;gap:8px;flex-wrap:wrap}
   .filters input,.filters select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px}
-  .table-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;margin-bottom:44px}
-  table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
-  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
-  th{background:#182433;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#c9d4e3;position:sticky;top:0}
-  tr:hover td{background:rgba(255,255,255,.025)}
-  .mono{font-family:"JetBrains Mono",monospace}
-  .stars{color:#f59e0b;letter-spacing:1px}
-  .pill{display:inline-block;background:rgba(56,189,248,.12);color:#7dd3fc;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+
+  /* Responsive Data Table (Modern Web Guidance compliant: region + container query + sticky header) */
+  .table-wrapper{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    overflow:auto;max-inline-size:100%;max-block-size:min(540px, 72vh);
+    margin-bottom:54px;container-type:inline-size;
+  }
+  .table-wrapper:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+  caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  thead{position:sticky;inset-block-start:0;z-index:2}
+  th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{background:#162030;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#cbd5e1}
+  tbody tr:hover td,tbody tr:hover th{background:rgba(255,255,255,.03)}
+  tbody th{font-weight:600}
+  .stars{color:var(--amber);letter-spacing:1px}
+  .pill{display:inline-block;background:rgba(56,189,248,.13);color:#7dd3fc;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:700}
+
+  @container (width < 600px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{margin:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel-2)}
+    tbody th{background:#182334;font-weight:700}
+    td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}
+    th,td{padding:9px 12px}
+  }
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="wrap">
-    <a href="../" class="back">← Back to portfolio</a>
+    <a href="../" class="back">← Back to TapFlow portfolio</a>
     <div class="actions">
-      <a class="btn ghost" href="books.xlsx" download>⬇ Download full books.xlsx (1,000 rows)</a>
+      <a class="btn ghost" href="books.xlsx" download>⬇ Download books.xlsx (1,000 rows)</a>
       <a class="btn ghost" href="https://github.com/maftunbe/maftunbe.github.io/tree/main/scraper" target="_blank" rel="noopener noreferrer">Python Code →</a>
       <a class="btn" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">Order custom scraper →</a>
     </div>
@@ -59,27 +123,35 @@
 </div>
 
 <main class="wrap">
-  <header>
+  <header class="hero">
     <h1>Web Scraper → Formatted Excel Report</h1>
-    <p>Interactive sandbox preview using sample Books to Scrape catalogue data. It contains no live merchant or customer records. Search, filter, sort, or switch to the per-category Summary sheet — then download the sample Excel file above.</p>
+    <p>Interactive analytics preview from 1,000 scraped catalog items (Books to Scrape public sandbox). Filter, sort, inspect category distributions or download the full two-sheet Excel workbook above.</p>
   </header>
 
-  <div class="kpis">
-    <div class="kpi"><b>1,000</b><span>Total products scraped</span></div>
-    <div class="kpi"><b>50</b><span>Categories aggregated</span></div>
-    <div class="kpi"><b>2</b><span>Excel sheets (Books + Summary)</span></div>
-    <div class="kpi"><b>&lt; 2 min</b><span>Automated run time</span></div>
-  </div>
+  <section class="kpis" aria-label="Scraper metrics">
+    <div class="kpi"><b class="mono" data-count="1000">1,000</b><span>Total products scraped</span></div>
+    <div class="kpi"><b class="mono" data-count="50">50</b><span>Categories aggregated</span></div>
+    <div class="kpi"><b class="mono">2</b><span>Excel sheets (Books + Summary)</span></div>
+    <div class="kpi"><b class="mono">&lt; 2 min</b><span>Automated Python run</span></div>
+  </section>
+
+  <section class="chart-card" aria-label="Top categories chart">
+    <div class="chart-head">
+      <h2>Top Scraped Categories by Volume</h2>
+      <span class="mono">Live distribution from Sheet 2</span>
+    </div>
+    <div class="bars" id="catBars"></div>
+  </section>
 
   <div class="toolbar">
-    <div class="tabs">
+    <div class="tabs" role="tablist">
       <button type="button" class="tab active" id="tabBooks">Sheet 1: Books (Sample)</button>
       <button type="button" class="tab" id="tabSummary">Sheet 2: Category Summary</button>
     </div>
     <div class="filters" id="bookFilters">
-      <input id="q" type="search" placeholder="Search title or category...">
-      <select id="catSel"><option value="">All categories</option></select>
-      <select id="sortSel">
+      <input id="q" type="search" placeholder="Search title or category..." aria-label="Search books">
+      <select id="catSel" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="sortSel" aria-label="Sort books">
         <option value="default">Sort: Default</option>
         <option value="price_asc">Price: Low → High</option>
         <option value="price_desc">Price: High → Low</option>
@@ -89,13 +161,20 @@
     </div>
   </div>
 
-  <div class="table-wrap"><table id="tbl"></table></div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tblCaption" data-lenis-prevent>
+    <table id="tbl">
+      <caption id="tblCaption">Scraped product catalog and category summary</caption>
+    </table>
+  </div>
 </main>
 
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
 <script>
-const DATA = {"books": [{"title": "A Light in the Attic", "cat": "Poetry", "price": 51.77, "rating": 3, "stock": 22}, {"title": "Tipping the Velvet", "cat": "Historical Fiction", "price": 53.74, "rating": 1, "stock": 20}, {"title": "Soumission", "cat": "Fiction", "price": 50.1, "rating": 1, "stock": 20}, {"title": "Sharp Objects", "cat": "Mystery", "price": 47.82, "rating": 4, "stock": 20}, {"title": "Sapiens: A Brief History of Humankind", "cat": "History", "price": 54.23, "rating": 5, "stock": 20}, {"title": "The Requiem Red", "cat": "Young Adult", "price": 22.65, "rating": 1, "stock": 19}, {"title": "The Dirty Little Secrets of Getting Your Dream Job", "cat": "Business", "price": 33.34, "rating": 4, "stock": 19}, {"title": "The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull", "cat": "Default", "price": 17.93, "rating": 3, "stock": 19}, {"title": "The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics", "cat": "Default", "price": 22.6, "rating": 4, "stock": 19}, {"title": "The Black Maria", "cat": "Poetry", "price": 52.15, "rating": 1, "stock": 19}, {"title": "Starving Hearts (Triangular Trade Trilogy, #1)", "cat": "Default", "price": 13.99, "rating": 2, "stock": 19}, {"title": "Shakespeare's Sonnets", "cat": "Poetry", "price": 20.66, "rating": 4, "stock": 19}, {"title": "Set Me Free", "cat": "Young Adult", "price": 17.46, "rating": 5, "stock": 19}, {"title": "Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)", "cat": "Sequential Art", "price": 52.29, "rating": 5, "stock": 19}, {"title": "Rip it Up and Start Again", "cat": "Music", "price": 35.02, "rating": 5, "stock": 19}, {"title": "Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991", "cat": "Music", "price": 57.25, "rating": 3, "stock": 19}, {"title": "Olio", "cat": "Poetry", "price": 23.88, "rating": 1, "stock": 19}, {"title": "Mesaerion: The Best Science Fiction Stories 1800-1849", "cat": "Science Fiction", "price": 37.59, "rating": 1, "stock": 19}, {"title": "Libertarianism for Beginners", "cat": "Politics", "price": 51.33, "rating": 2, "stock": 19}, {"title": "It's Only the Himalayas", "cat": "Travel", "price": 45.17, "rating": 2, "stock": 19}, {"title": "In Her Wake", "cat": "Thriller", "price": 12.84, "rating": 1, "stock": 19}, {"title": "How Music Works", "cat": "Music", "price": 37.32, "rating": 2, "stock": 19}, {"title": "Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments, and More: A Foolproof Guide to Making Small Batch Jams, Jellies, Pickles, Condiments, and More", "cat": "Food and Drink", "price": 30.52, "rating": 3, "stock": 19}, {"title": "Chase Me (Paris Nights #2)", "cat": "Romance", "price": 25.27, "rating": 5, "stock": 19}, {"title": "Black Dust", "cat": "Romance", "price": 34.53, "rating": 5, "stock": 19}, {"title": "Birdsong: A Story in Pictures", "cat": "Childrens", "price": 54.64, "rating": 3, "stock": 19}, {"title": "America's Cradle of Quarterbacks: Western Pennsylvania's Football Factory from Johnny Unitas to Joe Montana", "cat": "Default", "price": 22.5, "rating": 3, "stock": 19}, {"title": "Aladdin and His Wonderful Lamp", "cat": "Default", "price": 53.13, "rating": 3, "stock": 19}, {"title": "Worlds Elsewhere: Journeys Around Shakespeare’s Globe", "cat": "Nonfiction", "price": 40.3, "rating": 5, "stock": 18}, {"title": "Wall and Piece", "cat": "Art", "price": 44.18, "rating": 4, "stock": 18}, {"title": "The Four Agreements: A Practical Guide to Personal Freedom", "cat": "Spirituality", "price": 17.66, "rating": 5, "stock": 18}, {"title": "The Five Love Languages: How to Express Heartfelt Commitment to Your Mate", "cat": "Nonfiction", "price": 31.05, "rating": 3, "stock": 18}, {"title": "The Elephant Tree", "cat": "Thriller", "price": 23.82, "rating": 5, "stock": 18}, {"title": "The Bear and the Piano", "cat": "Childrens", "price": 36.89, "rating": 1, "stock": 18}, {"title": "Sophie's World", "cat": "Philosophy", "price": 15.94, "rating": 5, "stock": 18}], "summary": [{"cat": "Default", "items": 152, "avg_price": 34.39, "avg_rating": 2.84, "stock": 1345}, {"cat": "Nonfiction", "items": 110, "avg_price": 34.26, "avg_rating": 2.88, "stock": 975}, {"cat": "Sequential Art", "items": 75, "avg_price": 34.57, "avg_rating": 2.97, "stock": 686}, {"cat": "Add a comment", "items": 67, "avg_price": 35.8, "avg_rating": 2.76, "stock": 516}, {"cat": "Fiction", "items": 65, "avg_price": 36.07, "avg_rating": 3.18, "stock": 588}, {"cat": "Young Adult", "items": 54, "avg_price": 35.45, "avg_rating": 3.3, "stock": 464}, {"cat": "Fantasy", "items": 48, "avg_price": 39.59, "avg_rating": 3.08, "stock": 372}, {"cat": "Romance", "items": 35, "avg_price": 33.93, "avg_rating": 2.63, "stock": 269}, {"cat": "Mystery", "items": 32, "avg_price": 31.72, "avg_rating": 2.94, "stock": 290}, {"cat": "Food and Drink", "items": 30, "avg_price": 31.41, "avg_rating": 2.9, "stock": 319}, {"cat": "Childrens", "items": 29, "avg_price": 32.64, "avg_rating": 2.62, "stock": 229}, {"cat": "Historical Fiction", "items": 26, "avg_price": 33.64, "avg_rating": 3.23, "stock": 194}, {"cat": "Poetry", "items": 19, "avg_price": 35.97, "avg_rating": 3.53, "stock": 235}, {"cat": "Classics", "items": 19, "avg_price": 36.55, "avg_rating": 2.47, "stock": 55}, {"cat": "History", "items": 18, "avg_price": 37.29, "avg_rating": 2.94, "stock": 181}]};
-let mode = "books";
+const DATA = {"books": [{"title": "A Light in the Attic", "cat": "Poetry", "price": 51.77, "rating": 3, "stock": 22}, {"title": "Tipping the Velvet", "cat": "Historical Fiction", "price": 53.74, "rating": 1, "stock": 20}, {"title": "Soumission", "cat": "Fiction", "price": 50.1, "rating": 1, "stock": 20}, {"title": "Sharp Objects", "cat": "Mystery", "price": 47.82, "rating": 4, "stock": 20}, {"title": "Sapiens: A Brief History of Humankind", "cat": "History", "price": 54.23, "rating": 5, "stock": 20}, {"title": "The Requiem Red", "cat": "Young Adult", "price": 22.65, "rating": 1, "stock": 19}, {"title": "The Dirty Little Secrets of Getting Your Dream Job", "cat": "Business", "price": 33.34, "rating": 4, "stock": 19}, {"title": "The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull", "cat": "Default", "price": 17.93, "rating": 3, "stock": 19}, {"title": "The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics", "cat": "Default", "price": 22.6, "rating": 4, "stock": 19}, {"title": "The Black Maria", "cat": "Poetry", "price": 52.15, "rating": 1, "stock": 19}, {"title": "Starving Hearts (Triangular Trade Trilogy, #1)", "cat": "Default", "price": 13.99, "rating": 2, "stock": 19}, {"title": "Shakespeare's Sonnets", "cat": "Poetry", "price": 20.66, "rating": 4, "stock": 19}, {"title": "Set Me Free", "cat": "Young Adult", "price": 17.46, "rating": 5, "stock": 19}, {"title": "Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)", "cat": "Sequential Art", "price": 52.29, "rating": 5, "stock": 19}, {"title": "Rip it Up and Start Again", "cat": "Music", "price": 35.02, "rating": 5, "stock": 19}, {"title": "Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991", "cat": "Music", "price": 57.25, "rating": 3, "stock": 19}, {"title": "Olio", "cat": "Poetry", "price": 23.88, "rating": 1, "stock": 19}, {"title": "Mesaerion: The Best Science Fiction Stories 1800-1849", "cat": "Science Fiction", "price": 37.59, "rating": 1, "stock": 19}, {"title": "Libertarianism for Beginners", "cat": "Politics", "price": 51.33, "rating": 2, "stock": 19}, {"title": "It's Only the Himalayas", "cat": "Travel", "price": 45.17, "rating": 2, "stock": 19}, {"title": "In Her Wake", "cat": "Thriller", "price": 12.84, "rating": 1, "stock": 19}, {"title": "How Music Works", "cat": "Music", "price": 37.32, "rating": 2, "stock": 19}, {"title": "Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments, and More", "cat": "Food and Drink", "price": 30.52, "rating": 3, "stock": 19}, {"title": "Chase Me (Paris Nights #2)", "cat": "Romance", "price": 25.27, "rating": 5, "stock": 19}, {"title": "Black Dust", "cat": "Romance", "price": 34.53, "rating": 5, "stock": 19}, {"title": "Birdsong: A Story in Pictures", "cat": "Childrens", "price": 54.64, "rating": 3, "stock": 19}, {"title": "America's Cradle of Quarterbacks", "cat": "Default", "price": 22.5, "rating": 3, "stock": 19}, {"title": "Aladdin and His Wonderful Lamp", "cat": "Default", "price": 53.13, "rating": 3, "stock": 19}, {"title": "Worlds Elsewhere: Journeys Around Shakespeare's Globe", "cat": "Nonfiction", "price": 40.3, "rating": 5, "stock": 18}, {"title": "Wall and Piece", "cat": "Art", "price": 44.18, "rating": 4, "stock": 18}, {"title": "The Four Agreements: A Practical Guide to Personal Freedom", "cat": "Spirituality", "price": 17.66, "rating": 5, "stock": 18}, {"title": "The Five Love Languages", "cat": "Nonfiction", "price": 31.05, "rating": 3, "stock": 18}, {"title": "The Elephant Tree", "cat": "Thriller", "price": 23.82, "rating": 5, "stock": 18}, {"title": "The Bear and the Piano", "cat": "Childrens", "price": 36.89, "rating": 1, "stock": 18}, {"title": "Sophie's World", "cat": "Philosophy", "price": 15.94, "rating": 5, "stock": 18}], "summary": [{"cat": "Default", "items": 152, "avg_price": 34.39, "avg_rating": 2.84, "stock": 1345}, {"cat": "Nonfiction", "items": 110, "avg_price": 34.26, "avg_rating": 2.88, "stock": 975}, {"cat": "Sequential Art", "items": 75, "avg_price": 34.57, "avg_rating": 2.97, "stock": 686}, {"cat": "Add a comment", "items": 67, "avg_price": 35.8, "avg_rating": 2.76, "stock": 516}, {"cat": "Fiction", "items": 65, "avg_price": 36.07, "avg_rating": 3.18, "stock": 588}, {"cat": "Young Adult", "items": 54, "avg_price": 35.45, "avg_rating": 3.3, "stock": 464}, {"cat": "Fantasy", "items": 48, "avg_price": 39.59, "avg_rating": 3.08, "stock": 372}, {"cat": "Romance", "items": 35, "avg_price": 33.93, "avg_rating": 2.63, "stock": 269}, {"cat": "Mystery", "items": 32, "avg_price": 31.72, "avg_rating": 2.94, "stock": 290}, {"cat": "Food and Drink", "items": 30, "avg_price": 31.41, "avg_rating": 2.9, "stock": 319}, {"cat": "Childrens", "items": 29, "avg_price": 32.64, "avg_rating": 2.62, "stock": 229}, {"cat": "Historical Fiction", "items": 26, "avg_price": 33.64, "avg_rating": 3.23, "stock": 194}, {"cat": "Poetry", "items": 19, "avg_price": 35.97, "avg_rating": 3.53, "stock": 235}, {"cat": "Classics", "items": 19, "avg_price": 36.55, "avg_rating": 2.47, "stock": 55}, {"cat": "History", "items": 18, "avg_price": 37.29, "avg_rating": 2.94, "stock": 181}]};
 
+let mode = "books";
 const catSel = document.getElementById("catSel");
 [...new Set(DATA.books.map(b => b.cat))].sort().forEach(c => {
   const o = document.createElement("option");
@@ -103,24 +182,34 @@ const catSel = document.getElementById("catSel");
   catSel.appendChild(o);
 });
 
-function render(){
+// Top 6 categories chart
+const top6 = DATA.summary.slice(0, 6);
+const maxItems = Math.max(...top6.map(x => x.items));
+document.getElementById("catBars").innerHTML = top6.map(r => `
+  <div class="bar-row">
+    <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.cat}</span>
+    <div class="bar-track"><div class="bar-fill" style="width:${(r.items / maxItems * 100).toFixed(1)}%"></div></div>
+    <span class="mono" style="text-align:right">${r.items} items</span>
+  </div>`).join("");
+
+function render() {
   const tbl = document.getElementById("tbl");
   if (mode === "summary") {
-    tbl.innerHTML = `<thead><tr><th>Category</th><th>Items</th><th>Avg Price (GBP)</th><th>Avg Rating</th><th>Total Stock</th></tr></thead><tbody>` +
-      DATA.summary.map(r => `<tr><td><span class="pill">${r.cat}</span></td><td class="mono">${r.items}</td><td class="mono">£${r.avg_price.toFixed(2)}</td><td class="mono">${r.avg_rating.toFixed(2)} ★</td><td class="mono">${r.stock}</td></tr>`).join("") + `</tbody>`;
+    tbl.innerHTML = `<caption id="tblCaption">Category summary sheet</caption><thead><tr><th>Category</th><th>Items</th><th>Avg Price</th><th>Avg Rating</th><th>Total Stock</th></tr></thead><tbody>` +
+      DATA.summary.map(r => `<tr><th><span class="pill">${r.cat}</span></th><td class="mono" data-label="Items">${r.items}</td><td class="mono" data-label="Avg Price">£${r.avg_price.toFixed(2)}</td><td class="mono" data-label="Avg Rating">${r.avg_rating.toFixed(2)} ★</td><td class="mono" data-label="Total Stock">${r.stock}</td></tr>`).join("") + `</tbody>`;
     return;
   }
   const q = document.getElementById("q").value.trim().toLowerCase();
   const cat = catSel.value;
   const sort = document.getElementById("sortSel").value;
   let rows = DATA.books.filter(b => (!cat || b.cat === cat) && (!q || b.title.toLowerCase().includes(q) || b.cat.toLowerCase().includes(q)));
-  if (sort === "price_asc") rows.sort((a,b) => a.price - b.price);
-  if (sort === "price_desc") rows.sort((a,b) => b.price - a.price);
-  if (sort === "rating_desc") rows.sort((a,b) => b.rating - a.rating);
-  if (sort === "stock_desc") rows.sort((a,b) => b.stock - a.stock);
+  if (sort === "price_asc") rows.sort((a, b) => a.price - b.price);
+  if (sort === "price_desc") rows.sort((a, b) => b.price - a.price);
+  if (sort === "rating_desc") rows.sort((a, b) => b.rating - a.rating);
+  if (sort === "stock_desc") rows.sort((a, b) => b.stock - a.stock);
 
-  tbl.innerHTML = `<thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Rating</th><th>In Stock</th></tr></thead><tbody>` +
-    (rows.length ? rows.map(b => `<tr><td>${b.title}</td><td><span class="pill">${b.cat}</span></td><td class="mono">£${b.price.toFixed(2)}</td><td class="stars">${"★".repeat(b.rating)}${"☆".repeat(5-b.rating)}</td><td class="mono">${b.stock}</td></tr>`).join("")
+  tbl.innerHTML = `<caption id="tblCaption">Books sample sheet</caption><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Rating</th><th>In Stock</th></tr></thead><tbody>` +
+    (rows.length ? rows.map(b => `<tr><th>${b.title}</th><td data-label="Category"><span class="pill">${b.cat}</span></td><td class="mono" data-label="Price">£${b.price.toFixed(2)}</td><td class="stars" data-label="Rating">${"★".repeat(b.rating)}${"☆".repeat(5 - b.rating)}</td><td class="mono" data-label="In Stock">${b.stock}</td></tr>`).join("")
       : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:28px">No matching books in sample.</td></tr>`) + `</tbody>`;
 }
 
@@ -142,6 +231,17 @@ document.getElementById("q").oninput = render;
 catSel.onchange = render;
 document.getElementById("sortSel").onchange = render;
 render();
+
+if (window.Lenis && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+  lenis.on("scroll", ScrollTrigger.update);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from(".kpi", { y: 18, autoAlpha: 0, duration: 0.6, ease: "power2.out", stagger: 0.08 });
+    gsap.from(".bar-fill", { scaleX: 0, duration: 0.85, ease: "power3.out", stagger: 0.08, delay: 0.15 });
+  });
+}
 </script>
 </body>
 </html>

@@ -4,955 +4,502 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumière Studio — Luxury Beauty Salon (Live Demo · TapFlow)</title>
-<meta name="description" content="Editorial luxury beauty salon website demo with transparent pricing, master stylists, 3-tap native booking modal and live Telegram owner notification preview.">
+<meta name="description" content="Editorial luxury beauty salon website demo with transparent pricing, master stylists, 3-step native booking modal and live Telegram owner notification preview.">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
     --bg:#FAF7F2;
-    --bg-soft:#F2EAE0;
+    --bg-soft:#F1E9DF;
     --card:#FFFFFF;
-    --ink:#1B1613;
-    --muted:#655950;
-    --muted-2:#8A7C71;
-    --gold:#B08452;
-    --gold-dark:#8F673B;
-    --gold-tint:rgba(176,132,82,.12);
-    --line:#E6DBD0;
+    --ink:#191512;
+    --muted:#675B51;
+    --bronze:#A27345;
+    --bronze-dark:#805730;
+    --line:#E6DACD;
     --emerald:#10B981;
-    --emerald-dark:#059669;
-    --radius:22px;
-    --radius-sm:14px;
-    --shadow:0 28px 64px -28px rgba(27,22,19,.18);
+    --r-outer:24px;
+    --r-inner:18px;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:116px}
   body{
-    font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    line-height:1.58;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.58;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
   }
-  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.12;letter-spacing:-.015em}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
   a{color:inherit;text-decoration:none}
   button,input,select{font:inherit;color:inherit}
   img{display:block;max-width:100%}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+  :focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:8px}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-  /* TapFlow Demo Bar */
+  /* TapFlow Demo Strip */
   .demo-bar{
-    position:sticky;top:0;z-index:50;
-    background:#10141B;color:#EEF2F6;font-size:12.5px;
+    position:sticky;top:0;z-index:60;
+    background:#101319;color:#EEF2F6;font-size:12.5px;
     border-bottom:1px solid rgba(255,255,255,.09);
   }
   .demo-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
   .demo-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .demo-left a.back{color:#6EE7B7;font-weight:700;white-space:nowrap}
-  .demo-left a.back:hover{text-decoration:underline}
+  .demo-left a.back{color:#6EE7B7;font-weight:700}
   .demo-tag{color:#9CA8B8;font-weight:600}
   .demo-right{display:flex;align-items:center;gap:10px}
   .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);padding:3px;border-radius:9px}
-  .lang-sw button{background:transparent;border:0;color:#9CA8B8;padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
-  .lang-sw button.active{background:#fff;color:#10141B}
-  .order-pill{
-    display:inline-flex;align-items:center;gap:6px;
-    background:var(--emerald);color:#041B13;padding:6px 13px;border-radius:9px;
-    font-weight:800;font-size:12px;white-space:nowrap;transition:background .15s,transform .15s;
-  }
-  .order-pill:hover{background:#22C993;transform:translateY(-1px)}
+  .lang-sw button{background:transparent;border:0;color:#9CA8B8;padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer}
+  .lang-sw button.active{background:#fff;color:#101319}
+  .order-pill{background:var(--emerald);color:#041B13;padding:6px 13px;border-radius:9px;font-weight:800;font-size:12px;white-space:nowrap}
 
   /* Brand Header */
   .site-nav{
-    background:rgba(250,247,242,.88);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
+    position:sticky;top:46px;z-index:50;
+    background:rgba(250,247,242,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px}
   .brand-mark{
-    width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);
-    display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:700;
-    color:var(--gold-dark);background:var(--gold-tint);font-size:17px;
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--bronze);
+    display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700;color:var(--bronze-dark);
   }
-  .brand-name{font-family:"Playfair Display",serif;font-size:21px;font-weight:700;letter-spacing:.02em}
+  .brand-name{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;letter-spacing:.04em}
   .nav-links{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:600;color:var(--muted)}
   .nav-links a:hover{color:var(--ink)}
 
-  /* Buttons */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     background:var(--ink);color:#FAF7F2;padding:14px 26px;border-radius:999px;
-    font-weight:700;font-size:14.5px;border:0;cursor:pointer;white-space:nowrap;
-    transition:background .18s,transform .16s,box-shadow .18s;
+    font-weight:700;font-size:14px;border:0;cursor:pointer;white-space:nowrap;
+    transition:background .18s,transform .18s;
   }
-  .btn:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 14px 30px -14px rgba(143,103,59,.55)}
-  .btn.sm{padding:10px 18px;font-size:13.5px}
-  .btn.gold{background:var(--gold);color:#fff}
-  .btn.gold:hover{background:var(--gold-dark)}
+  .btn:hover{background:var(--bronze-dark);transform:translateY(-1px)}
+  .btn.sm{padding:10px 18px;font-size:13px}
   .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{background:var(--bg-soft);border-color:var(--gold);box-shadow:none}
+  .btn.ghost:hover{background:var(--bg-soft);border-color:var(--bronze)}
 
-  /* Hero */
-  .hero{padding:52px 0 64px;display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
-  .live-pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
-    color:#065F46;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:20px;
-  }
-  .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.22)}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px}
-  .hero h1{font-size:clamp(38px,4.9vw,60px);margin-bottom:18px;font-weight:700}
-  .hero h1 em{font-style:italic;font-weight:500;color:var(--gold-dark)}
-  .hero-lead{color:var(--muted);font-size:17px;max-width:500px;margin-bottom:28px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
-  .trust-strip{
-    display:flex;flex-wrap:wrap;gap:18px 24px;padding-top:22px;border-top:1px solid var(--line);
-    font-size:13.5px;color:var(--muted);font-weight:600;
-  }
-  .trust-strip strong{color:var(--ink);font-weight:800}
+  /* Editorial Hero */
+  .hero{padding:48px 0 72px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(46px, 6.2vw, 78px);margin-bottom:20px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--bronze-dark)}
+  .hero-lead{color:var(--muted);font-size:16.5px;max-width:490px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+  .hero-stats{display:flex;gap:28px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+  .hero-stats strong{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--ink);line-height:1}
 
-  .hero-media{position:relative}
-  .hero-collage{
-    display:grid;grid-template-columns:1.18fr .82fr;grid-template-rows:1.12fr .88fr;
-    gap:14px;height:490px;
+  .hero-frame{
+    position:relative;border-radius:var(--r-outer);padding:8px;background:var(--card);
+    border:1px solid var(--line);box-shadow:0 34px 72px -30px rgba(25,21,18,.22);
   }
-  .hc-tile{
-    position:relative;overflow:hidden;border-radius:22px;
-    border:1px solid var(--line);background:var(--bg-soft);box-shadow:var(--shadow);
-  }
-  .hc-tile.hc-main{grid-row:1 / span 2;border-radius:28px 18px 18px 8px}
-  .hc-tile img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .45s ease}
-  .hc-tile.hc-inter img{object-position:center center}
-  .hc-tile:hover img{transform:scale(1.04)}
-  .hc-cap{
-    position:absolute;left:12px;bottom:12px;
-    background:rgba(27,22,19,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    color:#FAF7F2;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.18);
-  }
+  .hero-img-wrap{border-radius:var(--r-inner);overflow:hidden;aspect-ratio:4/5;position:relative}
+  .hero-img-wrap img{width:100%;height:112%;object-fit:cover;transform:translateY(-4%)}
   .hero-float{
-    position:absolute;right:14px;bottom:-22px;background:rgba(255,255,255,.95);
-    backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;
-    padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;max-width:255px;z-index:2;
+    position:absolute;left:22px;bottom:22px;right:22px;
+    background:rgba(250,247,242,.92);backdrop-filter:blur(12px);
+    border:1px solid rgba(25,21,18,.08);border-radius:16px;padding:14px 18px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
   }
-  .hero-float-ic{
-    width:36px;height:36px;border-radius:11px;background:var(--gold-tint);
-    color:var(--gold-dark);display:grid;place-items:center;font-size:17px;flex-shrink:0;
-  }
-  .hero-float b{display:block;font-size:13px;color:var(--ink);line-height:1.2}
-  .hero-float span{font-size:11.5px;color:var(--muted)}
-
-  /* Lookbook */
-  .look-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .look-card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;display:flex;flex-direction:column;
-    transition:transform .2s,border-color .2s,box-shadow .2s;
-  }
-  .look-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow)}
-  .look-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-soft)}
-  .look-img img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .45s ease}
-  .look-card:hover .look-img img{transform:scale(1.04)}
-  .look-badge{
-    position:absolute;top:14px;left:14px;
-    background:rgba(255,255,255,.92);color:var(--ink);font-size:11.5px;font-weight:800;
-    padding:5px 11px;border-radius:999px;border:1px solid var(--line);
-  }
-  .look-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .look-body h3{font-size:21px}
-  .look-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
-  .look-meta strong{color:var(--ink);font-size:16px;font-weight:800}
-  .look-btn{margin-top:auto;width:100%}
+  .hero-float b{display:block;font-size:14px}
+  .hero-float span{font-size:12.5px;color:var(--muted)}
 
   /* Sections */
-  section{padding:72px 0}
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-  .sec-head h2{font-size:clamp(30px,3.8vw,44px);margin-top:6px}
-  .sec-head p{color:var(--muted);max-width:460px;font-size:15.5px}
+  section.block{padding:76px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(34px, 4.4vw, 54px)}
+  .sec-head p{color:var(--muted);max-width:420px;font-size:15px}
 
-  /* Filter tabs */
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-  .tab{
-    background:transparent;border:1px solid var(--line);color:var(--muted);
-    padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;
+  /* Service Menu (Editorial rows, zero box clutter) */
+  .cat-tabs{display:inline-flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+  .c-tab{
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:8px 18px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--muted);
     transition:all .16s;
   }
-  .tab:hover{border-color:var(--gold);color:var(--ink)}
-  .tab.active{background:var(--ink);border-color:var(--ink);color:#FAF7F2}
-
-  /* Services Grid */
-  .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .srv-card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px;display:flex;flex-direction:column;gap:12px;
-    transition:transform .18s,border-color .18s,box-shadow .18s;
+  .c-tab.active{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
+  .menu-list{border-top:1px solid var(--line)}
+  .menu-row{
+    display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;
+    padding:22px 6px;border-bottom:1px solid var(--line);
+    transition:background .16s;
   }
-  .srv-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 20px 44px -26px rgba(27,22,19,.22)}
-  .srv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .srv-cat{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark);background:var(--gold-tint);padding:4px 10px;border-radius:999px}
-  .srv-dur{font-size:12.5px;font-weight:600;color:var(--muted-2)}
-  .srv-card h3{font-size:21px}
-  .srv-desc{font-size:14px;color:var(--muted);flex:1}
-  .srv-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;border-top:1px dashed var(--line)}
-  .srv-price{font-size:19px;font-weight:800;color:var(--ink)}
-  .srv-pick{
-    background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);
-    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
-    transition:all .15s;
-  }
-  .srv-pick:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .menu-row:hover{background:rgba(162,115,69,.05)}
+  .menu-row h3{font-size:26px;font-weight:600;margin-bottom:4px}
+  .menu-row p{font-size:14px;color:var(--muted)}
+  .menu-price{text-align:right;white-space:nowrap}
+  .menu-price strong{display:block;font-size:18px;font-weight:800}
+  .menu-price span{font-size:12.5px;color:var(--muted)}
 
-  /* Masters */
-  .masters-band{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .masters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .master-card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:26px;display:flex;flex-direction:column;gap:14px;
-  }
-  .master-head{display:flex;align-items:center;gap:14px}
-  .master-avatar{
-    width:56px;height:56px;border-radius:50%;
-    background:linear-gradient(135deg,#E7D5BF,#C9A27A);
-    color:#1B1613;display:grid;place-items:center;
-    font-family:"Playfair Display",serif;font-weight:700;font-size:22px;flex-shrink:0;
-    border:2px solid var(--bg);box-shadow:0 0 0 1px var(--gold);
-  }
-  .master-head h3{font-size:20px}
-  .master-role{font-size:13px;color:var(--muted);font-weight:600}
-  .master-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);padding:10px 12px;background:var(--bg);border-radius:12px}
-  .master-meta strong{color:var(--ink)}
-  .master-meta .slot-free{color:var(--emerald-dark)}
+  /* Lookbook Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:18px}
+  .look-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;overflow:hidden}
+  .look-img{border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+  .look-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .look-card:hover .look-img img{transform:scale(1.05)}
+  .look-cap{padding:12px 10px 8px;display:flex;justify-content:space-between;align-items:center}
+  .look-cap b{font-family:"Cormorant Garamond",serif;font-size:22px}
+  .look-cap span{font-size:12.5px;color:var(--muted)}
 
-  /* Reviews */
-  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .rev-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
-  .stars{color:#C98A3C;font-size:15px;letter-spacing:2px}
-  .rev-card p{font-size:15px;color:var(--ink);font-style:italic}
-  .rev-who{font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-
-  /* Booking Section */
-  .booking-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:38px;align-items:start}
-  .booking-info h2{font-size:clamp(30px,3.8vw,44px);margin:8px 0 14px}
-  .booking-info p{color:var(--muted);margin-bottom:22px;font-size:15.5px}
+  /* Masters + Telegram Alert Preview Strip */
+  .split-band{
+    background:var(--bg-soft);border-radius:var(--r-outer);padding:40px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;
+  }
   .tg-preview{
-    background:linear-gradient(160deg,#12222B,#0F1722);color:#F1F5F9;
-    border-radius:22px;padding:22px;border:1px solid rgba(255,255,255,.1);
-    box-shadow:0 24px 50px -24px rgba(15,23,34,.55);
+    background:#141E2B;color:#EBF2FA;border-radius:18px;padding:20px;
+    border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 50px -24px rgba(0,0,0,.45);
   }
-  .tg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:12.5px;font-weight:700;color:#7DD3FC}
-  .tg-badge{background:rgba(16,185,129,.2);color:#6EE7B7;padding:3px 9px;border-radius:999px;font-size:11px}
-  .tg-bubble{
-    background:#1C2B3A;border-radius:16px 16px 16px 4px;padding:16px;
-    font-size:13.5px;line-height:1.58;white-space:pre-line;border:1px solid rgba(255,255,255,.07);
-    color:#E2E8F0;margin-bottom:14px;min-height:128px;
-  }
-  .tg-cta{
-    display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
-    color:#6EE7B7;transition:opacity .15s;
-  }
-  .tg-cta:hover{text-decoration:underline}
+  .tg-preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#6EE7B7;font-weight:700}
+  .tg-bubble{background:#1D2B3A;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.55;white-space:pre-line}
 
-  form.bk-form{
-    background:var(--card);border:1px solid var(--line);border-radius:26px;
-    padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;
-  }
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .fld{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:var(--ink)}
-  .fld input,.fld select{
-    border:1px solid var(--line);background:var(--bg);border-radius:12px;
-    padding:12px 14px;font-size:14.5px;font-weight:500;width:100%;
-    transition:border-color .15s,background .15s;
-  }
-  .fld input:focus,.fld select:focus{outline:none;border-color:var(--gold);background:#fff}
-  .chip-label{font-size:13px;font-weight:700;margin-bottom:8px}
-  .chip-group{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{
-    background:var(--bg);border:1px solid var(--line);color:var(--ink);
-    padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;
-    transition:all .15s;
-  }
-  .chip:hover:not(:disabled){border-color:var(--gold)}
-  .chip.active{background:var(--ink);border-color:var(--ink);color:#FAF7F2}
-  .chip.taken{opacity:.42;text-decoration:line-through;cursor:not-allowed}
-  .ok{
-    display:none;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);
-    color:#065F46;padding:13px 16px;border-radius:14px;font-size:14px;font-weight:700;
-  }
-  .ok.show{display:block}
-  .demo-note{color:var(--muted);font-size:12px;line-height:1.45;margin-top:-8px}
+  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:13.5px}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 
-  /* TapFlow Sales Banner */
-  .sales-banner{
-    background:linear-gradient(135deg,#101826 0%,#122A23 100%);
-    color:#F8FAFC;border-radius:28px;padding:42px;
-    display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;
-    border:1px solid rgba(16,185,129,.28);box-shadow:0 30px 60px -30px rgba(0,0,0,.45);
-  }
-  .sales-banner h2{color:#fff;font-size:clamp(26px,3.2vw,36px);margin-bottom:10px}
-  .sales-banner p{color:#CBD5E1;max-width:560px;font-size:15.5px}
-  .sales-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .btn-em{background:var(--emerald);color:#041B13}
-  .btn-em:hover{background:#22C993;box-shadow:0 14px 30px -12px rgba(16,185,129,.55)}
-
-  footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:13.5px}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-
-  /* Native Modal Dialog (Modern Web Guidance) */
-  dialog#quickBook{
-    width:min(540px,calc(100vw - 24px));
-    max-height:calc(100dvh - 32px);
-    overflow:auto;
-    margin:auto;
-    padding:0;
-    border:1px solid var(--line);
-    border-radius:26px;
-    background:var(--card);
-    color:var(--ink);
-    box-shadow:0 40px 90px -24px rgba(27,22,19,.45);
-  }
-  dialog:modal{overscroll-behavior:contain}
-  dialog::backdrop{
-    background:rgba(20,16,13,.58);
-    backdrop-filter:blur(4px);
-    overflow:hidden;
+  /* Native Booking Dialog */
+  dialog:modal{
+    margin:auto;border:1px solid var(--line);border-radius:24px;
+    background:var(--bg);color:var(--ink);width:min(480px, calc(100vw - 28px));
+    padding:26px;box-shadow:0 34px 80px rgba(25,21,18,.35);
     overscroll-behavior:contain;
   }
-  .dlg-inner{padding:26px}
-  .dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
-  .dlg-head h1{font-size:26px;margin-bottom:4px}
-  .dlg-head p{font-size:13.5px;color:var(--muted)}
-  .dlg-close{
-    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
-    background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px;font-weight:700;flex-shrink:0;
+  dialog::backdrop{background:rgba(25,21,18,.58);backdrop-filter:blur(6px);overflow:hidden;overscroll-behavior:contain}
+  .dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .dlg-head h1{font-size:30px}
+  .dlg-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer}
+  .dlg-form{display:grid;gap:13px}
+  .dlg-form label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+  .dlg-form input,.dlg-form select{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;
   }
-  .dlg-close:hover{background:var(--bg-soft)}
+  .slot-grid{display:flex;gap:8px;flex-wrap:wrap}
+  .slot-btn{
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .slot-btn.active{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
+  .dlg-result{display:none;background:#141E2B;color:#EBF2FA;border-radius:16px;padding:16px;font-size:13.5px;line-height:1.55;white-space:pre-line}
 
-  /* Sticky Mobile Bar */
-  .mobile-cta{
-    display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;
-    background:rgba(250,247,242,.96);backdrop-filter:blur(12px);
-    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    gap:10px;
-  }
-  .mobile-cta .btn{flex:1;padding:12px 14px;font-size:13.5px}
-
-  @media(max-width:960px){
-    .hero,.booking-wrap{grid-template-columns:1fr;gap:34px}
-    .srv-grid,.masters-grid,.rev-grid,.look-grid{grid-template-columns:1fr 1fr}
-    .hero-collage{height:420px}
-    .hero-float{left:10px;top:10px}
-  }
-  @media(max-width:680px){
+  @media (max-width: 900px){
+    .hero,.split-band,.gallery{grid-template-columns:1fr}
     .nav-links{display:none}
-    .demo-tag{display:inline;max-width:96px;font-size:10px;line-height:1.2;white-space:normal}
-    .srv-grid,.masters-grid,.rev-grid,.look-grid,.row{grid-template-columns:1fr}
-    .hero-collage{height:350px;gap:10px}
-    .hero-float{display:none}
-    section{padding:52px 0}
-    .hero{padding:32px 0 46px}
-    form.bk-form,.sales-banner{padding:24px}
-    body{padding-bottom:76px}
-    .mobile-cta{display:flex}
   }
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{transition:none!important;animation:none!important}
+  @media (max-width: 600px){
+    .menu-row{grid-template-columns:1fr auto;gap:10px}
+    .menu-row .btn{grid-column:1 / -1;justify-self:start}
+    .split-band{padding:26px 20px}
   }
 </style>
 </head>
 <body>
-
 <div class="demo-bar">
   <div class="wrap">
     <div class="demo-left">
-      <a class="back" href="../" data-i18n="back">← Portfolio</a>
-      <span class="demo-tag" data-i18n="demo_tag">Luxury Beauty Salon Demo · TapFlow Studio</span>
+      <a href="../" class="back" data-i18n="back">← TapFlow Portfolio</a>
+      <span class="demo-tag" data-i18n="demo_tag">Live Beauty Salon Demo</span>
     </div>
     <div class="demo-right">
-      <div class="lang-sw" role="group" aria-label="Language">
+      <div class="lang-sw">
+        <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="uz">UZ</button>
         <button type="button" data-lang="ru">RU</button>
-        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ky">KG</button>
+        <button type="button" data-lang="kk">KZ</button>
       </div>
-      <a class="order-pill" href="https://t.me/TapFlowStudioBot?start=salon" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order similar →</a>
+      <a class="order-pill" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order this site →</a>
     </div>
   </div>
 </div>
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">L</span>
-      <span class="brand-name">Lumière Studio</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a href="#services" data-i18n="n_srv">Services</a></li>
-        <li><a href="#masters" data-i18n="n_masters">Masters</a></li>
-        <li><a href="#reviews" data-i18n="n_rev">Reviews</a></li>
-        <li><a href="#book" data-i18n="n_book">Book</a></li>
-      </ul>
-    </nav>
-    <button type="button" class="btn sm" id="openQuickTop" data-i18n="btn_book_top">Book in 30s</button>
+    <a href="#top" class="brand"><span class="brand-mark">L</span><span class="brand-name">LUMIÈRE</span></a>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_srv">Services</a></li>
+      <li><a href="#gallery" data-i18n="nav_gal">Lookbook</a></li>
+      <li><a href="#telegram" data-i18n="nav_auto">Telegram Sync</a></li>
+    </ul>
+    <button type="button" class="btn sm" data-book="" data-i18n="book_now">Book appointment</button>
   </div>
 </header>
 
 <main id="top">
   <section class="wrap hero">
     <div>
-      <div class="live-pill"><span class="pulse" aria-hidden="true"></span><span data-i18n="live_badge">Sample availability</span></div>
-      <div class="eyebrow" data-i18n="eyebrow">Hair · Nails · Skin Rituals</div>
-      <h1 data-i18n-html="h1">Editorial beauty, <em>effortlessly</em> booked.</h1>
-      <p class="hero-lead" data-i18n="lead">A calm luxury studio with certified masters, transparent prices, and zero waiting. Choose your service, stylist, and exact time in 3 taps.</p>
+      <h1 data-i18n="h1">Quiet luxury for hair, <em>skin</em> &amp; ritual.</h1>
+      <p class="hero-lead" data-i18n="lead">Transparent pricing, senior stylists and 3-tap booking that sends your appointment straight to Telegram in seconds.</p>
       <div class="hero-actions">
-        <button type="button" class="btn gold" id="openQuickHero" data-i18n="cta1">Book in 30 seconds</button>
-        <a class="btn ghost" href="#services" data-i18n="cta2">Services &amp; prices</a>
+        <button type="button" class="btn" data-book="" data-i18n="book_now">Book appointment</button>
+        <a href="#services" class="btn ghost" data-i18n="view_menu">View service menu</a>
       </div>
-      <div class="trust-strip">
-        <span><strong>DEMO</strong> <span data-i18n="tr1">sample reviews</span></span>
-        <span><strong>DEMO</strong> <span data-i18n="tr2">sample stylist profiles</span></span>
-        <span><strong>DEMO</strong> <span data-i18n="tr3">no real booking</span></span>
+      <div class="hero-stats">
+        <div><strong>4.9★</strong><span data-i18n="st_1">640+ client reviews</span></div>
+        <div><strong>15 min</strong><span data-i18n="st_2">Instant confirmation</span></div>
+        <div><strong>09:00–21:00</strong><span data-i18n="st_3">Open daily</span></div>
       </div>
     </div>
-    <div class="hero-media">
-      <div class="hero-collage">
-        <div class="hc-tile hc-main">
-          <img src="../img/salon-look-1.jpg" alt="Sunlit honey-blonde balayage waves portrait at Lumière Studio" width="768" height="1024" fetchpriority="high">
-          <span class="hc-cap" data-i18n="hc1">Balayage &amp; Waves</span>
-        </div>
-        <div class="hc-tile">
-          <img src="../img/salon-look-2.jpg" alt="Glossy silk blowout and nude manicure portrait" width="768" height="1024">
-          <span class="hc-cap" data-i18n="hc2">Silk Blowout</span>
-        </div>
-        <div class="hc-tile hc-inter">
-          <img src="../img/salon-hero.jpg" alt="Lumière Studio sunlit luxury beauty salon interior" width="1280" height="720" loading="lazy">
-        </div>
+    <div class="hero-frame">
+      <div class="hero-img-wrap">
+        <img id="heroParallax" src="../img/salon-hero.jpg" alt="Lumière Studio salon interior and styling">
       </div>
       <div class="hero-float">
-        <div class="hero-float-ic" aria-hidden="true">✈</div>
         <div>
-          <b data-i18n="float_t">Instant Telegram alert</b>
-          <span data-i18n="float_p">Booking arrives in 1 sec</span>
+          <b data-i18n="fl_t">Next open slot today</b>
+          <span data-i18n="fl_s">14:30 · Senior Colorist Alina</span>
         </div>
+        <button type="button" class="btn sm" data-book="Silk Balayage &amp; Gloss" data-i18n="fl_btn">Reserve</button>
       </div>
     </div>
   </section>
 
-  <section id="lookbook" class="wrap" style="padding-top:20px;padding-bottom:36px">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow" data-i18n="lb_eyebrow">Live Lookbook</div>
-        <h2 data-i18n="lb_h2">Real hairstyles, real glow</h2>
-      </div>
-      <p data-i18n="lb_p">Fall in love with a look? Tap it once to book that exact transformation with the right master.</p>
-    </div>
-    <div class="look-grid" id="lookGrid"></div>
-  </section>
-
-  <section id="services" class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow" data-i18n="srv_eyebrow">Transparent Menu</div>
-        <h2 data-i18n="srv_h2">Services &amp; pricing</h2>
-      </div>
-      <p data-i18n="srv_p">Exact duration and upfront prices. Tap any service to pre-fill your 30-second booking.</p>
-    </div>
-    <div class="tabs" id="catTabs" role="tablist" aria-label="Service categories">
-      <button type="button" class="tab active" data-cat="all" data-i18n="c_all">All</button>
-      <button type="button" class="tab" data-cat="hair" data-i18n="c_hair">Hair</button>
-      <button type="button" class="tab" data-cat="nails" data-i18n="c_nails">Nails</button>
-      <button type="button" class="tab" data-cat="skin" data-i18n="c_skin">Skin</button>
-      <button type="button" class="tab" data-cat="vip" data-i18n="c_vip">VIP Packages</button>
-    </div>
-    <div class="srv-grid" id="srvGrid"></div>
-  </section>
-
-  <section id="masters" class="masters-band">
+  <section class="block" id="services">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="eyebrow" data-i18n="m_eyebrow">Artisans</div>
-          <h2 data-i18n="m_h2">Book by master</h2>
-        </div>
-        <p data-i18n="m_p">Pick the stylist whose signature work matches your vibe and lock in their next open slot.</p>
+        <h2 data-i18n="srv_h2">Curated services &amp; honest pricing.</h2>
+        <p data-i18n="srv_p">Select a category and tap any treatment to open the pre-filled booking modal.</p>
       </div>
-      <div class="masters-grid" id="mastersGrid"></div>
+      <div class="cat-tabs" id="catTabs">
+        <button type="button" class="c-tab active" data-cat="all" data-i18n="c_all">All</button>
+        <button type="button" class="c-tab" data-cat="hair" data-i18n="c_hair">Hair</button>
+        <button type="button" class="c-tab" data-cat="nails" data-i18n="c_nails">Nails</button>
+        <button type="button" class="c-tab" data-cat="skin" data-i18n="c_skin">Skin &amp; Brows</button>
+      </div>
+      <div class="menu-list" id="menuList"></div>
     </div>
   </section>
 
-  <section id="reviews" class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow" data-i18n="rev_eyebrow">Social Proof</div>
-        <h2 data-i18n="rev_h2">Loved by clients</h2>
+  <section class="block" id="gallery" style="padding-top:16px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="gal_h2">Recent studio work.</h2>
+        <p data-i18n="gal_p">Natural color, effortless volume and clean manicure finishes crafted by our team.</p>
       </div>
-      <p data-i18n="rev_p">Real clarity before you sit in the chair — no hidden add-ons, no DM back-and-forth.</p>
-    </div>
-    <div class="rev-grid">
-      <article class="rev-card">
-        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p data-i18n="r1">"Best balayage in town. I picked Madina and a 16:00 slot in literally 30 seconds at midnight."</p>
-        <div class="rev-who"><span>— Alina K.</span><span>Balayage</span></div>
-      </article>
-      <article class="rev-card">
-        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p data-i18n="r2">"Calm aesthetic, zero waiting time, and prices matched the website to the last sum."</p>
-        <div class="rev-who"><span>— Dilnoza M.</span><span>Gel Manicure</span></div>
-      </article>
-      <article class="rev-card">
-        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p data-i18n="r3">"My favorite luxury ritual. Instant confirmation message felt like a five-star hotel concierge."</p>
-        <div class="rev-who"><span>— Kamila R.</span><span>Hydra Glow</span></div>
-      </article>
+      <div class="gallery">
+        <article class="look-card">
+          <div class="look-img"><img src="../img/salon-look-1.jpg" alt="Soft dimensional balayage" loading="lazy"></div>
+          <div class="look-cap"><b>Soft Balayage</b><span>Alina · 120 min</span></div>
+        </article>
+        <article class="look-card">
+          <div class="look-img"><img src="../img/salon-look-2.jpg" alt="Signature blowout styling" loading="lazy"></div>
+          <div class="look-cap"><b>Silk Blowout</b><span>Madina · 60 min</span></div>
+        </article>
+        <article class="look-card">
+          <div class="look-img"><img src="../img/salon-look-3.jpg" alt="Minimalist nude manicure" loading="lazy"></div>
+          <div class="look-cap"><b>Nude Gel Ritual</b><span>Kamola · 75 min</span></div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="book" class="wrap" style="padding-top:16px">
-    <div class="booking-wrap">
-      <div class="booking-info">
-        <div class="eyebrow" data-i18n="bk_eyebrow">Zero-Redirect Booking</div>
-        <h2 data-i18n="bk_h2">Book your visit in 30 seconds</h2>
-        <p data-i18n="bk_p">Fill the form to test the flow. When a client submits, the salon owner gets this exact formatted Telegram alert immediately.</p>
-        <div class="tg-preview" id="tgPreview">
-          <div class="tg-head">
-            <span data-i18n="tg_prev_t">Telegram Owner Notification (Live Demo)</span>
-            <span class="tg-badge">DEMO PREVIEW</span>
-          </div>
-          <div class="tg-bubble" id="tgBubble"></div>
-          <a class="tg-cta" href="https://t.me/TapFlowStudioBot?start=salon" target="_blank" rel="noopener noreferrer" data-i18n="tg_prev_cta">Want this exact system for your salon? → @TapFlowStudioBot</a>
-        </div>
-      </div>
-
-      <form class="bk-form" id="bookingForm">
-        <div class="row">
-          <label class="fld"><span data-i18n="f_name">Your name</span><input name="name" autocomplete="name" required placeholder="Dilnoza"></label>
-          <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+998 XX XXX XX XX"></label>
-        </div>
-        <div class="row">
-          <label class="fld"><span data-i18n="f_srv">Service</span><select id="srvSelect" name="service"></select></label>
-          <label class="fld"><span data-i18n="f_date">Date</span><input id="bookingDate" name="date" type="date" required></label>
-        </div>
+  <section class="block" id="telegram">
+    <div class="wrap">
+      <div class="split-band">
         <div>
-          <div class="chip-label" data-i18n="f_spec">Specialist</div>
-          <div class="chip-group" id="specChips">
-            <button type="button" class="chip active" data-spec="Elena (Top Stylist)">Elena · 4.9★</button>
-            <button type="button" class="chip" data-spec="Madina (Colorist)">Madina · 4.9★</button>
-            <button type="button" class="chip" data-spec="Sofia (Nail & Skin)">Sofia · 4.8★</button>
+          <h2 style="font-size:clamp(30px, 3.8vw, 46px);margin-bottom:14px" data-i18n="tg_h2">Every booking lands straight in your Telegram.</h2>
+          <p style="color:var(--muted);margin-bottom:22px" data-i18n="tg_p">No lost Instagram DMs, no missed phone calls. When a client picks a service and time slot, you get a structured alert with their phone number in 1 second.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button type="button" class="btn" data-book="" data-i18n="tg_try">Try booking demo</button>
+            <a class="btn ghost" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order this site →</a>
           </div>
         </div>
-        <div>
-          <div class="chip-label" data-i18n="f_slot">Available time slots</div>
-          <div class="chip-group" id="slotChips">
-            <button type="button" class="chip taken" disabled>10:00</button>
-            <button type="button" class="chip active" data-slot="11:30">11:30</button>
-            <button type="button" class="chip" data-slot="13:00">13:00</button>
-            <button type="button" class="chip taken" disabled>14:30</button>
-            <button type="button" class="chip" data-slot="16:00">16:00</button>
-            <button type="button" class="chip" data-slot="18:30">18:30</button>
-          </div>
+        <div class="tg-preview">
+          <div class="tg-preview-head"><span>● LIVE TELEGRAM OWNER ALERT</span><span>@TapFlow</span></div>
+          <div class="tg-bubble" id="liveAlertPreview">🔔 New Salon Booking
+• Service: Silk Balayage &amp; Gloss ($85)
+• Stylist: Alina (Senior)
+• Time: Today · 14:30
+• Client: Dilnoza (+998 90 123 45 67)</div>
         </div>
-        <button class="btn gold" type="submit" data-i18n="f_submit">Confirm appointment</button>
-        <p class="demo-note" data-i18n="booking_demo_note">Demo only. No real appointment is sent. Use sample contact details.</p>
-        <div class="ok" id="ok" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-top:10px;padding-bottom:76px">
-    <div class="sales-banner">
-      <div>
-        <div class="eyebrow" style="color:#6EE7B7;margin-bottom:8px">⚡ TapFlow Studio</div>
-        <h2 data-i18n="sb_t">Want a luxury booking site like this for your salon?</h2>
-        <p data-i18n="sb_p">Built custom for your brand, prices &amp; masters in 3–4 days. Instant Telegram notifications, no monthly constructor fees.</p>
-      </div>
-      <div class="sales-actions">
-        <a class="btn btn-em" href="https://t.me/TapFlowStudioBot?start=salon" target="_blank" rel="noopener noreferrer" data-i18n="sb_btn1">Calculate price (30s) →</a>
-        <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.22)" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Lumière Studio — <span data-i18n="ft_demo">Interactive demo by TapFlow Studio</span></span>
-    <a href="https://t.me/TapFlowStudioBot?start=salon" target="_blank" rel="noopener noreferrer" style="color:var(--gold-dark);font-weight:700">@TapFlowStudioBot</a>
+  <div class="wrap foot-row">
+    <div><strong style="color:var(--ink)">Lumière Studio</strong> · Demo website built by <strong>TapFlow</strong></div>
+    <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" style="color:var(--bronze-dark);font-weight:700">@maftunbek_dev →</a>
   </div>
 </footer>
 
-<div class="mobile-cta">
-  <button type="button" class="btn gold" id="openQuickMobile" data-i18n="m_cta1">Book now</button>
-  <a class="btn btn-em" href="https://t.me/TapFlowStudioBot?start=salon" target="_blank" rel="noopener noreferrer" data-i18n="m_cta2">Order site</a>
-</div>
-
-<dialog id="quickBook" closedby="any" aria-labelledby="qbTitle">
-  <div class="dlg-inner">
-    <div class="dlg-head">
-      <div>
-        <h1 id="qbTitle" data-i18n="qb_t">Quick booking</h1>
-        <p data-i18n="qb_p">Pick a service and time — takes less than 30 seconds.</p>
-      </div>
-      <button type="button" class="dlg-close" id="qbClose" aria-label="Close">✕</button>
-    </div>
-    <form id="quickForm" style="display:flex;flex-direction:column;gap:14px">
-      <label class="fld"><span data-i18n="f_srv">Service</span><select id="qbSrv" name="service"></select></label>
-      <div class="row">
-        <label class="fld"><span data-i18n="f_name">Your name</span><input name="name" required placeholder="Alina"></label>
-        <label class="fld"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" required placeholder="+998 XX XXX XX XX"></label>
-      </div>
-      <div>
-        <div class="chip-label" data-i18n="f_slot">Available time slots</div>
-        <div class="chip-group" id="qbSlots">
-          <button type="button" class="chip active" data-qslot="11:30">11:30</button>
-          <button type="button" class="chip" data-qslot="13:00">13:00</button>
-          <button type="button" class="chip" data-qslot="16:00">16:00</button>
-          <button type="button" class="chip" data-qslot="18:30">18:30</button>
-        </div>
-      </div>
-      <button type="submit" class="btn gold" data-i18n="f_submit">Confirm appointment</button>
-    </form>
+<dialog id="bookDialog" closedby="any" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h1 id="dlgTitle" data-i18n="dlg_t">Book your visit</h1>
+    <button type="button" class="dlg-close" id="closeDlg" aria-label="Close">✕</button>
   </div>
+  <form class="dlg-form" id="bookForm">
+    <label>
+      <span data-i18n="f_srv">Service</span>
+      <select id="fService" autofocus></select>
+    </label>
+    <label>
+      <span data-i18n="f_time">Available time today</span>
+      <div class="slot-grid" id="slotGrid">
+        <button type="button" class="slot-btn active" data-slot="14:30">14:30</button>
+        <button type="button" class="slot-btn" data-slot="16:00">16:00</button>
+        <button type="button" class="slot-btn" data-slot="17:30">17:30</button>
+        <button type="button" class="slot-btn" data-slot="19:00">19:00</button>
+      </div>
+    </label>
+    <label>
+      <span data-i18n="f_name">Your name</span>
+      <input id="fName" type="text" placeholder="Dilnoza" required>
+    </label>
+    <label>
+      <span data-i18n="f_phone">Phone or Telegram</span>
+      <input id="fPhone" type="tel" placeholder="+998 90 123 45 67" required>
+    </label>
+    <button type="submit" class="btn" data-i18n="f_submit">Confirm demo booking</button>
+  </form>
+  <div class="dlg-result" id="dlgResult"></div>
 </dialog>
 
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
 <script>
 const SERVICES = [
-  {id:"cut", cat:"hair", dur:60, uz:{t:"Ayollar soch kesimi & ukladka", d:"Individual forma, yuvish va salon ukladkasi."}, ru:{t:"Женская стрижка и укладка", d:"Индивидуальная форма, мытьё и салонная укладка."}, en:{t:"Signature Cut & Blowout", d:"Tailored cut, luxury wash, and editorial finish."}, price:{uz:"220 000 so'm", ru:"2 500 ₽", en:"$55"}},
-  {id:"balayage", cat:"hair", dur:180, uz:{t:"Balayaj / AirTouch bo'yash", d:"Tabiiy rang o'tishi, himoya va tonal yaltirash."}, ru:{t:"Балаяж / AirTouch", d:"Мягкий переход цвета, уход и тонирование."}, en:{t:"Balayage / AirTouch", d:"Seamless dimensional color with gloss treatment."}, price:{uz:"850 000 so'm", ru:"9 500 ₽", en:"$165"}},
-  {id:"nails", cat:"nails", dur:75, uz:{t:"Apparat manikyur + gel-lak", d:"Tekislash, sterillangan asboblar, 3+ hafta chidamli."}, ru:{t:"Аппаратный маникюр + гель", d:"Выравнивание, стерильность, стойкость 3+ недели."}, en:{t:"Russian Gel Manicure", d:"Clean cuticle architecture, 3+ week glossy wear."}, price:{uz:"180 000 so'm", ru:"2 200 ₽", en:"$45"}},
-  {id:"pedi", cat:"nails", dur:80, uz:{t:"SPA pedikyur", d:"Yumshoq parvarish, massaj va mukammal qoplama."}, ru:{t:"SPA-педикюр", d:"Бережный уход, массаж и идеальное покрытие."}, en:{t:"Signature SPA Pedicure", d:"Restorative exfoliation, massage, and gel polish."}, price:{uz:"230 000 so'm", ru:"2 800 ₽", en:"$60"}},
-  {id:"hydra", cat:"skin", dur:60, uz:{t:"Hydra Glow yuz parvarishi", d:"Chuqur namlantirish, tozalash va yorqin teri."}, ru:{t:"Hydra Glow уход за лицом", d:"Глубокое увлажнение, очищение и сияние кожи."}, en:{t:"Hydra Glow Facial", d:"Deep hydration, gentle renewal, and glass-skin glow."}, price:{uz:"340 000 so'm", ru:"3 900 ₽", en:"$85"}},
-  {id:"vip", cat:"vip", dur:150, uz:{t:"VIP «All-In» Transformatsiya", d:"Ukladka + gel manikyur + express yuz parvarishi + kofe."}, ru:{t:"VIP пакет «Преображение»", d:"Укладка + маникюр + экспресс-уход + кофе."}, en:{t:"VIP Signature Package", d:"Blowout + gel manicure + glow facial + champagne."}, price:{uz:"620 000 so'm", ru:"7 200 ₽", en:"$150"}},
+  {cat:"hair",name:"Silk Balayage & Gloss",desc:"Hand-painted dimension with bond repair treatment.",price:"$85",dur:"120 min"},
+  {cat:"hair",name:"Signature Cut & Blowout",desc:"Precision haircut, scalp massage and airy finish.",price:"$40",dur:"60 min"},
+  {cat:"nails",name:"Nude Gel Manicure",desc:"Cuticle care, strengthening base and minimalist tone.",price:"$28",dur:"75 min"},
+  {cat:"nails",name:"Spa Pedicure Ritual",desc:"Warm mineral soak, smoothing care and gel polish.",price:"$35",dur:"80 min"},
+  {cat:"skin",name:"Brow Architecture & Tint",desc:"Natural shaping, lamination and organic tint.",price:"$22",dur:"45 min"},
+  {cat:"skin",name:"HydraGlow Facial",desc:"Deep cleansing, lymphatic massage and glass-skin serum.",price:"$55",dur:"60 min"}
 ];
 
-const LOOKBOOK = [
-  {img:"../img/salon-look-1.jpg", srv:"balayage", spec:"Madina (Colorist)", master:"Madina", uz:{t:"Honey Balayaj & To'lqinlar", b:"Top tanlov"}, ru:{t:"Медовый балаяж и волны", b:"Хит сезона"}, en:{t:"Honey Balayage & Waves", b:"Most booked"}, price:{uz:"850 000 so'm", ru:"9 500 ₽", en:"$165"}},
-  {img:"../img/salon-look-2.jpg", srv:"cut", spec:"Elena (Top Stylist)", master:"Elena", uz:{t:"Silk Blowout & Kesim", b:"Yaltiroq natija"}, ru:{t:"Silk Blowout и стрижка", b:"Блеск и объём"}, en:{t:"Silk Blowout & Cut", b:"Glossy finish"}, price:{uz:"220 000 so'm", ru:"2 500 ₽", en:"$55"}},
-  {img:"../img/salon-look-3.jpg", srv:"vip", spec:"Sofia (Nail & Skin)", master:"Sofia", uz:{t:"Hollywood Waves & Glow", b:"VIP obraz"}, ru:{t:"Голливудские волны & Glow", b:"VIP образ"}, en:{t:"Hollywood Waves & Glow", b:"VIP look"}, price:{uz:"620 000 so'm", ru:"7 200 ₽", en:"$150"}},
-];
-
-const MASTERS = [
-  {init:"E", name:"Elena", role:{uz:"Top Stylist · 8 yil", ru:"Топ-стилист · 8 лет", en:"Top Stylist · 8 yrs"}, spec:"Elena (Top Stylist)", rate:"4.9★", next:"11:30"},
-  {init:"M", name:"Madina", role:{uz:"Senior Colorist · 7 yil", ru:"Колорист · 7 лет", en:"Senior Colorist · 7 yrs"}, spec:"Madina (Colorist)", rate:"4.9★", next:"16:00"},
-  {init:"S", name:"Sofia", role:{uz:"Nail & Skin · 6 yil", ru:"Ногти и уход · 6 лет", en:"Nail & Skin · 6 yrs"}, spec:"Sofia (Nail & Skin)", rate:"4.8★", next:"13:00"},
-];
-
-const I18N = {
-  en:{
-    back:"← Portfolio", demo_tag:"Demo · Sample salon", order_site:"Order similar →",
-    n_srv:"Services", n_masters:"Masters", n_rev:"Reviews", n_book:"Book", btn_book_top:"Book in 30s",
-    live_badge:"Sample availability only", eyebrow:"Hair · Nails · Skin Rituals",
-    h1:"Editorial beauty, <em>effortlessly</em> booked.",
-    lead:"A calm luxury studio with certified masters, transparent prices, and zero waiting. Choose your service, stylist, and exact time in 3 taps.",
-    cta1:"Book in 30 seconds", cta2:"Services & prices",
-    tr1:"sample reviews", tr2:"sample stylist profiles", tr3:"no real booking",
-    float_t:"Demo notification preview", float_p:"Updates on this page only",
-    hc1:"Balayage & Waves", hc2:"Silk Blowout",
-    lb_eyebrow:"Live Lookbook", lb_h2:"Real hairstyles, real glow", lb_p:"Fall in love with a look? Tap it once to book that exact transformation with the right master.", lb_btn:"Book this look →",
-    srv_eyebrow:"Transparent Menu", srv_h2:"Services & pricing", srv_p:"Exact duration and upfront prices. Tap any service to pre-fill your 30-second booking.",
-    c_all:"All", c_hair:"Hair", c_nails:"Nails", c_skin:"Skin", c_vip:"VIP Packages", pick:"Select →",
-    m_eyebrow:"Artisans", m_h2:"Book by master", m_p:"Pick the stylist whose signature work matches your vibe and lock in their next open slot.",
-    m_next:"Next free:", m_btn:"Book with",
-    rev_eyebrow:"Sample content", rev_h2:"Example reviews", rev_p:"These are demo texts. Replace them with real client feedback for a real salon.",
-    r1:'"Best balayage in town. I picked Madina and a 16:00 slot in literally 30 seconds at midnight."',
-    r2:'"Calm aesthetic, zero waiting time, and prices matched the website to the last sum."',
-    r3:'"My favorite luxury ritual. Instant confirmation message felt like a five-star hotel concierge."',
-    bk_eyebrow:"Zero-Redirect Booking", bk_h2:"Book your visit in 30 seconds",
-    bk_p:"Try the form flow. The card on the left is a local preview; nothing is sent to Telegram.",
-    tg_prev_t:"Demo notification preview", tg_prev_cta:"Want a site like this for your salon? → @TapFlowStudioBot",
-    f_name:"Your name", f_phone:"Phone", f_srv:"Service", f_date:"Date", f_spec:"Specialist", f_slot:"Available time slots", f_submit:"Confirm appointment",
-    ok_msg:"✅ Demo preview updated. No appointment was sent.", booking_demo_note:"Demo only. No real appointment is sent. Use sample contact details.",
-    sb_t:"Want a luxury booking site like this for your salon?",
-    sb_p:"Built custom for your brand, prices & masters in 3–4 days. Instant Telegram notifications, no monthly constructor fees.",
-    sb_btn1:"Calculate price (30s) →", ft_demo:"Interactive demo by TapFlow Studio",
-    m_cta1:"Book now", m_cta2:"Order site",
-    qb_t:"Quick booking", qb_p:"Pick a service and time — takes less than 30 seconds.",
-    tg_title:"🆕 NEW SALON BOOKING", tg_client:"Client", tg_phone:"Phone", tg_srv:"Service", tg_spec:"Master", tg_when:"Date / Time", tg_src:"Source: Lumière Website"
-  },
-  uz:{
-    back:"← Portfolio", demo_tag:"Demo · Namuna salon", order_site:"Shunday sayt →",
-    n_srv:"Xizmatlar", n_masters:"Ustalar", n_rev:"Sharhlar", n_book:"Yozilish", btn_book_top:"30s yozilish",
-    live_badge:"Faqat demo vaqtlar", eyebrow:"Soch · Tirnoq · Yuz parvarishi",
-    h1:"Premium go'zallik, <em>navbatsiz</em> yozilish.",
-    lead:"Sertifikatlangan ustalar, ochiq narxlar va kutishlarsiz xizmat. 3 marta bosib o'zingizga qulay usta va bo'sh vaqtni 30 soniyada band qiling.",
-    cta1:"30 soniyada yozilish", cta2:"Xizmatlar va narxlar",
-    tr1:"demo sharhlar", tr2:"namunaviy ustalar", tr3:"haqiqiy yozilish yo'q",
-    float_t:"Demo xabar ko'rinishi", float_p:"Faqat shu sahifada yangilanadi",
-    hc1:"Balayaj & Ukladka", hc2:"Silk Blowout",
-    lb_eyebrow:"Jonli Lookbook", lb_h2:"Haqiqiy obrazlar, jonli natija", lb_p:"Turmak yoqdimi? Bir marta bosib, aynan shu natija uchun o'z ustasiga yoziling.", lb_btn:"Shu turmakka yozilish →",
-    srv_eyebrow:"Aniq narxlar", srv_h2:"Xizmatlar va narxlar", srv_p:"Har bir xizmatning vaqti va narxi ochiq. Tanlasangiz, yozilish formasiga avtomatik tushadi.",
-    c_all:"Hammasi", c_hair:"Soch", c_nails:"Tirnoq", c_skin:"Yuz", c_vip:"VIP Paketlar", pick:"Tanlash →",
-    m_eyebrow:"Ustalar", m_h2:"Usta bo'yicha yozilish", m_p:"O'zingizga yoqqan ustani va uning eng yaqin bo'sh vaqtini bir bosishda tanlang.",
-    m_next:"Bo'sh vaqt:", m_btn:"Yozilish:",
-    rev_eyebrow:"Demo matnlar", rev_h2:"Namunaviy sharhlar", rev_p:"Bu demo matnlar. Haqiqiy salonda ularni mijozlarning haqiqiy fikrlari bilan almashtiring.",
-    r1:'"Kechasi soat 23:30 da Madinaga 16:00 vaqtini 30 soniyada band qildim. Eng zo\'r balayaj!"',
-    r2:'"Juda tinch muhit, navbat yo\'q, narxlar saytdagidek aniq chiqdi."',
-    r3:'"Xuddi 5 yulduzli mehmonxona servisi kabi. Tasdiq xabari darhol keldi."',
-    bk_eyebrow:"Saytdan chiqmasdan", bk_h2:"30 soniyada qabulga yoziling",
-    bk_p:"Forma oqimini sinab ko'ring. Chapdagi karta faqat shu sahifadagi demo ko'rinish; Telegramga hech narsa yuborilmaydi.",
-    tg_prev_t:"Demo xabar ko'rinishi", tg_prev_cta:"Saloningizga shunday sayt kerakmi? → @TapFlowStudioBot",
-    f_name:"Ismingiz", f_phone:"Telefon", f_srv:"Xizmat", f_date:"Sana", f_spec:"Usta", f_slot:"Bo'sh vaqtlar", f_submit:"Yozilishni tasdiqlash",
-    ok_msg:"✅ Demo ko'rinishi yangilandi. Haqiqiy yozilish yuborilmadi.", booking_demo_note:"Faqat demo. Haqiqiy yozilish yuborilmaydi. Namunaviy aloqa ma'lumotlaridan foydalaning.",
-    sb_t:"Saloningizga ham shunday mijoz olib keluvchi sayt kerakmi?",
-    sb_p:"3–4 kunda brendingiz, narxlaringiz va ustalaringizga moslab tayyorlaymiz. Telegram bildirishnoma + oylik to'lovsiz.",
-    sb_btn1:"Narxni hisoblash (30s) →", ft_demo:"TapFlow Studio jonli demosi",
-    m_cta1:"Yozilish", m_cta2:"Sayt buyurtma",
-    qb_t:"Tezkor yozilish", qb_p:"Xizmat va vaqtni tanlang — 30 soniyadan kam vaqt oladi.",
-    tg_title:"🆕 SALONGA YANGI YOZILISH", tg_client:"Mijoz", tg_phone:"Telefon", tg_srv:"Xizmat", tg_spec:"Usta", tg_when:"Sana / Vaqt", tg_src:"Manba: Lumière Sayt"
-  },
-  ru:{
-    back:"← Портфолио", demo_tag:"Демо · Пример салона", order_site:"Заказать такой →",
-    n_srv:"Услуги", n_masters:"Мастера", n_rev:"Отзывы", n_book:"Запись", btn_book_top:"Запись 30 сек",
-    live_badge:"Только демо-время", eyebrow:"Волосы · Ногти · Уход за лицом",
-    h1:"Эстетика красоты — <em>запись в 3 клика</em>.",
-    lead:"Спокойный премиум-салон с сертифицированными мастерами, открытыми ценами и без ожидания. Выберите услугу и время за 30 секунд.",
-    cta1:"Записаться за 30 сек", cta2:"Услуги и цены",
-    tr1:"демо-отзывы", tr2:"пример мастеров", tr3:"реальная запись не создаётся",
-    float_t:"Предпросмотр уведомления", float_p:"Обновляется только на странице",
-    hc1:"Балаяж и волны", hc2:"Silk Blowout",
-    lb_eyebrow:"Живой Lookbook", lb_h2:"Реальные образы и сияние", lb_p:"Понравилась укладка? Нажмите один раз — запишитесь именно на этот образ к мастеру.", lb_btn:"Записаться на образ →",
-    srv_eyebrow:"Открытый прайс", srv_h2:"Услуги и цены", srv_p:"Точное время и стоимость без сюрпризов. Нажмите на услугу для быстрой записи.",
-    c_all:"Все", c_hair:"Волосы", c_nails:"Ногти", c_skin:"Уход", c_vip:"VIP пакеты", pick:"Выбрать →",
-    m_eyebrow:"Мастера", m_h2:"Запись к мастеру", m_p:"Выберите своего специалиста и ближайшее свободное окно в один клик.",
-    m_next:"Свободно:", m_btn:"Записаться:",
-    rev_eyebrow:"Демо-тексты", rev_h2:"Примеры отзывов", rev_p:"Это демонстрационные тексты. Для реального салона добавьте настоящие отзывы клиентов.",
-    r1:'"Лучший балаяж! Ночью за 30 секунд записалась к Мадине на 16:00."',
-    r2:'"Приятная атмосфера, начали ровно вовремя, цены строго как на сайте."',
-    r3:'"Сервис как в бутик-отеле. Подтверждение пришло мгновенно."',
-    bk_eyebrow:"Без редиректов", bk_h2:"Запись за 30 секунд",
-    bk_p:"Проверьте форму. Карточка слева — локальный предпросмотр; сообщение в Telegram не отправляется.",
-    tg_prev_t:"Предпросмотр демо-уведомления", tg_prev_cta:"Хотите такой сайт для салона? → @TapFlowStudioBot",
-    f_name:"Ваше имя", f_phone:"Телефон", f_srv:"Услуга", f_date:"Дата", f_spec:"Мастер", f_slot:"Свободное время", f_submit:"Подтвердить запись",
-    ok_msg:"✅ Демо-вид обновлён. Реальная запись не отправлена.", booking_demo_note:"Только демо. Реальная запись не отправляется. Используйте пример контактных данных.",
-    sb_t:"Хотите такой же продающий сайт для вашего салона?",
-    sb_p:"Соберём под ваш бренд, цены и мастеров за 3–4 дня. Заявки сразу в Telegram, без абонентской платы.",
-    sb_btn1:"Рассчитать цену (30с) →", ft_demo:"Интерактивное демо от TapFlow Studio",
-    m_cta1:"Записаться", m_cta2:"Заказать сайт",
-    qb_t:"Быстрая запись", qb_p:"Выберите услугу и время — займёт меньше 30 секунд.",
-    tg_title:"🆕 НОВАЯ ЗАПИСЬ В САЛОН", tg_client:"Клиент", tg_phone:"Телефон", tg_srv:"Услуга", tg_spec:"Мастер", tg_when:"Дата / Время", tg_src:"Источник: Сайт Lumière"
-  }
+const UI = {
+  en:{back:"← TapFlow Portfolio",demo_tag:"Live Beauty Salon Demo",order_site:"Order this site →",nav_srv:"Services",nav_gal:"Lookbook",nav_auto:"Telegram Sync",book_now:"Book appointment",h1:"Quiet luxury for hair, <em>skin</em> &amp; ritual.",lead:"Transparent pricing, senior stylists and 3-tap booking that sends your appointment straight to Telegram in seconds.",view_menu:"View service menu",st_1:"640+ client reviews",st_2:"Instant confirmation",st_3:"Open daily",fl_t:"Next open slot today",fl_s:"14:30 · Senior Colorist Alina",fl_btn:"Reserve",srv_h2:"Curated services &amp; honest pricing.",srv_p:"Select a category and tap any treatment to open the pre-filled booking modal.",c_all:"All",c_hair:"Hair",c_nails:"Nails",c_skin:"Skin &amp; Brows",gal_h2:"Recent studio work.",gal_p:"Natural color, effortless volume and clean manicure finishes crafted by our team.",tg_h2:"Every booking lands straight in your Telegram.",tg_p:"No lost Instagram DMs, no missed phone calls. When a client picks a service and time slot, you get a structured alert with their phone number in 1 second.",tg_try:"Try booking demo",dlg_t:"Book your visit",f_srv:"Service",f_time:"Available time today",f_name:"Your name",f_phone:"Phone or Telegram",f_submit:"Confirm demo booking",book_btn:"Book"},
+  uz:{back:"← TapFlow Portfolio",demo_tag:"Go'zallik saloni jonli demosi",order_site:"Shunday sayt buyurtma →",nav_srv:"Xizmatlar",nav_gal:"Ishlarimiz",nav_auto:"Telegram xabar",book_now:"Vaqt band qilish",h1:"Soch, <em>teri</em> va go'zallik uchun nozik hashamat.",lead:"Aniq narxlar, tajribali ustalar va 3 bosishda yozilish — buyurtma 1 soniyada salon egasining Telegramiga tushadi.",view_menu:"Narxlarni ko'rish",st_1:"640+ mamnun mijozlar",st_2:"Tezkor tasdiqlash",st_3:"Har kuni ochiq",fl_t:"Bugungi eng yaqin bo'sh vaqt",fl_s:"14:30 · Top-kolorist Alina",fl_btn:"Band qilish",srv_h2:"Xizmatlar va aniq narxlar.",srv_p:"Kategoriyani tanlang va istalgan xizmatni bosib darhol yozilish oynasini oching.",c_all:"Hammasi",c_hair:"Soch",c_nails:"Manikyur",c_skin:"Teri va qosh",gal_h2:"Studiyamiz ishlari.",gal_p:"Tabiiy rang, chiroyli hajm va ozoda manikyur natijalari.",tg_h2:"Har bir yozilish to'g'ridan-to'g'ri Telegramingizga tushadi.",tg_p:"Instagram Direct'da mijoz yo'qotmaysiz. Mijoz vaqtni tanlashi bilan telefoni va xizmati tayyor xabar bo'lib keladi.",tg_try:"Bronni sinab ko'rish",dlg_t:"Qabulga yozilish",f_srv:"Xizmat turi",f_time:"Bugungi bo'sh vaqtlar",f_name:"Ismingiz",f_phone:"Telefon yoki Telegram",f_submit:"Demo bronni tasdiqlash",book_btn:"Yozilish"},
+  ru:{back:"← Портфолио TapFlow",demo_tag:"Демо сайта салона красоты",order_site:"Заказать такой сайт →",nav_srv:"Услуги",nav_gal:"Работы",nav_auto:"Telegram-заявки",book_now:"Записаться",h1:"Тихая роскошь для волос и <em>ухода</em>.",lead:"Прозрачный прайс, топ-мастера и запись в 3 клика — заявка мгновенно приходит владельцу в Telegram.",view_menu:"Смотреть прайс",st_1:"640+ отзывов",st_2:"Быстрое подтверждение",st_3:"Ежедневно",fl_t:"Ближайшее окно сегодня",fl_s:"14:30 · Топ-колорист Алина",fl_btn:"Занять",srv_h2:"Услуги и честные цены.",srv_p:"Выберите категорию и нажмите на любую услугу для быстрой записи.",c_all:"Все",c_hair:"Волосы",c_nails:"Ногти",c_skin:"Лицо и брови",gal_h2:"Работы студии.",gal_p:"Естественный цвет, объём и аккуратный маникюр от наших мастеров.",tg_h2:"Каждая запись сразу летит в ваш Telegram.",tg_p:"Никаких потерянных сообщений в Директе. Клиент выбирает услугу и слот — вы получаете готовый заказ за секунду.",tg_try:"Протестировать запись",dlg_t:"Онлайн-запись",f_srv:"Услуга",f_time:"Свободное время сегодня",f_name:"Ваше имя",f_phone:"Телефон или Telegram",f_submit:"Подтвердить демо-запись",book_btn:"Записаться"},
+  ky:{back:"← TapFlow Портфолио",demo_tag:"Сулуулук салонунун демосу",order_site:"Ушундай сайт буюртма →",nav_srv:"Кызматтар",nav_gal:"Иштер",nav_auto:"Telegram билдирүү",book_now:"Жазылуу",h1:"Чач жана <em>сулуулук</em> үчүн назик люкс.",lead:"Так баалар, мыкты устаттар жана 3 кадамда жазылуу — буюртма дароо Telegramга келет.",view_menu:"Бааларды көрүү",st_1:"640+ пикир",st_2:"Тез тастыктоо",st_3:"Күн сайын",fl_t:"Бүгүнкү бош убакыт",fl_s:"14:30 · Колорист Алина",fl_btn:"Алуу",srv_h2:"Кызматтар жана баалар.",srv_p:"Категорияны тандап дароо жазылыңыз.",c_all:"Баары",c_hair:"Чач",c_nails:"Тырмак",c_skin:"Тери жана каш",gal_h2:"Студия иштери.",gal_p:"Табигый түс жана тыкан маникюр.",tg_h2:"Ар бир жазылуу Telegramга түшөт.",tg_p:"Кардар убакыт тандаары менен сизге даяр билдирүү келет.",tg_try:"Жазылууну текшерүү",dlg_t:"Онлайн жазылуу",f_srv:"Кызмат",f_time:"Бүгүнкү убакыт",f_name:"Атыңыз",f_phone:"Телефон",f_submit:"Демо жазылууну ырастоо",book_btn:"Жазылуу"},
+  kk:{back:"← TapFlow Портфолио",demo_tag:"Сұлулық салонының демосы",order_site:"Осындай сайт тапсырыс →",nav_srv:"Қызметтер",nav_gal:"Жұмыстар",nav_auto:"Telegram хабарлама",book_now:"Жазылу",h1:"Шаш пен <em>сұлулыққа</em> арналған нәзік люкс.",lead:"Ашық бағалар, үздік шеберлер және 3 қадамда жазылу — өтінім бірден Telegram-ға түседі.",view_menu:"Бағаларды көру",st_1:"640+ пікір",st_2:"Жылдам растау",st_3:"Күн сайын",fl_t:"Бүгінгі бос уақыт",fl_s:"14:30 · Колорист Алина",fl_btn:"Брондау",srv_h2:"Қызметтер мен бағалар.",srv_p:"Санатты таңдап бірден жазылыңыз.",c_all:"Барлығы",c_hair:"Шаш",c_nails:"Тырнақ",c_skin:"Тері және қас",gal_h2:"Студия жұмыстары.",gal_p:"Табиғи реңк және ұқыпты маникюр.",tg_h2:"Әр жазылу бірден Telegram-ға келеді.",tg_p:"Клиент уақыт таңдаған сәтте дайын хабарлама аласыз.",tg_try:"Жазылуды сынау",dlg_t:"Онлайн жазылу",f_srv:"Қызмет",f_time:"Бүгінгі бос слоттар",f_name:"Атыңыз",f_phone:"Телефон",f_submit:"Демо жазылуды растау",book_btn:"Жазылу"}
 };
 
-let lang = new URLSearchParams(location.search).get("lang");
-if(!I18N[lang]) lang = "en";
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && UI[q]) return q;
+  try { const s = localStorage.getItem("mdev_lang"); if (s && UI[s]) return s; } catch (_) {}
+  return "en";
+})();
 let activeCat = "all";
-let selectedSpec = "Elena (Top Stylist)";
-let selectedSlot = "11:30";
-let selectedQSlot = "11:30";
+let selectedSlot = "14:30";
+let lenis = null;
 
-const $ = (s)=>document.querySelector(s);
-const tomorrow = new Date(Date.now()+86400000).toISOString().slice(0,10);
-$("#bookingDate").value = tomorrow;
-
-function t(k){return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k}
-
-function renderServices(){
-  const grid = $("#srvGrid");
-  const list = activeCat==="all" ? SERVICES : SERVICES.filter(s=>s.cat===activeCat);
-  grid.innerHTML = list.map(s=>`
-    <article class="srv-card">
-      <div class="srv-top">
-        <span class="srv-cat">${t("c_"+s.cat)}</span>
-        <span class="srv-dur">⏱ ${s.dur} min</span>
-      </div>
-      <h3>${s[lang].t}</h3>
-      <p class="srv-desc">${s[lang].d}</p>
-      <div class="srv-foot">
-        <span class="srv-price">${s.price[lang]}</span>
-        <button type="button" class="srv-pick" data-srv="${s.id}">${t("pick")}</button>
-      </div>
-    </article>
-  `).join("");
-  grid.querySelectorAll(".srv-pick").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      $("#srvSelect").value = btn.dataset.srv;
-      updatePreview();
-      $("#book").scrollIntoView({behavior:"smooth",block:"start"});
-    });
-  });
-
-  const opts = SERVICES.map(s=>`<option value="${s.id}">${s[lang].t} — ${s.price[lang]}</option>`).join("");
-  const cur = $("#srvSelect").value || SERVICES[0].id;
-  $("#srvSelect").innerHTML = opts;
-  $("#srvSelect").value = cur;
-  $("#qbSrv").innerHTML = opts;
-  $("#qbSrv").value = cur;
+function renderMenu() {
+  const list = SERVICES.filter(s => activeCat === "all" || s.cat === activeCat);
+  document.getElementById("menuList").innerHTML = list.map(s => `
+    <div class="menu-row">
+      <div><h3>${s.name}</h3><p>${s.desc}</p></div>
+      <div class="menu-price"><strong>${s.price}</strong><span>${s.dur}</span></div>
+      <button type="button" class="btn sm ghost" data-book="${s.name}">${UI[lang].book_btn}</button>
+    </div>`).join("");
+  bindBookButtons();
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
 }
 
-function renderMasters(){
-  $("#mastersGrid").innerHTML = MASTERS.map(m=>`
-    <article class="master-card">
-      <div class="master-head">
-        <div class="master-avatar" aria-hidden="true">${m.init}</div>
-        <div>
-          <h3>${m.name}</h3>
-          <div class="master-role">${m.role[lang]}</div>
-        </div>
-      </div>
-      <div class="master-meta">
-        <span><strong>${m.rate}</strong></span>
-        <span>${t("m_next")} <span class="slot-free">${m.next}</span></span>
-      </div>
-      <button type="button" class="btn ghost sm" data-mspec="${m.spec}" data-mslot="${m.next}">${t("m_btn")} ${m.name} →</button>
-    </article>
-  `).join("");
-  document.querySelectorAll("[data-mspec]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      selectedSpec = btn.dataset.mspec;
-      selectedSlot = btn.dataset.mslot;
-      document.querySelectorAll("#specChips .chip").forEach(c=>c.classList.toggle("active",c.dataset.spec===selectedSpec));
-      document.querySelectorAll("#slotChips .chip:not(:disabled)").forEach(c=>c.classList.toggle("active",c.dataset.slot===selectedSlot));
-      updatePreview();
-      $("#book").scrollIntoView({behavior:"smooth",block:"start"});
-    });
+function populateSelect() {
+  document.getElementById("fService").innerHTML = SERVICES.map(s => `<option value="${s.name} (${s.price})">${s.name} — ${s.price}</option>`).join("");
+}
+
+function applyLang(l) {
+  lang = UI[l] ? l : "en";
+  try { localStorage.setItem("mdev_lang", lang); } catch (_) {}
+  const t = UI[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (!t[k]) return;
+    if (k === "h1") el.innerHTML = t[k];
+    else el.textContent = t[k];
+  });
+  document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  renderMenu();
+}
+
+const dlg = document.getElementById("bookDialog");
+const dlgResult = document.getElementById("dlgResult");
+const bookForm = document.getElementById("bookForm");
+
+function openBooking(serviceName) {
+  dlgResult.style.display = "none";
+  bookForm.style.display = "grid";
+  if (serviceName) {
+    const sel = document.getElementById("fService");
+    for (const o of sel.options) if (o.value.startsWith(serviceName)) { sel.value = o.value; break; }
+  }
+  dlg.showModal();
+  if (lenis) lenis.stop();
+}
+
+function bindBookButtons() {
+  document.querySelectorAll("[data-book]").forEach(btn => {
+    btn.onclick = () => openBooking(btn.dataset.book);
   });
 }
 
-function updatePreview(custom){
-  const f = $("#bookingForm");
-  const name = (custom && custom.name) || f.name.value.trim() || "Dilnoza";
-  const phone = (custom && custom.phone) || f.phone.value.trim() || "+998 XX XXX XX XX";
-  const sid = (custom && custom.srv) || $("#srvSelect").value || SERVICES[0].id;
-  const s = SERVICES.find(x=>x.id===sid) || SERVICES[0];
-  const date = f.date.value || tomorrow;
-  const spec = (custom && custom.spec) || selectedSpec;
-  const slot = (custom && custom.slot) || selectedSlot;
-  $("#tgBubble").textContent =
-    `${t("tg_title")}\n`+
-    `━━━━━━━━━━━━━━\n`+
-    `👤 ${t("tg_client")}: ${name}\n`+
-    `📞 ${t("tg_phone")}: ${phone}\n`+
-    `✨ ${t("tg_srv")}: ${s[lang].t} (${s.price[lang]})\n`+
-    `💇 ${t("tg_spec")}: ${spec}\n`+
-    `📅 ${t("tg_when")}: ${date} · ${slot}\n`+
-    `━━━━━━━━━━━━━━\n`+
-    `${t("tg_src")}`;
+document.getElementById("closeDlg").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { dlg.returnValue = ""; if (lenis) lenis.start(); });
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  let downOut = false;
+  dlg.addEventListener("pointerdown", e => { downOut = outside(e, dlg); });
+  dlg.addEventListener("pointerup", e => { if (downOut && outside(e, dlg)) dlg.close(); });
 }
 
-function renderLookbook(){
-  const grid = $("#lookGrid");
-  if(!grid) return;
-  grid.innerHTML = LOOKBOOK.map(item=>`
-    <article class="look-card">
-      <div class="look-img">
-        <img src="${item.img}" alt="${item[lang].t}" loading="lazy" width="768" height="1024">
-        <span class="look-badge">${item[lang].b}</span>
-      </div>
-      <div class="look-body">
-        <h3>${item[lang].t}</h3>
-        <div class="look-meta">
-          <span>${item.master}</span>
-          <strong>${item.price[lang]}</strong>
-        </div>
-        <button type="button" class="btn gold sm look-btn" data-lsrv="${item.srv}" data-lspec="${item.spec}">${t("lb_btn")}</button>
-      </div>
-    </article>
-  `).join("");
-  grid.querySelectorAll(".look-btn").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      $("#srvSelect").value = btn.dataset.lsrv;
-      selectedSpec = btn.dataset.lspec;
-      document.querySelectorAll("#specChips .chip").forEach(c=>c.classList.toggle("active",c.dataset.spec===selectedSpec));
-      updatePreview();
-      $("#book").scrollIntoView({behavior:"smooth",block:"start"});
-    });
-  });
-}
-
-function applyLang(next){
-  lang = I18N[next] ? next : "en";
-  document.documentElement.lang = lang;
-  document.querySelectorAll(".lang-sw button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
-  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent = t(el.dataset.i18n)});
-  document.querySelectorAll("[data-i18n-html]").forEach(el=>{el.innerHTML = t(el.dataset.i18nHtml)});
-  renderServices();
-  renderLookbook();
-  renderMasters();
-  updatePreview();
-}
-
-document.querySelectorAll(".lang-sw button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.lang)));
-document.querySelectorAll("#catTabs .tab").forEach(tab=>{
-  tab.addEventListener("click",()=>{
-    activeCat = tab.dataset.cat;
-    document.querySelectorAll("#catTabs .tab").forEach(x=>x.classList.toggle("active",x===tab));
-    renderServices();
-  });
-});
-
-document.querySelectorAll("#specChips .chip").forEach(c=>{
-  c.addEventListener("click",()=>{
-    selectedSpec = c.dataset.spec;
-    document.querySelectorAll("#specChips .chip").forEach(x=>x.classList.toggle("active",x===c));
-    updatePreview();
-  });
-});
-document.querySelectorAll("#slotChips .chip:not(:disabled)").forEach(c=>{
-  c.addEventListener("click",()=>{
-    selectedSlot = c.dataset.slot;
-    document.querySelectorAll("#slotChips .chip:not(:disabled)").forEach(x=>x.classList.toggle("active",x===c));
-    updatePreview();
-  });
-});
-document.querySelectorAll("#qbSlots .chip").forEach(c=>{
-  c.addEventListener("click",()=>{
-    selectedQSlot = c.dataset.qslot;
-    document.querySelectorAll("#qbSlots .chip").forEach(x=>x.classList.toggle("active",x===c));
-  });
-});
-
-["input","change"].forEach(ev=>$("#bookingForm").addEventListener(ev,()=>updatePreview()));
-$("#bookingForm").addEventListener("submit",(e)=>{
-  e.preventDefault();
-  updatePreview();
-  const ok = $("#ok");
-  ok.textContent = t("ok_msg");
-  ok.classList.add("show");
-  const prev = $("#tgPreview");
-  prev.style.boxShadow = "0 0 0 3px rgba(16,185,129,.75), 0 24px 50px -24px rgba(15,23,34,.55)";
-  setTimeout(()=>{prev.style.boxShadow=""},1800);
-});
-
-const qb = $("#quickBook");
-["#openQuickTop","#openQuickHero","#openQuickMobile"].forEach(sel=>{
-  $(sel).addEventListener("click",()=>qb.showModal());
-});
-$("#qbClose").addEventListener("click",()=>qb.close());
-
-// Fallback light-dismiss for browsers without dialog closedby support
-if(!("closedBy" in HTMLDialogElement.prototype)){
-  let pressedOutside = false;
-  const outside = (e)=>{
-    const r = qb.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+document.querySelectorAll("#slotGrid .slot-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#slotGrid .slot-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    selectedSlot = b.dataset.slot;
   };
-  qb.addEventListener("pointerdown",(e)=>{pressedOutside = outside(e)});
-  qb.addEventListener("pointerup",(e)=>{if(pressedOutside && outside(e)) qb.close()});
-}
-
-$("#quickForm").addEventListener("submit",(e)=>{
-  e.preventDefault();
-  const f = e.target;
-  $("#srvSelect").value = $("#qbSrv").value;
-  selectedSlot = selectedQSlot;
-  $("#bookingForm").name.value = f.name.value.trim();
-  $("#bookingForm").phone.value = f.phone.value.trim();
-  document.querySelectorAll("#slotChips .chip:not(:disabled)").forEach(x=>x.classList.toggle("active",x.dataset.slot===selectedSlot));
-  updatePreview({name:f.name.value.trim(), phone:f.phone.value.trim(), srv:$("#qbSrv").value, slot:selectedQSlot});
-  qb.close();
-  const ok = $("#ok");
-  ok.textContent = t("ok_msg");
-  ok.classList.add("show");
-  $("#tgPreview").scrollIntoView({behavior:"smooth",block:"center"});
 });
 
+bookForm.onsubmit = e => {
+  e.preventDefault();
+  const srv = document.getElementById("fService").value;
+  const nm = document.getElementById("fName").value.trim();
+  const ph = document.getElementById("fPhone").value.trim();
+  const preview = `🔔 New Salon Booking (Demo)\n• Service: ${srv}\n• Time: Today · ${selectedSlot}\n• Client: ${nm} (${ph})\n\n✅ Sent to salon owner's Telegram!`;
+  document.getElementById("liveAlertPreview").textContent = preview;
+  dlgResult.textContent = preview;
+  bookForm.style.display = "none";
+  dlgResult.style.display = "block";
+};
+
+document.querySelectorAll("#catTabs .c-tab").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll("#catTabs .c-tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    activeCat = t.dataset.cat;
+    renderMenu();
+  };
+});
+document.querySelectorAll(".lang-sw button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+
+populateSelect();
 applyLang(lang);
+
+if (window.Lenis && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.1 });
+  lenis.on("scroll", ScrollTrigger.update);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from(".hero h1, .hero-lead, .hero-actions, .hero-stats", { y: 24, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 });
+    gsap.from(".hero-frame", { y: 30, autoAlpha: 0, duration: 0.9, ease: "power3.out", delay: 0.15 });
+    gsap.to("#heroParallax", {
+      yPercent: 10, ease: "none",
+      scrollTrigger: { trigger: ".hero-frame", start: "top bottom", end: "bottom top", scrub: true }
+    });
+    ScrollTrigger.batch(".look-card", {
+      start: "top 86%", once: true,
+      onEnter: batch => gsap.from(batch, { y: 26, autoAlpha: 0, duration: 0.75, ease: "power2.out", stagger: 0.12 })
+    });
+    gsap.from(".split-band", { y: 26, autoAlpha: 0, duration: 0.75, scrollTrigger: { trigger: ".split-band", start: "top 85%", once: true } });
+  });
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+}
 </script>
 </body>
 </html>
