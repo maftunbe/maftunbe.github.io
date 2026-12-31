@@ -3,56 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roast &amp; Co — Telegram Mini App Store (TapFlow)</title>
-<meta name="description" content="Interactive Telegram Mini App coffee shop demo with search, category filters, native bottom sheet cart and server-verified @MaftunbekAIBot checkout.">
+<title>Roast &amp; Co — WebGL Telegram Mini App (TapFlow)</title>
+<meta name="description" content="Next-gen Telegram Mini App storefront with live WebGL aurora glassmorphism, search, categories, bottom-sheet cart and @MaftunbekAIBot checkout.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
-    --bg:var(--tg-theme-bg-color,#0b0d12);
-    --text:var(--tg-theme-text-color,#f4f6f9);
-    --hint:var(--tg-theme-hint-color,#8d99ab);
-    --btn:var(--tg-theme-button-color,#10b981);
-    --btn-text:var(--tg-theme-button-text-color,#031b12);
-    --card:var(--tg-theme-secondary-bg-color,#141821);
-    --line:rgba(148,163,184,.16);
-    --r-outer:20px;
-    --r-inner:14px;
+    --bg:var(--tg-theme-bg-color,#08060d);
+    --text:var(--tg-theme-text-color,#f7f5fc);
+    --hint:var(--tg-theme-hint-color,#a79ec0);
+    --btn:var(--tg-theme-button-color,#a3e635);
+    --btn-text:var(--tg-theme-button-text-color,#071303);
+    --card:var(--tg-theme-secondary-bg-color,rgba(20,16,32,.78));
+    --line:rgba(255,255,255,.12);
+    --r-outer:24px;
+    --r-inner:16px;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{width:100%;overflow-x:clip}
+  html{width:100%;background:#08060d;overflow-x:clip}
   body{
     font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.5;
-    padding-bottom:calc(106px + env(safe-area-inset-bottom,0px));
+    background:transparent;color:var(--text);line-height:1.5;
+    padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));
     width:100%;max-width:780px;margin:0 auto;overflow-x:clip;
   }
-  h1,h2,.display{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;letter-spacing:-.025em}
+  header,.controls,main,.note,.preview-bar{position:relative;z-index:2}
+  h1,h2,.syne{font-family:"Syne","Plus Jakarta Sans",sans-serif;letter-spacing:-.035em}
+  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   button,input{font:inherit;color:inherit}
 
-  /* Preview strip (hidden inside real Telegram WebApp) */
-  .preview-bar{
-    display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-    padding:9px 16px;font-size:12.5px;background:#07090d;color:#e6edf3;
-    border-bottom:1px solid rgba(255,255,255,.08);
+  #shaderBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .bg-fallback{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(560px 420px at 85% 10%, rgba(168,85,247,.34), transparent 65%),
+      radial-gradient(520px 400px at 15% 85%, rgba(245,158,11,.24), transparent 65%),
+      #08060d;
   }
-  .preview-bar a{color:#34d399;font-weight:700;text-decoration:none}
-  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);border-radius:8px;padding:2px}
-  .lang-sw button{background:transparent;border:0;color:#9aa5b4;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
-  .lang-sw button.active{background:#fff;color:#07090d}
 
-  header{
-    padding:20px 16px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  .preview-bar{
+    display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:9px 14px;font-size:12px;background:rgba(8,6,13,.84);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
   }
-  header h1{font-size:24px;line-height:1.1}
+  .preview-bar a{color:#a3e635;font-weight:800;text-decoration:none}
+  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);border-radius:9px;padding:2px}
+  .lang-sw button{background:transparent;border:0;color:#b2a8ca;padding:4px 6px;border-radius:7px;font-size:10.5px;font-weight:800;cursor:pointer}
+  .lang-sw button.active{background:#a3e635;color:#071303}
+
+  header{padding:22px 16px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  header h1{font-size:clamp(24px, 6vw, 34px);line-height:1.05}
+  header h1 span{background:linear-gradient(95deg,#fbbf24,#f472b6,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{color:var(--hint);font-size:13px;margin-top:4px}
   .cart-pill{
     display:inline-flex;align-items:center;gap:7px;
-    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    background:rgba(20,16,32,.84);backdrop-filter:blur(12px);
+    border:1px solid rgba(163,230,53,.4);border-radius:999px;
     padding:9px 14px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;
   }
   .cart-count{
@@ -63,21 +73,21 @@
 
   .controls{
     position:sticky;top:0;z-index:20;
-    background:var(--bg);padding:8px 16px 12px;border-bottom:1px solid var(--line);
+    background:rgba(8,6,13,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    padding:10px 16px 12px;border-bottom:1px solid var(--line);
   }
   .search-wrap{position:relative;margin-bottom:10px}
   .search-wrap input{
-    width:100%;background:var(--card);border:1px solid var(--line);border-radius:13px;
-    padding:11px 14px 11px 38px;font-size:14.5px;outline:none;
+    width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;
+    padding:11px 14px 11px 38px;font-size:14px;outline:none;
   }
   .search-wrap input:focus{border-color:var(--btn)}
-  .search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.65;pointer-events:none}
+  .search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.7;pointer-events:none}
   .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tab{
-    border:1px solid var(--line);background:var(--card);color:var(--text);
-    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;
-    transition:all .16s;
+    border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);
+    padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer;transition:all .16s;
   }
   .tab.on{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
 
@@ -86,83 +96,63 @@
   .empty{grid-column:1/-1;text-align:center;color:var(--hint);padding:40px 16px}
 
   .item{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r-outer);
+    background:var(--card);backdrop-filter:blur(14px);
+    border:1px solid var(--line);border-radius:var(--r-outer);
     padding:6px;display:flex;flex-direction:column;
-    transition:transform .2s,border-color .2s;
+    transition:transform .22s,border-color .22s,box-shadow .22s;
   }
-  .item:hover{transform:translateY(-2px);border-color:rgba(16,185,129,.45)}
-  .img-box{
-    aspect-ratio:1;border-radius:var(--r-inner);position:relative;overflow:hidden;
-    background:rgba(148,163,184,.12);display:grid;place-items:center;cursor:pointer;
-  }
-  .img-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-  .item:hover .img-box img{transform:scale(1.05)}
+  .item:hover{transform:translateY(-3px);border-color:rgba(163,230,53,.5);box-shadow:0 22px 48px -20px rgba(168,85,247,.5)}
+  .img-box{aspect-ratio:1;border-radius:var(--r-inner);position:relative;overflow:hidden;background:rgba(255,255,255,.06);display:grid;place-items:center;cursor:pointer}
+  .img-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .item:hover .img-box img{transform:scale(1.06)}
   .img-fallback{font-size:38px;display:none}
-  .tag-pill{
-    position:absolute;left:8px;top:8px;background:rgba(7,9,13,.72);color:#fff;
-    font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;backdrop-filter:blur(6px);
-  }
-  .badge{
-    position:absolute;top:8px;right:8px;background:var(--btn);color:var(--btn-text);
-    border-radius:999px;min-width:26px;height:26px;display:none;align-items:center;justify-content:center;
-    font-weight:800;font-size:12.5px;padding:0 7px;box-shadow:0 4px 12px rgba(0,0,0,.35);
-  }
+  .tag-pill{position:absolute;left:8px;top:8px;background:rgba(8,6,13,.76);color:#fff;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+  .badge{position:absolute;top:8px;right:8px;background:var(--btn);color:var(--btn-text);border-radius:999px;min-width:26px;height:26px;display:none;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;padding:0 7px}
   .info{padding:10px 8px 8px;display:flex;flex-direction:column;gap:3px;flex:1}
   .name{font-weight:800;font-size:15px;cursor:pointer}
   .desc{color:var(--hint);font-size:12px;flex:1}
   .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-  .price{font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums}
+  .price{font-weight:800;font-size:15.5px;color:#fbbf24}
   .qty{display:flex;align-items:center;gap:6px}
-  .qty button{
-    width:32px;height:32px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-text);
-    font-size:18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
-  }
+  .qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-text);font-size:18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .qty .minus{display:none;background:transparent;color:var(--btn);border:2px solid var(--btn)}
 
-  .fallback-bar{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));
-    width:calc(100% - 32px);max-width:748px;display:none;gap:8px;z-index:25;
-  }
-  .fallback{
-    flex:1;padding:14px 18px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);
-    font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 16px 34px rgba(0,0,0,.38);
-  }
-  .cart-open-btn{
-    padding:14px 16px;border:1px solid var(--line);border-radius:14px;
-    background:var(--card);color:var(--text);font-weight:700;cursor:pointer;
-  }
-  .note{text-align:center;color:var(--hint);font-size:12.5px;padding:8px 16px 20px}
-  .note a{color:var(--btn);font-weight:700;text-decoration:none}
+  .fallback-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:748px;display:none;gap:8px;z-index:30}
+  .fallback{flex:1;padding:15px 18px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-text);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 18px 40px rgba(163,230,53,.45)}
+  .cart-open-btn{padding:14px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,16,32,.92);color:var(--text);font-weight:700;cursor:pointer}
+  .note{text-align:center;color:var(--hint);font-size:12.5px;padding:8px 16px 24px}
+  .note a{color:var(--btn);font-weight:800;text-decoration:none}
 
-  /* Native Bottom Sheet Dialog */
   dialog:modal{
-    margin:auto auto 0 auto;border:1px solid var(--line);border-bottom:0;
-    border-radius:24px 24px 0 0;background:var(--card);color:var(--text);
+    margin:auto auto 0 auto;border:1px solid rgba(163,230,53,.4);border-bottom:0;
+    border-radius:26px 26px 0 0;background:#130f20;color:var(--text);
     width:min(540px, 100vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));
-    box-shadow:0 -20px 60px rgba(0,0,0,.55);
-    overscroll-behavior:contain;
+    box-shadow:0 -24px 70px rgba(0,0,0,.75);overscroll-behavior:contain;
   }
-  dialog::backdrop{background:rgba(4,6,10,.65);backdrop-filter:blur(6px);overflow:hidden;overscroll-behavior:contain}
+  dialog::backdrop{background:rgba(5,3,10,.72);backdrop-filter:blur(8px);overflow:hidden;overscroll-behavior:contain}
   .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .sheet-head h1{font-size:20px}
-  .close-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}
-  .detail-img{aspect-ratio:16/10;border-radius:16px;overflow:hidden;margin-bottom:12px}
+  .sheet-head h1{font-size:21px}
+  .close-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer}
+  .detail-img{aspect-ratio:16/10;border-radius:18px;overflow:hidden;margin-bottom:12px}
   .detail-img img{width:100%;height:100%;object-fit:cover}
-  .sheet-btn{width:100%;padding:13px 16px;border-radius:13px;border:0;background:var(--btn);color:var(--btn-text);font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+  .sheet-btn{width:100%;padding:14px 16px;border-radius:999px;border:0;background:var(--btn);color:var(--btn-text);font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
   .sheet-btn.sec{background:transparent;color:var(--hint);border:1px solid var(--line);margin-top:8px}
   .cart-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-  .cart-total{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:14px 0 4px}
-  .receipt-box{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13.5px;white-space:pre-line;margin-bottom:12px}
+  .cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:14px 0 4px}
+  .receipt-box{background:rgba(0,0,0,.38);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13.5px;white-space:pre-line;margin-bottom:12px}
   .receipt-links{display:grid;gap:8px}
-  .receipt-links a{text-align:center;padding:12px;border-radius:12px;font-weight:800;text-decoration:none}
+  .receipt-links a{text-align:center;padding:13px;border-radius:999px;font-weight:800;text-decoration:none}
   .receipt-links a.primary{background:var(--btn);color:var(--btn-text)}
   .receipt-links a.outline{border:1px solid var(--line);color:var(--text)}
 </style>
 </head>
 <body>
+<div class="bg-fallback" aria-hidden="true"></div>
+<canvas id="shaderBg" aria-hidden="true"></canvas>
+
 <div class="preview-bar" id="previewBar">
-  <a href="../" data-i18n="back">← Portfolio</a>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <a href="../" data-i18n="back">← TapFlow</a>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <div class="lang-sw">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="uz">UZ</button>
@@ -170,17 +160,17 @@
       <button type="button" data-lang="ky">KG</button>
       <button type="button" data-lang="kk">KZ</button>
     </div>
-    <a href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer" data-i18n="open_tg">Open in Telegram →</a>
+    <a href="https://t.me/MaftunbekAIBot" target="_blank" rel="noopener noreferrer" data-i18n="open_tg">Bot →</a>
   </div>
 </div>
 
 <header>
   <div>
-    <h1>☕ Roast &amp; Co</h1>
+    <h1>ROAST <span>&amp; CO</span></h1>
     <p data-i18n="subtitle">Tap any item for details or + to add to cart</p>
   </div>
   <button type="button" class="cart-pill" id="headerCartBtn" aria-label="Open cart">
-    🛒 <span class="cart-count" id="headerCount">0</span>
+    🛒 <span class="cart-count mono" id="headerCount">0</span>
   </button>
 </header>
 
@@ -193,16 +183,14 @@
 </div>
 
 <main class="grid" id="grid"></main>
-<p class="note">Telegram Mini App Demo by <b>TapFlow</b> · <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a></p>
+<p class="note">WebGL Telegram Mini App by <b>TapFlow</b> · <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a></p>
 
 <div class="fallback-bar" id="fallbackBar">
   <button class="cart-open-btn" id="openCartBtn" type="button" aria-label="View cart">🛒</button>
   <button class="fallback" id="fallback" type="button"></button>
 </div>
 
-<dialog id="sheetDialog" closedby="any" aria-labelledby="sheetTitle">
-  <div id="sheetBody"></div>
-</dialog>
+<dialog id="sheetDialog" closedby="any" aria-labelledby="sheetTitle"><div id="sheetBody"></div></dialog>
 
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
@@ -218,28 +206,62 @@ const PRODUCTS = [
   {id:7,cat:"Desserts",tag:"110 g",emoji:"🍫",name:"Brownie",desc:"Rich dark Belgian chocolate brownie with fudge center.",price:3.0,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=75"},
   {id:8,cat:"Merch",tag:"350 ml",emoji:"🥤",name:"Branded mug",desc:"Matte ceramic coffee mug, dishwasher safe.",price:9.0,img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500&q=75"}
 ];
-
 const UI = {
-  en:{back:"← Portfolio",open_tg:"Open demo bot →",subtitle:"Tap any item for details or + to add to cart",search:"Search coffee, desserts...",all:"All",empty:"No items match your search.",cart:"Your Cart",cart_empty:"Your cart is empty. Tap + on any product.",total:"Total",clear:"Clear cart",checkout:"Place order",add:"Add to cart",order_lbl:"Order",items_lbl:"items",item_lbl:"item",receipt_t:"Demo Order Preview",receipt_tg:"Try live in @MaftunbekAIBot →",receipt_order:"Order a Mini App for your store →"},
-  uz:{back:"← Portfolio",open_tg:"Demo botni ochish →",subtitle:"Batafsil ko'rish uchun mahsulotni yoki savatga + ni bosing",search:"Qahva, shirinlik qidirish...",all:"Hammasi",empty:"Hech narsa topilmadi.",cart:"Savatingiz",cart_empty:"Savat bo'sh. Mahsulot qo'shish uchun + bosing.",total:"Jami",clear:"Savatni tozalash",checkout:"Buyurtma berish",add:"Savatga qo'shish",order_lbl:"Buyurtma",items_lbl:"ta",item_lbl:"ta",receipt_t:"Demo buyurtma ko'rinishi",receipt_tg:"@MaftunbekAIBot da sinash →",receipt_order:"Do'koningizga Mini App buyurtma →"},
-  ru:{back:"← Портфолио",open_tg:"Открыть в Telegram →",subtitle:"Нажмите на товар или + чтобы добавить в корзину",search:"Поиск кофе, десертов...",all:"Все",empty:"Ничего не найдено.",cart:"Корзина",cart_empty:"Корзина пуста. Нажмите + на любом товаре.",total:"Итого",clear:"Очистить",checkout:"Оформить заказ",add:"В корзину",order_lbl:"Заказать",items_lbl:"шт.",item_lbl:"шт.",receipt_t:"Превью заказа для бота",receipt_tg:"Протестировать в @MaftunbekAIBot →",receipt_order:"Заказать Mini App для магазина →"},
-  ky:{back:"← Портфолио",open_tg:"Telegramдан ачуу →",subtitle:"Толук көрүү үчүн товарды же + басыңыз",search:"Кофе, десерт издөө...",all:"Баары",empty:"Табылган жок.",cart:"Себет",cart_empty:"Себет бош.",total:"Жалпы",clear:"Тазалоо",checkout:"Буюртма берүү",add:"Себетке кошуу",order_lbl:"Буюртма",items_lbl:"даана",item_lbl:"даана",receipt_t:"Буюртма үлгүсү",receipt_tg:"@MaftunbekAIBot ачуу →",receipt_order:"Mini App буюртма →"},
-  kk:{back:"← Портфолио",open_tg:"Telegram-да ашу →",subtitle:"Толық көру үшін тауарды немесе + басыңыз",search:"Кофе, десерт іздеу...",all:"Барлығы",empty:"Табылмады.",cart:"Себет",cart_empty:"Себет бос.",total:"Барлығы",clear:"Тазалау",checkout:"Тапсырыс беру",add:"Себетке қосу",order_lbl:"Тапсырыс",items_lbl:"дана",item_lbl:"дана",receipt_t:"Тапсырыс үлгісі",receipt_tg:"@MaftunbekAIBot ашу →",receipt_order:"Mini App тапсырыс →"}
+  en:{back:"← TapFlow",open_tg:"Bot →",subtitle:"Tap any item for details or + to add to cart",search:"Search coffee, desserts...",all:"All",empty:"No items match your search.",cart:"Your Cart",cart_empty:"Your cart is empty. Tap + on any product.",total:"Total",clear:"Clear cart",checkout:"Place order",add:"Add to cart",order_lbl:"Order",items_lbl:"items",item_lbl:"item",receipt_t:"Demo Order Preview",receipt_tg:"Try live in @MaftunbekAIBot →",receipt_order:"Order a Mini App for your store →"},
+  uz:{back:"← TapFlow",open_tg:"Bot →",subtitle:"Batafsil ko'rish uchun mahsulotni yoki + ni bosing",search:"Qahva, shirinlik qidirish...",all:"Hammasi",empty:"Hech narsa topilmadi.",cart:"Savatingiz",cart_empty:"Savat bo'sh. Mahsulot qo'shish uchun + bosing.",total:"Jami",clear:"Tozalash",checkout:"Buyurtma berish",add:"Savatga qo'shish",order_lbl:"Buyurtma",items_lbl:"ta",item_lbl:"ta",receipt_t:"Demo buyurtma ko'rinishi",receipt_tg:"@MaftunbekAIBot da sinash →",receipt_order:"Do'koningizga Mini App buyurtma →"},
+  ru:{back:"← TapFlow",open_tg:"Бот →",subtitle:"Нажмите на товар или + чтобы добавить в корзину",search:"Поиск кофе, десертов...",all:"Все",empty:"Ничего не найдено.",cart:"Корзина",cart_empty:"Корзина пуста. Нажмите + на товаре.",total:"Итого",clear:"Очистить",checkout:"Оформить заказ",add:"В корзину",order_lbl:"Заказать",items_lbl:"шт.",item_lbl:"шт.",receipt_t:"Превью заказа для бота",receipt_tg:"Открыть в @MaftunbekAIBot →",receipt_order:"Заказать Mini App →"},
+  ky:{back:"← TapFlow",open_tg:"Бот →",subtitle:"Толук көрүү үчүн товарды же + басыңыз",search:"Кофе, десерт издөө...",all:"Баары",empty:"Табылган жок.",cart:"Себет",cart_empty:"Себет бош.",total:"Жалпы",clear:"Тазалоо",checkout:"Буюртма",add:"Себетке кошуу",order_lbl:"Буюртма",items_lbl:"даана",item_lbl:"даана",receipt_t:"Буюртма үлгүсү",receipt_tg:"@MaftunbekAIBot ачуу →",receipt_order:"Mini App буюртма →"},
+  kk:{back:"← TapFlow",open_tg:"Бот →",subtitle:"Толық көру үшін тауарды немесе + басыңыз",search:"Кофе, десерт іздеу...",all:"Барлығы",empty:"Табылмады.",cart:"Себет",cart_empty:"Себет бос.",total:"Барлығы",clear:"Тазалау",checkout:"Тапсырыс",add:"Себетке қосу",order_lbl:"Тапсырыс",items_lbl:"дана",item_lbl:"дана",receipt_t:"Тапсырыс үлгісі",receipt_tg:"@MaftunbekAIBot ашу →",receipt_order:"Mini App тапсырыс →"}
 };
+
+// WebGL Espresso-Violet Aurora Shader
+(() => {
+  const c = document.getElementById("shaderBg");
+  const gl = c.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+  if (!gl) return;
+  const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs = `
+    precision mediump float;
+    uniform vec2 u_res; uniform float u_time;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+vec2(1.9,6.2);a*=.5;}return v;}
+    void main(){
+      vec2 uv=gl_FragCoord.xy/u_res;
+      vec2 p=(uv-.5)*vec2(u_res.x/u_res.y,1.);
+      float t=u_time*.15;
+      vec2 q=vec2(fbm(p*1.5+t), fbm(p*1.5-t*.7+vec2(2.4,1.3)));
+      float f=fbm(p*1.9+q*2.0);
+      vec3 c0=vec3(.03,.02,.05);
+      vec3 c1=vec3(.52,.20,.82); // violet
+      vec3 c2=vec3(.88,.52,.14); // caramel amber
+      vec3 col=mix(c0,c1,smoothstep(.2,.72,f));
+      col=mix(col,c2,smoothstep(.45,.88,q.x)*.6);
+      gl_FragColor=vec4(col*.75,1.);
+    }
+  `;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,"u_res"),uT=gl.getUniformLocation(pr,"u_time");
+  let t=0,last=performance.now();
+  const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rs=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d*.65;c.height=innerHeight*d*.65;gl.viewport(0,0,c.width,c.height);};
+  rs();addEventListener("resize",rs);
+  (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!rm)t+=dt;gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);})(last);
+})();
 
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const inTelegram = !!(tg && tg.initData);
 const cart = {};
-let current = "All";
-let query = "";
-let lenis = null;
+let current = "All", query = "", lenis = null;
 let lang = (() => {
   const p = new URLSearchParams(location.search).get("lang");
   if (p && UI[p]) return p;
   try { const s = localStorage.getItem("mdev_lang"); if (s && UI[s]) return s; } catch (_) {}
   return "en";
 })();
-
 if (tg) { tg.ready(); tg.expand(); }
 const $ = id => document.getElementById(id);
 const money = x => "$" + x.toFixed(2);
@@ -254,11 +276,8 @@ function applyLang(l) {
   document.querySelectorAll("[data-i18n]").forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
   $("searchInput").placeholder = t.search;
   document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-  renderTabs();
-  renderGrid();
-  updateButton();
+  renderTabs(); renderGrid(); updateButton();
 }
-
 function renderTabs() {
   const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
   $("tabs").innerHTML = cats.map(c => {
@@ -267,13 +286,9 @@ function renderTabs() {
   }).join("");
   $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { current = b.dataset.c; renderTabs(); renderGrid(); });
 }
-
 function renderGrid() {
   const q = query.trim().toLowerCase();
-  const list = PRODUCTS.filter(p =>
-    (current === "All" || p.cat === current) &&
-    (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
-  );
+  const list = PRODUCTS.filter(p => (current === "All" || p.cat === current) && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
   if (!list.length) { $("grid").innerHTML = `<div class="empty">${UI[lang].empty}</div>`; return; }
   $("grid").innerHTML = list.map(p => `
     <article class="item">
@@ -281,13 +296,13 @@ function renderGrid() {
         <img src="${p.img}" alt="${p.name}" loading="lazy" width="400" height="400" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
         <span class="img-fallback" aria-hidden="true">${p.emoji}</span>
         <span class="tag-pill">${p.tag}</span>
-        <span class="badge" id="b${p.id}"></span>
+        <span class="badge mono" id="b${p.id}"></span>
       </div>
       <div class="info">
         <div class="name" data-open="${p.id}">${p.name}</div>
         <div class="desc">${p.desc}</div>
         <div class="row">
-          <span class="price">${money(p.price)}</span>
+          <span class="price mono">${money(p.price)}</span>
           <span class="qty">
             <button type="button" class="minus" id="m${p.id}" data-id="${p.id}" aria-label="Remove ${p.name}">−</button>
             <button type="button" class="plus" data-id="${p.id}" aria-label="Add ${p.name}">+</button>
@@ -300,87 +315,60 @@ function renderGrid() {
   $("grid").querySelectorAll("[data-open]").forEach(el => el.onclick = () => openDetail(+el.dataset.open));
   list.forEach(p => paintItem(p.id));
   if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    gsap.from("#grid .item", { y: 16, autoAlpha: 0, duration: 0.45, ease: "power2.out", stagger: 0.04, overwrite: true });
+    gsap.from("#grid .item", { y: 18, autoAlpha: 0, duration: 0.45, ease: "power2.out", stagger: 0.04, overwrite: true });
   }
 }
-
 function paintItem(id) {
   const q = cart[id] || 0, b = $("b" + id), m = $("m" + id);
   if (!b) return;
-  b.textContent = q;
-  b.style.display = q ? "flex" : "none";
-  m.style.display = q ? "inline-flex" : "none";
+  b.textContent = q; b.style.display = q ? "flex" : "none"; m.style.display = q ? "inline-flex" : "none";
 }
-
 function change(id, d) {
   cart[id] = Math.max(0, (cart[id] || 0) + d);
   if (!cart[id]) delete cart[id];
-  paintItem(id);
-  updateButton();
-  if (window.gsap) gsap.fromTo("#headerCount", { scale: 1.35 }, { scale: 1, duration: 0.25, ease: "back.out(2)" });
+  paintItem(id); updateButton();
+  if (window.gsap) gsap.fromTo("#headerCount", { scale: 1.4 }, { scale: 1, duration: 0.26, ease: "back.out(2.2)" });
   if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
 }
-
 function updateButton() {
   const n = count(), t = UI[lang];
   $("headerCount").textContent = n;
   const label = `${t.order_lbl} · ${n} ${n === 1 ? t.item_lbl : t.items_lbl} · ${money(total())}`;
-  if (inTelegram) {
-    if (n) { tg.MainButton.setText(label); tg.MainButton.show(); } else tg.MainButton.hide();
-  } else {
-    $("fallback").textContent = label;
-    $("fallbackBar").style.display = n ? "flex" : "none";
-  }
+  if (inTelegram) { if (n) { tg.MainButton.setText(label); tg.MainButton.show(); } else tg.MainButton.hide(); }
+  else { $("fallback").textContent = label; $("fallbackBar").style.display = n ? "flex" : "none"; }
 }
-
 const sheetDlg = $("sheetDialog");
 function openSheet(html) {
   $("sheetBody").innerHTML = html;
   if (!sheetDlg.open) sheetDlg.showModal();
   if (lenis) lenis.stop();
-  const c = $("sheetBody").querySelector(".close-btn");
-  if (c) c.onclick = () => sheetDlg.close();
+  const c = $("sheetBody").querySelector(".close-btn"); if (c) c.onclick = () => sheetDlg.close();
 }
 sheetDlg.addEventListener("close", () => { sheetDlg.returnValue = ""; if (lenis) lenis.start(); });
 if (!("closedBy" in HTMLDialogElement.prototype)) {
-  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
-  let downOut = false;
-  sheetDlg.addEventListener("pointerdown", e => { downOut = outside(e, sheetDlg); });
-  sheetDlg.addEventListener("pointerup", e => { if (downOut && outside(e, sheetDlg)) sheetDlg.close(); });
+  const out = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  let down = false; sheetDlg.addEventListener("pointerdown", e => { down = out(e, sheetDlg); }); sheetDlg.addEventListener("pointerup", e => { if (down && out(e, sheetDlg)) sheetDlg.close(); });
 }
-
 function openDetail(id) {
-  const p = PRODUCTS.find(x => x.id === id);
-  if (!p) return;
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   const q = cart[id] || 0;
   openSheet(`
     <div class="sheet-head"><h1 id="sheetTitle">${p.name}</h1><button type="button" class="close-btn" aria-label="Close">✕</button></div>
     <div class="detail-img"><img src="${p.img}" alt="${p.name}"></div>
     <p style="color:var(--hint);font-size:14px">${p.desc}</p>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="color:var(--hint);font-size:13px">${p.cat} · ${p.tag}</span><strong style="font-size:20px">${money(p.price)}</strong></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="color:var(--hint);font-size:13px">${p.cat} · ${p.tag}</span><strong class="mono" style="font-size:22px;color:#fbbf24">${money(p.price)}</strong></div>
     <button type="button" class="sheet-btn" id="detailAdd">${UI[lang].add} (${q ? q + ' → ' + (q + 1) : '1'})</button>
   `);
   $("detailAdd").onclick = () => { change(id, 1); sheetDlg.close(); };
 }
-
 function openCart() {
   const t = UI[lang];
   const entries = Object.entries(cart).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === +id), q })).filter(x => x.p);
-  if (!entries.length) {
-    openSheet(`<div class="sheet-head"><h1 id="sheetTitle">${t.cart}</h1><button type="button" class="close-btn" aria-label="Close">✕</button></div><p style="color:var(--hint);padding:14px 0">${t.cart_empty}</p>`);
-    return;
-  }
+  if (!entries.length) { openSheet(`<div class="sheet-head"><h1 id="sheetTitle">${t.cart}</h1><button type="button" class="close-btn" aria-label="Close">✕</button></div><p style="color:var(--hint);padding:14px 0">${t.cart_empty}</p>`); return; }
   openSheet(`
     <div class="sheet-head"><h1 id="sheetTitle">${t.cart} (${count()})</h1><button type="button" class="close-btn" aria-label="Close">✕</button></div>
-    ${entries.map(({ p, q }) => `
-      <div class="cart-row">
-        <div><b>${p.name}</b><div style="color:var(--hint);font-size:12.5px">${money(p.price)} × ${q} = ${money(p.price * q)}</div></div>
-        <span class="qty">
-          <button type="button" class="minus" style="display:inline-flex" data-cd="${p.id}">−</button>
-          <button type="button" class="plus" data-cu="${p.id}">+</button>
-        </span>
-      </div>`).join("")}
-    <div class="cart-total"><span>${t.total}</span><span>${money(total())}</span></div>
+    ${entries.map(({ p, q }) => `<div class="cart-row"><div><b>${p.name}</b><div style="color:var(--hint);font-size:12.5px">${money(p.price)} × ${q} = ${money(p.price * q)}</div></div><span class="qty"><button type="button" class="minus" style="display:inline-flex" data-cd="${p.id}">−</button><button type="button" class="plus" data-cu="${p.id}">+</button></span></div>`).join("")}
+    <div class="cart-total"><span>${t.total}</span><span class="mono" style="color:#a3e635">${money(total())}</span></div>
     <button type="button" class="sheet-btn" id="cartSubmit">${t.checkout} · ${money(total())}</button>
     <button type="button" class="sheet-btn sec" id="cartClear">${t.clear}</button>
   `);
@@ -389,13 +377,10 @@ function openCart() {
   $("cartClear").onclick = () => { Object.keys(cart).forEach(k => delete cart[k]); renderGrid(); updateButton(); sheetDlg.close(); };
   $("cartSubmit").onclick = submit;
 }
-
 function submit() {
-  const items = Object.entries(cart).map(([id, q]) => ({ id: +id, q }));
-  if (!items.length) return;
-  if (inTelegram) {
-    tg.sendData(JSON.stringify({ items }));
-  } else {
+  const items = Object.entries(cart).map(([id, q]) => ({ id: +id, q })); if (!items.length) return;
+  if (inTelegram) { tg.sendData(JSON.stringify({ items })); }
+  else {
     const t = UI[lang];
     const lines = items.map(({ id, q }) => { const p = PRODUCTS.find(x => x.id === id); return `• ${p.name} × ${q} = ${money(p.price * q)}`; }).join("\n");
     openSheet(`
@@ -408,16 +393,12 @@ function submit() {
     `);
   }
 }
-
-$("headerCartBtn").onclick = openCart;
-$("openCartBtn").onclick = openCart;
-$("fallback").onclick = submit;
+$("headerCartBtn").onclick = openCart; $("openCartBtn").onclick = openCart; $("fallback").onclick = submit;
 $("searchInput").oninput = e => { query = e.target.value; renderGrid(); };
 document.querySelectorAll(".lang-sw button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
 if (inTelegram) tg.MainButton.onClick(submit);
-
 applyLang(lang);
-if (window.Lenis && !inTelegram) lenis = new Lenis({ autoRaf: true, lerp: 0.12 });
+if (window.Lenis && !inTelegram) lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
 </script>
 </body>
 </html>

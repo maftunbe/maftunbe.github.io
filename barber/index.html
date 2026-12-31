@@ -3,181 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOIR Barber Club — Dark Luxury Barbershop (Live Demo · TapFlow)</title>
-<meta name="description" content="Dark luxury barbershop website demo with combo pricing, master barbers, native 3-tap booking dialog and live Telegram owner alert.">
-<meta name="theme-color" content="#09090B">
+<title>NOIR Barber Club — Molten Gold 3D Experience (TapFlow)</title>
+<meta name="description" content="Cinematic WebGL barbershop demo with molten amber shader, kinetic typography, combo packages and instant Telegram booking.">
+<meta name="theme-color" content="#080706">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
-    --bg:#09090B;
-    --surface:#121318;
-    --surface-2:#191B22;
-    --ink:#F6F3EC;
-    --muted:#A09B90;
-    --brass:#D4A359;
-    --brass-bright:#E9BE7A;
-    --brass-ink:#140E06;
-    --line:rgba(255,255,255,.09);
-    --line-brass:rgba(212,163,89,.36);
-    --emerald:#10B981;
-    --r-outer:22px;
-    --r-inner:16px;
+    --bg:#080706;
+    --surface:rgba(20,16,12,.78);
+    --surface-solid:#14100c;
+    --ink:#faf6ef;
+    --muted:#b5aa98;
+    --amber:#f59e0b;
+    --gold:#fbbf24;
+    --gold-ink:#140c02;
+    --ember:#ea580c;
+    --line:rgba(251,191,36,.16);
+    --line-hi:rgba(251,191,36,.52);
+    --r-outer:26px;
+    --r-inner:18px;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-padding-top:116px}
+  html{scroll-padding-top:118px;background:var(--bg);width:100%;overflow-x:clip}
   body{
     font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-    background:
-      radial-gradient(760px 440px at 84% 4%, rgba(212,163,89,.13), transparent 65%),
-      var(--bg);
-    color:var(--ink);line-height:1.56;
-    -webkit-font-smoothing:antialiased;overflow-x:clip;
+    background:transparent;color:var(--ink);line-height:1.55;
+    -webkit-font-smoothing:antialiased;width:100%;overflow-x:clip;
   }
-  h1,h2,h3,.serif{font-family:"Cinzel",Georgia,serif;font-weight:700;line-height:1.06;letter-spacing:.02em;text-wrap:balance}
+  header,main,footer,.demo-bar,.marquee-band{position:relative;z-index:2}
+  h1,h2,h3,.syne{font-family:"Syne","Plus Jakarta Sans",sans-serif;font-weight:800;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
   .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   a{color:inherit;text-decoration:none}
   button,input,select{font:inherit;color:inherit}
   img{display:block;max-width:100%}
-  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:8px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 20px}
 
-  /* TapFlow Demo Strip */
-  .demo-bar{position:sticky;top:0;z-index:60;background:#050608;color:#E5E7EB;font-size:12.5px;border-bottom:1px solid var(--line)}
-  .demo-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
-  .demo-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .demo-left a.back{color:#6EE7B7;font-weight:700}
-  .demo-tag{color:#94A3B8;font-weight:600}
-  .demo-right{display:flex;align-items:center;gap:10px}
-  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);padding:3px;border-radius:9px}
-  .lang-sw button{background:transparent;border:0;color:#94A3B8;padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer}
-  .lang-sw button.active{background:var(--brass);color:var(--brass-ink)}
-  .order-pill{background:var(--emerald);color:#041B13;padding:6px 13px;border-radius:9px;font-weight:800;font-size:12px;white-space:nowrap}
+  #shaderBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .bg-fallback{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(680px 460px at 82% 16%, rgba(234,88,12,.3), transparent 65%),
+      radial-gradient(620px 460px at 18% 82%, rgba(245,158,11,.22), transparent 65%),
+      #080706;
+  }
+  .scroll-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;pointer-events:none}
+  .scroll-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ember),var(--gold))}
 
-  /* Header */
-  .site-nav{
-    position:sticky;top:46px;z-index:50;
-    background:rgba(9,9,11,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px}
-  .brand-mark{
-    width:36px;height:36px;border-radius:10px;border:1px solid var(--line-brass);
-    display:grid;place-items:center;color:var(--brass);font-family:"Cinzel",serif;font-weight:700;
-  }
-  .brand-name{font-family:"Cinzel",serif;font-size:20px;font-weight:700;letter-spacing:.16em}
-  .brand-name span{color:var(--brass)}
-  .nav-links{display:flex;gap:26px;list-style:none;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-  .nav-links a:hover{color:var(--brass-bright)}
+  .demo-bar{position:sticky;top:0;z-index:70;background:rgba(8,7,6,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);font-size:12px}
+  .demo-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding-top:5px;padding-bottom:5px;flex-wrap:wrap}
+  .demo-left a.back{color:var(--gold);font-weight:800}
+  .demo-right{display:flex;align-items:center;gap:8px}
+  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.07);padding:3px;border-radius:10px}
+  .lang-sw button{background:transparent;border:0;color:var(--muted);padding:4px 7px;border-radius:7px;font-size:10.5px;font-weight:800;cursor:pointer}
+  .lang-sw button.active{background:var(--gold);color:var(--gold-ink)}
+  .order-pill{background:linear-gradient(120deg,var(--ember),var(--gold));color:var(--gold-ink);padding:6px 12px;border-radius:999px;font-weight:800;font-size:11.5px;white-space:nowrap}
+
+  .site-nav{position:sticky;top:44px;z-index:60;background:rgba(8,7,6,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Syne",sans-serif;font-weight:800;font-size:21px;letter-spacing:.08em}
+  .brand span{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;list-style:none;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+  .nav-links a:hover{color:var(--gold)}
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    background:var(--brass);color:var(--brass-ink);padding:13px 24px;border-radius:12px;
-    font-weight:800;font-size:14px;border:0;cursor:pointer;white-space:nowrap;
-    transition:background .18s,transform .18s;
+    background:linear-gradient(125deg,var(--gold),#fde68a);color:var(--gold-ink);
+    padding:14px 26px;border-radius:999px;font-weight:800;font-size:14px;border:0;cursor:pointer;white-space:nowrap;
+    transition:transform .2s,box-shadow .2s;
   }
-  .btn:hover{background:var(--brass-bright);transform:translateY(-1px)}
+  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 18px 42px -12px rgba(245,158,11,.65)}
   .btn.sm{padding:10px 18px;font-size:13px}
-  .btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{background:var(--surface-2);border-color:var(--line-brass)}
+  .btn.glass{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+  .btn.glass:hover{border-color:var(--gold);box-shadow:none}
 
-  /* Hero */
-  .hero{padding:52px 0 74px;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
-  .hero h1{font-size:clamp(38px, 5.2vw, 66px);margin-bottom:20px}
-  .hero h1 span{color:var(--brass)}
-  .hero-lead{color:var(--muted);font-size:16.5px;max-width:500px;margin-bottom:30px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
-  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .hero-meta strong{display:block;font-size:22px;color:var(--ink)}
+  .hero{padding:44px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+  .hero-pill{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgba(245,158,11,.14);border:1px solid var(--line-hi);color:var(--gold);
+    font-size:12px;font-weight:800;margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(34px, 5.6vw, 76px);margin-bottom:20px}
+  .hero h1 span{background:linear-gradient(95deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-lead{color:var(--muted);font-size:16px;max-width:480px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px}
+  .h-stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(12px)}
+  .h-stat strong{display:block;font-size:24px;color:var(--gold);line-height:1}
+  .h-stat span{font-size:11.5px;color:var(--muted)}
 
   .hero-frame{
-    position:relative;border-radius:var(--r-outer);padding:6px;background:var(--surface);
-    border:1px solid var(--line-brass);box-shadow:0 36px 80px -30px rgba(0,0,0,.9);
+    position:relative;border-radius:var(--r-outer);padding:8px;
+    background:linear-gradient(155deg, rgba(245,158,11,.3), rgba(20,16,12,.88));
+    border:1px solid var(--line-hi);box-shadow:0 40px 90px -28px rgba(0,0,0,.9);
   }
   .hero-img-wrap{border-radius:var(--r-inner);overflow:hidden;aspect-ratio:4/5;position:relative}
   .hero-img-wrap img{width:100%;height:112%;object-fit:cover;transform:translateY(-4%)}
   .hero-tag{
     position:absolute;left:18px;right:18px;bottom:18px;
-    background:rgba(9,9,11,.88);backdrop-filter:blur(12px);
-    border:1px solid var(--line-brass);border-radius:14px;padding:14px 16px;
+    background:rgba(8,7,6,.86);backdrop-filter:blur(14px);
+    border:1px solid var(--line-hi);border-radius:16px;padding:14px 16px;
     display:flex;justify-content:space-between;align-items:center;gap:10px;
   }
-  .hero-tag b{display:block;font-size:14px;color:var(--brass-bright)}
+  .hero-tag b{display:block;font-size:14px;color:var(--gold)}
   .hero-tag span{font-size:12px;color:var(--muted)}
 
-  section.block{padding:76px 0}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-  .sec-head h2{font-size:clamp(28px, 3.8vw, 44px)}
-  .sec-head p{color:var(--muted);max-width:440px;font-size:15px}
+  .marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(20,16,12,.68);backdrop-filter:blur(12px);padding:16px 0;overflow:clip;user-select:none}
+  .marquee-track{display:flex;gap:34px;width:max-content;will-change:transform}
+  .mq{font-family:"Syne",sans-serif;font-size:clamp(24px, 3.8vw, 42px);font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:34px}
+  .mq.dim{color:transparent;-webkit-text-stroke:1.1px rgba(251,191,36,.42)}
+  .mq i{color:var(--gold);font-style:normal;font-size:.6em}
 
-  /* Combo Cards */
+  section.block{padding:80px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+  .sec-head h2{font-size:clamp(30px, 4.4vw, 52px)}
+  .sec-head p{color:var(--muted);max-width:420px;font-size:15px}
+
   .combo-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:18px}
   .combo-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;
-    display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s;
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;
+    backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:12px;transition:transform .22s,border-color .22s;
   }
-  .combo-card.sig{border-color:var(--line-brass);background:linear-gradient(165deg, #191814, var(--surface))}
-  .combo-card:hover{border-color:var(--brass);transform:translateY(-3px)}
-  .combo-price{font-size:32px;font-weight:800;color:var(--brass-bright)}
-  .combo-card h3{font-size:20px}
+  .combo-card.sig{border-color:var(--line-hi);background:linear-gradient(155deg, rgba(234,88,12,.22), rgba(20,16,12,.88))}
+  .combo-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .combo-price{font-size:36px;font-weight:800;color:var(--gold)}
+  .combo-card h3{font-size:22px}
   .combo-card p{font-size:14px;color:var(--muted);flex:1}
 
-  /* Gallery */
   .gallery{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:18px}
-  .look-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px;overflow:hidden}
-  .look-img{border-radius:14px;overflow:hidden;aspect-ratio:4/5}
-  .look-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
-  .look-card:hover .look-img img{transform:scale(1.05)}
-  .look-cap{padding:12px 10px 8px;display:flex;justify-content:space-between;align-items:center}
-  .look-cap b{font-size:15px}
-  .look-cap span{font-size:12px;color:var(--brass)}
+  .look-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:7px;overflow:hidden;backdrop-filter:blur(12px)}
+  .look-img{border-radius:17px;overflow:hidden;aspect-ratio:4/5}
+  .look-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .look-card:hover .look-img img{transform:scale(1.06)}
+  .look-cap{padding:14px 12px 10px;display:flex;justify-content:space-between;align-items:center}
+  .look-cap b{font-size:16px}
+  .look-cap span{font-size:12px;color:var(--gold)}
 
-  /* Telegram Strip */
   .tg-strip{
-    background:var(--surface);border:1px solid var(--line-brass);border-radius:var(--r-outer);
-    padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;
+    background:linear-gradient(145deg, rgba(234,88,12,.2), rgba(20,16,12,.88));
+    border:1px solid var(--line-hi);border-radius:var(--r-outer);padding:38px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;
   }
-  .tg-box{background:#0E1621;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;font-size:13.5px;line-height:1.55;white-space:pre-line}
+  .tg-box{background:rgba(10,16,26,.92);border:1px solid var(--line-hi);border-radius:18px;padding:20px;font-size:13.5px;line-height:1.58;white-space:pre-line}
 
-  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:13.5px}
-  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:32px 0 46px;color:var(--muted);font-size:13.5px}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 
-  /* Native Modal */
   dialog:modal{
-    margin:auto;border:1px solid var(--line-brass);border-radius:22px;
-    background:var(--surface);color:var(--ink);width:min(480px, calc(100vw - 28px));
-    padding:26px;box-shadow:0 36px 90px rgba(0,0,0,.9);
-    overscroll-behavior:contain;
+    margin:auto;border:1px solid var(--line-hi);border-radius:24px;
+    background:var(--surface-solid);color:var(--ink);width:min(480px, calc(100vw - 24px));
+    padding:26px;box-shadow:0 40px 100px rgba(0,0,0,.92);overscroll-behavior:contain;
   }
-  dialog::backdrop{background:rgba(4,4,6,.78);backdrop-filter:blur(8px);overflow:hidden;overscroll-behavior:contain}
-  .dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  dialog::backdrop{background:rgba(5,4,3,.8);backdrop-filter:blur(8px);overflow:hidden;overscroll-behavior:contain}
+  .dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
   .dlg-head h1{font-size:24px}
-  .dlg-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
-  .dlg-form{display:grid;gap:13px}
+  .dlg-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer}
+  .dlg-form{display:grid;gap:12px}
   .dlg-form label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
-  .dlg-form input,.dlg-form select{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-size:14.5px;color:var(--ink)}
+  .dlg-form input,.dlg-form select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink)}
   .slot-grid{display:flex;gap:8px;flex-wrap:wrap}
-  .slot-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:700;cursor:pointer}
-  .slot-btn.active{background:var(--brass);color:var(--brass-ink);border-color:var(--brass)}
-  .dlg-result{display:none;background:#0E1621;border:1px solid rgba(16,185,129,.4);border-radius:14px;padding:16px;font-size:13.5px;line-height:1.55;white-space:pre-line}
+  .slot-btn{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;font-weight:700;cursor:pointer}
+  .slot-btn.active{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+  .dlg-result{display:none;background:#0e1621;border:1px solid var(--line-hi);border-radius:16px;padding:16px;font-size:13.5px;line-height:1.55;white-space:pre-line}
 
   @media (max-width: 900px){
     .hero,.combo-grid,.gallery,.tg-strip{grid-template-columns:1fr}
     .nav-links{display:none}
+    .look-card{position:sticky;top:120px}
+    .tg-strip{padding:24px 18px}
   }
 </style>
 </head>
 <body>
+<div class="bg-fallback" aria-hidden="true"></div>
+<canvas id="shaderBg" aria-hidden="true"></canvas>
+<div class="scroll-bar" aria-hidden="true"><i id="scrollFill"></i></div>
+
 <div class="demo-bar">
   <div class="wrap">
-    <div class="demo-left">
-      <a href="../" class="back" data-i18n="back">← TapFlow Portfolio</a>
-      <span class="demo-tag" data-i18n="demo_tag">Live Barbershop Demo</span>
-    </div>
+    <div class="demo-left"><a href="../" class="back" data-i18n="back">← TapFlow</a></div>
     <div class="demo-right">
       <div class="lang-sw">
         <button type="button" data-lang="en">EN</button>
@@ -186,14 +194,14 @@
         <button type="button" data-lang="ky">KG</button>
         <button type="button" data-lang="kk">KZ</button>
       </div>
-      <a class="order-pill" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order this site →</a>
+      <a class="order-pill" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order →</a>
     </div>
   </div>
 </div>
 
 <header class="site-nav">
   <div class="wrap">
-    <a href="#top" class="brand"><span class="brand-mark">N</span><span class="brand-name">NOIR<span>.</span></span></a>
+    <a href="#top" class="brand">NOIR<span>.</span></a>
     <ul class="nav-links">
       <li><a href="#combos" data-i18n="nav_combos">Combos</a></li>
       <li><a href="#cuts" data-i18n="nav_cuts">Gallery</a></li>
@@ -206,57 +214,56 @@
 <main id="top">
   <section class="wrap hero">
     <div>
-      <h1 data-i18n="h1">Sharp fades, hot towel &amp; <span>zero waiting</span>.</h1>
-      <p class="hero-lead" data-i18n="lead">Pick your barber, combo and live time slot in 20 seconds. Instant confirmation lands straight in Telegram.</p>
+      <span class="hero-pill" data-i18n="pill">✦ MOLTEN GOLD CLUB · LIVE 3D DEMO</span>
+      <h1 data-i18n="h1">SHARP FADES &amp; <span>ZERO WAITING</span>.</h1>
+      <p class="hero-lead" data-i18n="lead">Pick your barber, combo and live slot in 20 seconds. Instant confirmation lands straight in Telegram.</p>
       <div class="hero-actions">
         <button type="button" class="btn" data-book="" data-i18n="book_now">Book chair</button>
-        <a href="#combos" class="btn ghost" data-i18n="view_combos">See pricing</a>
+        <a href="#combos" class="btn glass" data-i18n="view_combos">Pricing ↓</a>
       </div>
-      <div class="hero-meta">
-        <div><strong class="mono">5.0★</strong><span data-i18n="st_1">510+ gentlemen</span></div>
-        <div><strong class="mono">45m</strong><span data-i18n="st_2">On-time precision</span></div>
-        <div><strong class="mono">10–22</strong><span data-i18n="st_3">Open every day</span></div>
+      <div class="hero-stats">
+        <div class="h-stat"><strong class="mono">5.0★</strong><span data-i18n="st_1">510+ clients</span></div>
+        <div class="h-stat"><strong class="mono">45m</strong><span data-i18n="st_2">Precision</span></div>
+        <div class="h-stat"><strong class="mono">10–22</strong><span data-i18n="st_3">Daily open</span></div>
       </div>
     </div>
     <div class="hero-frame">
       <div class="hero-img-wrap">
-        <img id="heroParallax" src="../img/barber-hero.jpg" alt="NOIR Barber Club haircut session">
+        <img id="heroParallax" src="../img/barber-hero.jpg" alt="NOIR Barber Club">
       </div>
       <div class="hero-tag">
         <div>
           <b data-i18n="fl_t">Next open chair · 15:00</b>
-          <span data-i18n="fl_s">Master Barber Timur · Skin Fade + Beard</span>
+          <span data-i18n="fl_s">Master Barber Timur</span>
         </div>
         <button type="button" class="btn sm" data-book="Executive Fade + Beard" data-i18n="fl_btn">Claim</button>
       </div>
     </div>
   </section>
 
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="mq">SKIN FADE <i>✦</i></span>
+      <span class="mq dim">HOT TOWEL SHAVE <i>✦</i></span>
+      <span class="mq">BEARD SCULPT <i>✦</i></span>
+      <span class="mq dim">INSTANT TELEGRAM BOOKING <i>✦</i></span>
+      <span class="mq">SKIN FADE <i>✦</i></span>
+      <span class="mq dim">HOT TOWEL SHAVE <i>✦</i></span>
+      <span class="mq">BEARD SCULPT <i>✦</i></span>
+      <span class="mq dim">INSTANT TELEGRAM BOOKING <i>✦</i></span>
+    </div>
+  </div>
+
   <section class="block" id="combos">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-i18n="cmb_h2">Signature services &amp; combos.</h2>
-        <p data-i18n="cmb_p">Every visit includes espresso, hot eucalyptus towel and styling finish.</p>
+        <h2 data-i18n="cmb_h2">Signature combos.</h2>
+        <p data-i18n="cmb_p">Every visit includes espresso, hot eucalyptus towel and matte styling.</p>
       </div>
       <div class="combo-grid">
-        <article class="combo-card">
-          <div class="combo-price mono">$25</div>
-          <h3>Precision Haircut</h3>
-          <p data-i18n="c1_d">Skin fade or scissor cut, wash, scalp massage and matte styling.</p>
-          <button type="button" class="btn ghost" data-book="Precision Haircut ($25)" data-i18n="book_now">Book chair</button>
-        </article>
-        <article class="combo-card sig">
-          <div class="combo-price mono">$38</div>
-          <h3>Executive Fade + Beard</h3>
-          <p data-i18n="c2_d">Our bestseller: tailored fade, razor beard sculpting, hot towel and cologne.</p>
-          <button type="button" class="btn" data-book="Executive Fade + Beard ($38)" data-i18n="book_now">Book chair</button>
-        </article>
-        <article class="combo-card">
-          <div class="combo-price mono">$52</div>
-          <h3>NOIR Full Ritual</h3>
-          <p data-i18n="c3_d">Haircut, royal straight-razor shave, black detox mask and shoulder massage.</p>
-          <button type="button" class="btn ghost" data-book="NOIR Full Ritual ($52)" data-i18n="book_now">Book chair</button>
-        </article>
+        <article class="combo-card"><div class="combo-price mono">$25</div><h3>Precision Haircut</h3><p data-i18n="c1_d">Skin fade or scissor cut, wash and styling.</p><button type="button" class="btn glass" data-book="Precision Haircut ($25)" data-i18n="book_now">Book chair</button></article>
+        <article class="combo-card sig"><div class="combo-price mono">$38</div><h3>Executive Fade + Beard</h3><p data-i18n="c2_d">Tailored fade, razor beard sculpting, hot towel and cologne.</p><button type="button" class="btn" data-book="Executive Fade + Beard ($38)" data-i18n="book_now">Book chair</button></article>
+        <article class="combo-card"><div class="combo-price mono">$52</div><h3>NOIR Full Ritual</h3><p data-i18n="c3_d">Haircut, royal straight-razor shave, detox mask and massage.</p><button type="button" class="btn glass" data-book="NOIR Full Ritual ($52)" data-i18n="book_now">Book chair</button></article>
       </div>
     </div>
   </section>
@@ -265,21 +272,12 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="gal_h2">Crafted in the chair.</h2>
-        <p data-i18n="gal_p">Clean gradients, sharp beard geometry and zero rushed cuts.</p>
+        <p data-i18n="gal_p">Clean gradients and sharp beard geometry.</p>
       </div>
       <div class="gallery">
-        <article class="look-card">
-          <div class="look-img"><img src="../img/barber-look-1.jpg" alt="Low skin fade" loading="lazy"></div>
-          <div class="look-cap"><b>Low Skin Fade</b><span class="mono">Timur · 45m</span></div>
-        </article>
-        <article class="look-card">
-          <div class="look-img"><img src="../img/barber-look-2.jpg" alt="Razor beard trim" loading="lazy"></div>
-          <div class="look-cap"><b>Beard Sculpting</b><span class="mono">Sardor · 30m</span></div>
-        </article>
-        <article class="look-card">
-          <div class="look-img"><img src="../img/barber-look-3.jpg" alt="Classic scissor crop" loading="lazy"></div>
-          <div class="look-cap"><b>Classic Crop</b><span class="mono">Aziz · 45m</span></div>
-        </article>
+        <article class="look-card"><div class="look-img"><img src="../img/barber-look-1.jpg" alt="Low Skin Fade" loading="lazy"></div><div class="look-cap"><b>Low Skin Fade</b><span class="mono">Timur · 45m</span></div></article>
+        <article class="look-card"><div class="look-img"><img src="../img/barber-look-2.jpg" alt="Beard Sculpting" loading="lazy"></div><div class="look-cap"><b>Beard Sculpting</b><span class="mono">Sardor · 30m</span></div></article>
+        <article class="look-card"><div class="look-img"><img src="../img/barber-look-3.jpg" alt="Classic Crop" loading="lazy"></div><div class="look-cap"><b>Classic Crop</b><span class="mono">Aziz · 45m</span></div></article>
       </div>
     </div>
   </section>
@@ -288,11 +286,11 @@
     <div class="wrap">
       <div class="tg-strip">
         <div>
-          <h2 style="font-size:clamp(26px, 3.4vw, 40px);margin-bottom:14px" data-i18n="tg_h2">Instant Telegram alerts for your barbers.</h2>
-          <p style="color:var(--muted);margin-bottom:22px" data-i18n="tg_p">Clients book from Instagram bio in 3 taps without calling. Every booking hits your admin Telegram chat immediately.</p>
+          <h2 style="font-size:clamp(28px, 3.8vw, 44px);margin-bottom:14px" data-i18n="tg_h2">Instant Telegram alerts for your barbers.</h2>
+          <p style="color:var(--muted);margin-bottom:22px" data-i18n="tg_p">Clients book from Instagram bio in 3 taps without calling. Every booking hits your Telegram immediately.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <button type="button" class="btn" data-book="" data-i18n="tg_try">Test booking modal</button>
-            <a class="btn ghost" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order this site →</a>
+            <a class="btn glass" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="order_site">Order this site →</a>
           </div>
         </div>
         <div class="tg-box" id="barberAlert">💈 New NOIR Booking
@@ -307,8 +305,8 @@
 
 <footer>
   <div class="wrap foot-row">
-    <div><strong style="color:var(--ink)">NOIR Barber Club</strong> · Demo website built by <strong>TapFlow</strong></div>
-    <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" style="color:var(--brass);font-weight:700">@maftunbek_dev →</a>
+    <div><strong style="color:var(--ink)">NOIR Barber Club</strong> · WebGL Demo by <strong>TapFlow</strong></div>
+    <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700">@maftunbek_dev →</a>
   </div>
 </footer>
 
@@ -318,24 +316,17 @@
     <button type="button" class="dlg-close" id="closeDlg" aria-label="Close">✕</button>
   </div>
   <form class="dlg-form" id="bookForm">
-    <label>
-      <span data-i18n="f_srv">Service</span>
+    <label><span data-i18n="f_srv">Service</span>
       <select id="fService" autofocus>
         <option value="Precision Haircut ($25)">Precision Haircut — $25</option>
         <option value="Executive Fade + Beard ($38)" selected>Executive Fade + Beard — $38</option>
         <option value="NOIR Full Ritual ($52)">NOIR Full Ritual — $52</option>
       </select>
     </label>
-    <label>
-      <span data-i18n="f_barber">Barber</span>
-      <select id="fBarber">
-        <option value="Timur (Master)">Timur (Master)</option>
-        <option value="Sardor (Senior)">Sardor (Senior)</option>
-        <option value="Aziz (Senior)">Aziz (Senior)</option>
-      </select>
+    <label><span data-i18n="f_barber">Barber</span>
+      <select id="fBarber"><option value="Timur (Master)">Timur (Master)</option><option value="Sardor (Senior)">Sardor (Senior)</option><option value="Aziz (Senior)">Aziz (Senior)</option></select>
     </label>
-    <label>
-      <span data-i18n="f_time">Time slot today</span>
+    <label><span data-i18n="f_time">Time slot today</span>
       <div class="slot-grid" id="slotGrid">
         <button type="button" class="slot-btn active" data-slot="15:00">15:00</button>
         <button type="button" class="slot-btn" data-slot="16:30">16:30</button>
@@ -343,14 +334,8 @@
         <button type="button" class="slot-btn" data-slot="20:00">20:00</button>
       </div>
     </label>
-    <label>
-      <span data-i18n="f_name">Your name</span>
-      <input id="fName" type="text" placeholder="Jasur" required>
-    </label>
-    <label>
-      <span data-i18n="f_phone">Phone or Telegram</span>
-      <input id="fPhone" type="tel" placeholder="+998 90 555 12 34" required>
-    </label>
+    <label><span data-i18n="f_name">Your name</span><input id="fName" type="text" placeholder="Jasur" required></label>
+    <label><span data-i18n="f_phone">Phone or Telegram</span><input id="fPhone" type="tel" placeholder="+998 90 555 12 34" required></label>
     <button type="submit" class="btn" data-i18n="f_submit">Confirm demo booking</button>
   </form>
   <div class="dlg-result" id="dlgResult"></div>
@@ -361,12 +346,52 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
 <script>
 const UI = {
-  en:{back:"← TapFlow Portfolio",demo_tag:"Live Barbershop Demo",order_site:"Order this site →",nav_combos:"Combos",nav_cuts:"Gallery",nav_auto:"Telegram",book_now:"Book chair",h1:"Sharp fades, hot towel &amp; <span>zero waiting</span>.",lead:"Pick your barber, combo and live time slot in 20 seconds. Instant confirmation lands straight in Telegram.",view_combos:"See pricing",st_1:"510+ gentlemen",st_2:"On-time precision",st_3:"Open every day",fl_t:"Next open chair · 15:00",fl_s:"Master Barber Timur · Skin Fade + Beard",fl_btn:"Claim",cmb_h2:"Signature services &amp; combos.",cmb_p:"Every visit includes espresso, hot eucalyptus towel and styling finish.",c1_d:"Skin fade or scissor cut, wash, scalp massage and matte styling.",c2_d:"Our bestseller: tailored fade, razor beard sculpting, hot towel and cologne.",c3_d:"Haircut, royal straight-razor shave, black detox mask and shoulder massage.",gal_h2:"Crafted in the chair.",gal_p:"Clean gradients, sharp beard geometry and zero rushed cuts.",tg_h2:"Instant Telegram alerts for your barbers.",tg_p:"Clients book from Instagram bio in 3 taps without calling. Every booking hits your admin Telegram chat immediately.",tg_try:"Test booking modal",dlg_t:"Reserve your chair",f_srv:"Service",f_barber:"Barber",f_time:"Time slot today",f_name:"Your name",f_phone:"Phone or Telegram",f_submit:"Confirm demo booking"},
-  uz:{back:"← TapFlow Portfolio",demo_tag:"Barbershop jonli demosi",order_site:"Shunday sayt buyurtma →",nav_combos:"Tariflar",nav_cuts:"Ishlar",nav_auto:"Telegram",book_now:"Kreslo band qilish",h1:"Aniq feyd, issiq sochiq va <span>navbatsiz xizmat</span>.",lead:"Ustani, kombo tarifni va bo'sh vaqtni 20 soniyada tanlang. Tasdiq darhol Telegramga tushadi.",view_combos:"Narxlarni ko'rish",st_1:"510+ doimiy mijoz",st_2:"Aniq vaqtida",st_3:"Har kuni ochiq",fl_t:"Keyingi bo'sh kreslo · 15:00",fl_s:"Master Timur · Feyd + Soqol",fl_btn:"Olish",cmb_h2:"Asosiy xizmatlar va kombolar.",cmb_p:"Har bir tashrifda espresso, issiq sochiq va ukladka bepul kiradi.",c1_d:"Skin fade yoki qaychi bilan soch olish, yuvish va zamonaviy ukladka.",c2_d:"Eng mashhur kombo: feyd, xavfli ustara bilan soqol shakllantirish va issiq sochiq.",c3_d:"Soch olish, qirollik soqol olish, qora detoks niqob va yelka massaji.",gal_h2:"Ustalarimiz ishlari.",gal_p:"Toza o'tishlar, aniq soqol chiziqlari va shoshilmasdan sifatli xizmat.",tg_h2:"Har bir bron darhol barberning Telegramiga keladi.",tg_p:"Mijoz Instagram bio orqali qo'ng'iroqsiz 3 bosishda yoziladi, sizga esa tayyor bildirishnoma tushadi.",tg_try:"Bronni sinab ko'rish",dlg_t:"Kreslo band qilish",f_srv:"Xizmat",f_barber:"Barber",f_time:"Bugungi bo'sh vaqt",f_name:"Ismingiz",f_phone:"Telefon yoki Telegram",f_submit:"Demo bronni tasdiqlash"},
-  ru:{back:"← Портфолио TapFlow",demo_tag:"Демо сайта барбершопа",order_site:"Заказать такой сайт →",nav_combos:"Комбо",nav_cuts:"Работы",nav_auto:"Telegram",book_now:"Занять кресло",h1:"Чёткий фейд, горячее полотенце и <span>без очередей</span>.",lead:"Выберите барбера, комбо и свободный слот за 20 секунд. Заявка сразу приходит в Telegram.",view_combos:"Смотреть цены",st_1:"510+ клиентов",st_2:"Точно по времени",st_3:"Без выходных",fl_t:"Ближайшее кресло · 15:00",fl_s:"Мастер Тимур · Фейд + Борода",fl_btn:"Занять",cmb_h2:"Услуги и фирменные комбо.",cmb_p:"В каждый визит входит эспрессо, горячее полотенце и укладка.",c1_d:"Скин-фейд или стрижка ножницами, мытьё головы и стайлинг.",c2_d:"Хит клуба: фейд, моделирование бороды опасной бритвой и горячее полотенце.",c3_d:"Стрижка, королевское бритьё, чёрная маска и массаж плеч.",gal_h2:"Работы наших мастеров.",gal_p:"Чистые переходы, чёткая геометрия бороды и внимание к деталям.",tg_h2:"Мгновенные уведомления в Telegram.",tg_p:"Клиенты записываются из шапки Instagram в 3 клика без звонков.",tg_try:"Проверить запись",dlg_t:"Бронь кресла",f_srv:"Услуга",f_barber:"Барбер",f_time:"Свободный слот сегодня",f_name:"Ваше имя",f_phone:"Телефон или Telegram",f_submit:"Подтвердить демо-запись"},
-  ky:{back:"← TapFlow Портфолио",demo_tag:"Барбершоп демосу",order_site:"Ушундай сайт буюртма →",nav_combos:"Комбо",nav_cuts:"Иштер",nav_auto:"Telegram",book_now:"Жазылуу",h1:"Так фейд жана <span>кезексиз тейлөө</span>.",lead:"Барберди жана убакытты 20 секундда тандаңыз.",view_combos:"Баалар",st_1:"510+ кардар",st_2:"Так убагында",st_3:"Күн сайын",fl_t:"Бош убакыт · 15:00",fl_s:"Мастер Тимур",fl_btn:"Алуу",cmb_h2:"Кызматтар жана комболор.",cmb_p:"Эспрессо жана ысык сүлгү кирет.",c1_d:"Скин-фейд же кайчы менен кырктыруу.",c2_d:"Фейд жана сакал түздөө комбосу.",c3_d:"Толук NOIR ритуалы.",gal_h2:"Устаттардын иштери.",gal_p:"Сапаттуу жана так кызмат.",tg_h2:"Telegramга дароо билдирүү.",tg_p:"Чалуусуз 3 баскычта жазылуу.",tg_try:"Текшерүү",dlg_t:"Жазылуу",f_srv:"Кызмат",f_barber:"Барбер",f_time:"Убакыт",f_name:"Атыңыз",f_phone:"Телефон",f_submit:"Ырастоо"},
-  kk:{back:"← TapFlow Портфолио",demo_tag:"Барбершоп демосы",order_site:"Осындай сайт тапсырыс →",nav_combos:"Комбо",nav_cuts:"Жұмыстар",nav_auto:"Telegram",book_now:"Жазылу",h1:"Нақты фейд және <span>кезексіз қызмет</span>.",lead:"Барбер мен уақытты 20 секундта таңдаңыз.",view_combos:"Бағалар",st_1:"510+ клиент",st_2:"Уақытында",st_3:"Күн сайын",fl_t:"Бос уақыт · 15:00",fl_s:"Мастер Тимур",fl_btn:"Брондау",cmb_h2:"Қызметтер мен комболар.",cmb_p:"Эспрессо және ыстық сүлгі кіреді.",c1_d:"Скин-фейд немесе қайшымен шаш алу.",c2_d:"Фейд пен сақал пішіндеу комбосы.",c3_d:"Толық NOIR ритуалы.",gal_h2:"Шеберлер жұмысы.",gal_p:"Таза градиент пен сапа.",tg_h2:"Telegram-ға лезде хабарлама.",tg_p:"Қоңыраусыз 3 қадамда жазылу.",tg_try:"Сынау",dlg_t:"Орын брондау",f_srv:"Қызмет",f_barber:"Барбер",f_time:"Уақыт",f_name:"Атыңыз",f_phone:"Телефон",f_submit:"Растау"}
+  en:{back:"← TapFlow",order_site:"Order →",nav_combos:"Combos",nav_cuts:"Gallery",nav_auto:"Telegram",book_now:"Book chair",pill:"✦ MOLTEN GOLD CLUB · LIVE 3D DEMO",h1:"SHARP FADES &amp; <span>ZERO WAITING</span>.",lead:"Pick your barber, combo and live slot in 20 seconds. Instant confirmation lands straight in Telegram.",view_combos:"Pricing ↓",st_1:"510+ clients",st_2:"Precision",st_3:"Daily open",fl_t:"Next open chair · 15:00",fl_s:"Master Barber Timur",fl_btn:"Claim",cmb_h2:"Signature combos.",cmb_p:"Every visit includes espresso, hot eucalyptus towel and matte styling.",c1_d:"Skin fade or scissor cut, wash and styling.",c2_d:"Tailored fade, razor beard sculpting, hot towel and cologne.",c3_d:"Haircut, royal straight-razor shave, detox mask and massage.",gal_h2:"Crafted in the chair.",gal_p:"Clean gradients and sharp beard geometry.",tg_h2:"Instant Telegram alerts for your barbers.",tg_p:"Clients book from Instagram bio in 3 taps without calling. Every booking hits your Telegram immediately.",tg_try:"Test booking modal",dlg_t:"Reserve your chair",f_srv:"Service",f_barber:"Barber",f_time:"Time slot today",f_name:"Your name",f_phone:"Phone or Telegram",f_submit:"Confirm demo booking"},
+  uz:{back:"← TapFlow",order_site:"Buyurtma →",nav_combos:"Kombolar",nav_cuts:"Ishlar",nav_auto:"Telegram",book_now:"Kreslo band qilish",pill:"✦ MOLTEN GOLD KLUB · 3D DEMO",h1:"ANIQ FEYD VA <span>NAVBATSIZ XIZMAT</span>.",lead:"Ustani, kombo tarifni va bo'sh vaqtni 20 soniyada tanlang. Tasdiq darhol Telegramga tushadi.",view_combos:"Narxlar ↓",st_1:"510+ mijoz",st_2:"Aniq vaqt",st_3:"Har kuni",fl_t:"Keyingi kreslo · 15:00",fl_s:"Master Timur",fl_btn:"Olish",cmb_h2:"Asosiy kombo tariflar.",cmb_p:"Har tashrifda espresso, issiq sochiq va ukladka bepul.",c1_d:"Skin fade yoki qaychi bilan soch olish va ukladka.",c2_d:"Feyd, ustara bilan soqol shakllantirish va issiq sochiq.",c3_d:"Soch, qirollik soqol olish, detoks niqob va massaj.",gal_h2:"Ustalarimiz ishlari.",gal_p:"Toza o'tishlar va aniq soqol chiziqlari.",tg_h2:"Har bir bron darhol Telegramga keladi.",tg_p:"Qo'ng'iroqsiz 3 bosishda yozilish va tayyor bildirishnoma.",tg_try:"Bronni sinash",dlg_t:"Kreslo band qilish",f_srv:"Xizmat",f_barber:"Barber",f_time:"Bo'sh vaqt",f_name:"Ismingiz",f_phone:"Telefon",f_submit:"Tasdiqlash"},
+  ru:{back:"← TapFlow",order_site:"Заказать →",nav_combos:"Комбо",nav_cuts:"Работы",nav_auto:"Telegram",book_now:"Занять кресло",pill:"✦ MOLTEN GOLD КЛУБ · 3D ДЕМО",h1:"ЧЁТКИЙ ФЕЙД И <span>БЕЗ ОЧЕРЕДЕЙ</span>.",lead:"Выберите барбера, комбо и слот за 20 секунд — заявка сразу приходит в Telegram.",view_combos:"Прайс ↓",st_1:"510+ клиентов",st_2:"Точность",st_3:"Ежедневно",fl_t:"Ближайший слот · 15:00",fl_s:"Мастер Тимур",fl_btn:"Занять",cmb_h2:"Фирменные комбо.",cmb_p:"В каждый визит входит эспрессо, горячее полотенце и стайлинг.",c1_d:"Скин-фейд или стрижка ножницами и укладка.",c2_d:"Фейд, моделирование бороды опасной бритвой и полотенце.",c3_d:"Стрижка, королевское бритьё, чёрная маска и массаж.",gal_h2:"Работы мастеров.",gal_p:"Чистые переходы и чёткая геометрия бороды.",tg_h2:"Мгновенные заявки в Telegram.",tg_p:"Запись из шапки Instagram в 3 клика без звонков.",tg_try:"Проверить запись",dlg_t:"Бронь кресла",f_srv:"Услуга",f_barber:"Барбер",f_time:"Время",f_name:"Имя",f_phone:"Телефон",f_submit:"Подтвердить"},
+  ky:{back:"← TapFlow",order_site:"Буюртма →",nav_combos:"Комбо",nav_cuts:"Иштер",nav_auto:"Telegram",book_now:"Жазылуу",pill:"✦ NOIR BARBER · 3D ДЕМО",h1:"ТАК ФЕЙД ЖАНА <span>КЕЗЕКСИЗ</span>.",lead:"Барберди жана убакытты 20 секундда тандаңыз.",view_combos:"Баалар ↓",st_1:"510+ кардар",st_2:"Тактык",st_3:"Күн сайын",fl_t:"Бош убакыт · 15:00",fl_s:"Мастер Тимур",fl_btn:"Алуу",cmb_h2:"Комбо тарифтер.",cmb_p:"Эспрессо жана ысык сүлгү кирет.",c1_d:"Скин-фейд же кайчы менен кырктыруу.",c2_d:"Фейд жана сакал түздөө комбосу.",c3_d:"Толук NOIR ритуалы.",gal_h2:"Устаттардын иштери.",gal_p:"Сапаттуу кызмат.",tg_h2:"Telegramга дароо билдирүү.",tg_p:"3 баскычта тез жазылуу.",tg_try:"Текшерүү",dlg_t:"Жазылуу",f_srv:"Кызмат",f_barber:"Барбер",f_time:"Убакыт",f_name:"Атыңыз",f_phone:"Телефон",f_submit:"Ырастоо"},
+  kk:{back:"← TapFlow",order_site:"Тапсырыс →",nav_combos:"Комбо",nav_cuts:"Жұмыстар",nav_auto:"Telegram",book_now:"Жазылу",pill:"✦ NOIR BARBER · 3D ДЕМО",h1:"НАҚТЫ ФЕЙД ЖӘНЕ <span>КЕЗЕКСІЗ</span>.",lead:"Барбер мен уақытты 20 секундта таңдаңыз.",view_combos:"Бағалар ↓",st_1:"510+ клиент",st_2:"Нақтылық",st_3:"Күн сайын",fl_t:"Бос уақыт · 15:00",fl_s:"Мастер Тимур",fl_btn:"Брондау",cmb_h2:"Комбо тарифтер.",cmb_p:"Эспрессо және ыстық сүлгі кіреді.",c1_d:"Скин-фейд немесе қайшымен шаш алу.",c2_d:"Фейд пен сақал пішіндеу.",c3_d:"Толық NOIR ритуалы.",gal_h2:"Шеберлер жұмысы.",gal_p:"Таза градиент пен сапа.",tg_h2:"Telegram-ға лезде хабарлама.",tg_p:"3 қадамда жылдам жазылу.",tg_try:"Сынау",dlg_t:"Орын брондау",f_srv:"Қызмет",f_barber:"Барбер",f_time:"Уақыт",f_name:"Атыңыз",f_phone:"Телефон",f_submit:"Растау"}
 };
+
+// WebGL Molten Gold & Ember Shader
+(() => {
+  const c = document.getElementById("shaderBg");
+  const gl = c.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+  if (!gl) return;
+  const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs = `
+    precision mediump float;
+    uniform vec2 u_res; uniform float u_time; uniform float u_scroll;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.04+vec2(2.3,5.1);a*=.5;}return v;}
+    void main(){
+      vec2 uv=gl_FragCoord.xy/u_res;
+      vec2 p=(uv-.5)*vec2(u_res.x/u_res.y,1.);
+      float t=u_time*.15;
+      vec2 q=vec2(fbm(p*1.6+t), fbm(p*1.6-t*.6+vec2(1.8,4.1)+u_scroll*.8));
+      float f=fbm(p*2.0+q*2.2-t*.3);
+      vec3 c0=vec3(.03,.025,.02);
+      vec3 c1=vec3(.62,.24,.04); // molten ember
+      vec3 c2=vec3(.96,.68,.12); // brushed gold
+      vec3 col=mix(c0,c1,smoothstep(.24,.72,f));
+      col+=c2*pow(smoothstep(.52,.92,f*q.x),2.0)*.75;
+      float vig=smoothstep(1.45,.18,length(p));
+      gl_FragColor=vec4(col*vig*.82,1.);
+    }
+  `;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,"u_res"),uT=gl.getUniformLocation(pr,"u_time"),uS=gl.getUniformLocation(pr,"u_scroll");
+  let sc=0,t=0,last=performance.now();
+  const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rs=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d*.7;c.height=innerHeight*d*.7;gl.viewport(0,0,c.width,c.height);};
+  rs();addEventListener("resize",rs);
+  window.__setSc=v=>{sc=v;};
+  (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!rm)t+=dt;gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,t);gl.uniform1f(uS,sc);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);})(last);
+})();
 
 let lang = (() => {
   const q = new URLSearchParams(location.search).get("lang");
@@ -374,79 +399,56 @@ let lang = (() => {
   try { const s = localStorage.getItem("mdev_lang"); if (s && UI[s]) return s; } catch (_) {}
   return "en";
 })();
-let selectedSlot = "15:00";
-let lenis = null;
-
+let selectedSlot = "15:00", lenis = null;
 function applyLang(l) {
   lang = UI[l] ? l : "en";
   try { localStorage.setItem("mdev_lang", lang); } catch (_) {}
   const t = UI[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const k = el.dataset.i18n;
-    if (!t[k]) return;
-    if (k === "h1") el.innerHTML = t[k];
-    else el.textContent = t[k];
+    const k = el.dataset.i18n; if (!t[k]) return;
+    if (k === "h1") el.innerHTML = t[k]; else el.textContent = t[k];
   });
   document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
 }
-
-const dlg = document.getElementById("bookDialog");
-const dlgResult = document.getElementById("dlgResult");
-const bookForm = document.getElementById("bookForm");
-
+const dlg = document.getElementById("bookDialog"), dlgRes = document.getElementById("dlgResult"), form = document.getElementById("bookForm");
 document.querySelectorAll("[data-book]").forEach(btn => {
   btn.onclick = () => {
-    dlgResult.style.display = "none";
-    bookForm.style.display = "grid";
-    if (btn.dataset.book) {
-      const sel = document.getElementById("fService");
-      for (const o of sel.options) if (o.value.startsWith(btn.dataset.book)) { sel.value = o.value; break; }
-    }
-    dlg.showModal();
-    if (lenis) lenis.stop();
+    dlgRes.style.display = "none"; form.style.display = "grid";
+    if (btn.dataset.book) { const s = document.getElementById("fService"); for (const o of s.options) if (o.value.startsWith(btn.dataset.book)) { s.value = o.value; break; } }
+    dlg.showModal(); if (lenis) lenis.stop();
   };
 });
 document.getElementById("closeDlg").onclick = () => dlg.close();
 dlg.addEventListener("close", () => { dlg.returnValue = ""; if (lenis) lenis.start(); });
 if (!("closedBy" in HTMLDialogElement.prototype)) {
-  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
-  let downOut = false;
-  dlg.addEventListener("pointerdown", e => { downOut = outside(e, dlg); });
-  dlg.addEventListener("pointerup", e => { if (downOut && outside(e, dlg)) dlg.close(); });
+  const out = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  let down = false; dlg.addEventListener("pointerdown", e => { down = out(e, dlg); }); dlg.addEventListener("pointerup", e => { if (down && out(e, dlg)) dlg.close(); });
 }
-
-document.querySelectorAll("#slotGrid .slot-btn").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll("#slotGrid .slot-btn").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    selectedSlot = b.dataset.slot;
-  };
-});
-
-bookForm.onsubmit = e => {
+document.querySelectorAll("#slotGrid .slot-btn").forEach(b => { b.onclick = () => { document.querySelectorAll("#slotGrid .slot-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); selectedSlot = b.dataset.slot; }; });
+form.onsubmit = e => {
   e.preventDefault();
   const msg = `💈 New NOIR Booking (Demo)\n• Combo: ${document.getElementById("fService").value}\n• Barber: ${document.getElementById("fBarber").value}\n• Slot: Today · ${selectedSlot}\n• Client: ${document.getElementById("fName").value.trim()} (${document.getElementById("fPhone").value.trim()})\n\n✅ Delivered to admin Telegram!`;
   document.getElementById("barberAlert").textContent = msg;
-  dlgResult.textContent = msg;
-  bookForm.style.display = "none";
-  dlgResult.style.display = "block";
+  dlgRes.textContent = msg; form.style.display = "none"; dlgRes.style.display = "block";
 };
-
 document.querySelectorAll(".lang-sw button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
 applyLang(lang);
 
 if (window.Lenis && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.1 });
-  lenis.on("scroll", ScrollTrigger.update);
+  lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.09 });
+  const fill = document.getElementById("scrollFill"), mq = document.getElementById("marqueeTrack");
+  let mqX = 0;
+  lenis.on("scroll", e => { ScrollTrigger.update(); if (fill) fill.style.transform = `scaleX(${e.progress||0})`; if (window.__setSc) window.__setSc(e.progress||0); });
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".hero h1, .hero-lead, .hero-actions, .hero-meta", { y: 24, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 });
-    gsap.from(".hero-frame", { y: 30, autoAlpha: 0, duration: 0.9, ease: "power3.out", delay: 0.15 });
-    gsap.to("#heroParallax", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero-frame", start: "top bottom", end: "bottom top", scrub: true } });
-    ScrollTrigger.batch(".combo-card, .look-card", {
-      start: "top 86%", once: true,
-      onEnter: batch => gsap.from(batch, { y: 26, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.1 })
+    gsap.from(".hero h1, .hero-lead, .hero-actions, .hero-stats", { y: 24, autoAlpha: 0, duration: 0.75, ease: "power3.out", stagger: 0.08 });
+    gsap.to("#heroParallax", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero-frame", start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.ticker.add((_, dt) => {
+      if (!mq) return; const half = mq.scrollWidth / 2; if (!half) return;
+      mqX -= (dt * 0.048) + ((lenis ? lenis.velocity : 0) * 0.3);
+      if (mqX <= -half) mqX += half; if (mqX > 0) mqX -= half;
+      mq.style.transform = `translate3d(${mqX.toFixed(1)}px,0,0)`;
     });
   });
   window.addEventListener("load", () => ScrollTrigger.refresh());

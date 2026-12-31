@@ -3,128 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive Telegram Bot Simulator — TapFlow</title>
-<meta name="description" content="Try our Telegram Shop Bot and Booking Bot interactively in your browser and watch live owner alerts arrive in real time.">
+<title>Interactive Telegram Bot Simulator — WebGL Studio (TapFlow)</title>
+<meta name="description" content="Dual-screen WebGL Telegram Bot simulator: test Shop and Booking bots on the left and watch real-time owner alerts and revenue pulse on the right.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
-    --bg:#070a0f;
-    --panel:#10151f;
-    --panel-2:#171f2e;
-    --tg-bg:#0d1520;
-    --tg-head:#16202c;
-    --tg-bot:#192736;
-    --tg-user:#274f78;
-    --tg-btn:#223346;
-    --tg-btn-h:#2f4761;
-    --line:rgba(255,255,255,.09);
-    --ink:#f3f6fa;
-    --muted:#96a3b6;
-    --accent:#10b981;
-    --accent-bright:#34d399;
+    --bg:#040711;
+    --panel:rgba(12,17,32,.78);
+    --tg-bg:rgba(11,19,32,.92);
+    --tg-head:#142133;
+    --tg-bot:#1a2b42;
+    --tg-user:linear-gradient(125deg,#0284c7,#7c3aed);
+    --tg-btn:rgba(56,189,248,.14);
+    --tg-btn-h:rgba(56,189,248,.28);
+    --line:rgba(255,255,255,.12);
+    --ink:#f4f7ff;
+    --muted:#9aa8c4;
+    --cyan:#22d3ee;
+    --violet:#a855f7;
+    --lime:#a3e635;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);width:100%;overflow-x:clip}
   body{
     font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-    background:
-      radial-gradient(640px 380px at 80% 0%, rgba(16,185,129,.12), transparent 65%),
-      var(--bg);
-    color:var(--ink);min-height:100vh;overflow-x:clip;
+    background:transparent;color:var(--ink);min-height:100vh;width:100%;overflow-x:clip;
   }
-  h1,h2{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
-  .mono{font-family:"JetBrains Mono",monospace}
+  .topbar,main{position:relative;z-index:2}
+  h1,h2,.syne{font-family:"Syne","Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;line-height:1}
+  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 
-  .topbar{
-    position:sticky;top:0;z-index:40;
-    background:rgba(7,10,15,.84);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);padding:12px 0;font-size:13.5px;
+  #shaderBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .bg-fallback{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(640px 440px at 84% 12%, rgba(34,211,238,.28), transparent 65%),
+      radial-gradient(620px 440px at 14% 84%, rgba(168,85,247,.32), transparent 65%),
+      #040711;
   }
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .back{color:var(--accent-bright);font-weight:700}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(4,7,17,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .back{color:var(--cyan);font-weight:800}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    background:var(--accent);color:#031c13;padding:9px 16px;border-radius:11px;
-    font-weight:800;font-size:13px;border:0;cursor:pointer;transition:transform .16s,background .16s;
+    background:var(--lime);color:#071303;padding:10px 18px;border-radius:999px;
+    font-weight:800;font-size:13px;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;
   }
-  .btn:hover{background:var(--accent-bright);transform:translateY(-1px)}
-  .btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(163,230,53,.6)}
+  .btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
 
-  .hero-bar{padding:34px 0 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-  .hero-bar h1{font-size:clamp(26px, 3.8vw, 40px);margin-bottom:6px}
+  .hero-bar{padding:36px 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .hero-bar h1{font-size:clamp(28px, 4.6vw, 54px);margin-bottom:8px}
+  .hero-bar h1 span{background:linear-gradient(95deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero-bar p{color:var(--muted);max-width:560px;font-size:15px}
-  .mode-tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:13px}
-  .m-tab{background:transparent;border:0;color:var(--muted);padding:9px 16px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer}
-  .m-tab.active{background:var(--ink);color:var(--bg)}
+  .mode-tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:999px;backdrop-filter:blur(12px)}
+  .m-tab{background:transparent;border:0;color:var(--muted);padding:9px 18px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer}
+  .m-tab.active{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#fff}
 
-  .stage{
-    display:grid;grid-template-columns:1.15fr .85fr;gap:22px;padding-bottom:56px;align-items:start;
-  }
+  .stage{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;padding-bottom:60px;align-items:start}
   @media(max-width:900px){.stage{grid-template-columns:1fr}}
 
-  /* Telegram Simulator Window */
   .tg-win{
-    background:var(--tg-bg);border:1px solid rgba(255,255,255,.12);border-radius:22px;
+    background:var(--tg-bg);border:1px solid rgba(34,211,238,.32);border-radius:26px;
     overflow:hidden;display:flex;flex-direction:column;height:600px;
-    box-shadow:0 30px 70px -28px rgba(0,0,0,.85);
+    box-shadow:0 36px 90px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(168,85,247,.18);
   }
-  .tg-header{
-    background:var(--tg-head);padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06);
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-  }
+  .tg-header{background:var(--tg-head);padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center}
   .tg-id{display:flex;align-items:center;gap:11px}
-  .tg-ava{width:38px;height:38px;border-radius:50%;background:#1e3a5f;display:grid;place-items:center;font-size:18px}
-  .tg-id b{display:block;font-size:15px;line-height:1.2}
-  .tg-id span{font-size:12px;color:#6eb6ff}
-  .reset-btn{background:rgba(255,255,255,.08);border:0;color:var(--ink);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .tg-ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;font-size:19px}
+  .tg-id b{display:block;font-size:15px}
+  .tg-id span{font-size:12px;color:var(--cyan)}
+  .reset-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer}
 
   .chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
   .msg{max-width:88%;display:flex;flex-direction:column;gap:6px}
   .msg.bot{align-self:flex-start}
   .msg.user{align-self:flex-end}
-  .bubble{padding:11px 14px;border-radius:15px;font-size:14px;line-height:1.5;white-space:pre-line}
-  .msg.bot .bubble{background:var(--tg-bot);border-bottom-left-radius:4px}
-  .msg.user .bubble{background:var(--tg-user);border-bottom-right-radius:4px}
+  .bubble{padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-line}
+  .msg.bot .bubble{background:var(--tg-bot);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:4px}
+  .msg.user .bubble{background:var(--tg-user);border-bottom-right-radius:4px;font-weight:600}
   .kb{display:grid;gap:6px}
   .kb-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-  .ikb{
-    background:var(--tg-btn);border:1px solid rgba(255,255,255,.08);color:#e6f0fa;
-    padding:9px 10px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;
-    transition:background .14s;
-  }
-  .ikb:hover{background:var(--tg-btn-h)}
-  .tg-foot{
-    background:var(--tg-head);padding:10px 16px;border-top:1px solid rgba(255,255,255,.06);
-    display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);
-  }
+  .ikb{background:var(--tg-btn);border:1px solid rgba(34,211,238,.3);color:#e0f7ff;padding:10px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
+  .ikb:hover{background:var(--tg-btn-h);transform:translateY(-1px)}
+  .tg-foot{background:var(--tg-head);padding:10px 16px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 
-  /* Live Owner Feed Panel */
   .owner-panel{
-    background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;
-    display:grid;gap:16px;
+    background:var(--panel);backdrop-filter:blur(18px);
+    border:1px solid rgba(163,230,53,.32);border-radius:26px;padding:24px;
+    display:grid;gap:16px;box-shadow:0 36px 90px -28px rgba(0,0,0,.85);
   }
   .owner-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .owner-head b{font-size:15px}
-  .pill-live{font-size:11.5px;font-weight:700;color:var(--accent-bright);background:rgba(16,185,129,.12);padding:4px 10px;border-radius:999px}
-  .feed{display:grid;gap:10px;min-height:220px;align-content:start}
-  .feed-empty{color:var(--muted);font-size:13.5px;padding:24px 14px;border:1px dashed var(--line);border-radius:14px;text-align:center}
-  .alert-card{
-    background:#13202e;border:1px solid rgba(52,211,153,.35);border-radius:14px;
-    padding:14px;font-size:13.5px;line-height:1.5;white-space:pre-line;
+  .rev-box{
+    display:flex;justify-content:space-between;align-items:center;
+    background:rgba(5,8,18,.7);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
   }
+  .rev-box span{font-size:12.5px;color:var(--muted)}
+  .rev-box b{font-size:26px;color:var(--lime)}
+  .pill-live{font-size:11px;font-weight:800;color:var(--lime);background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);padding:5px 11px;border-radius:999px}
+  .feed{display:grid;gap:10px;min-height:200px;align-content:start}
+  .feed-empty{color:var(--muted);font-size:13.5px;padding:24px 14px;border:1px dashed var(--line);border-radius:16px;text-align:center}
+  .alert-card{background:linear-gradient(145deg, rgba(163,230,53,.15), rgba(14,22,36,.95));border:1px solid rgba(163,230,53,.45);border-radius:16px;padding:15px;font-size:13.5px;line-height:1.5;white-space:pre-line}
   .real-links{display:grid;gap:9px;padding-top:12px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
+<div class="bg-fallback" aria-hidden="true"></div>
+<canvas id="shaderBg" aria-hidden="true"></canvas>
+
 <div class="topbar">
   <div class="wrap">
-    <a href="../" class="back">← Back to TapFlow portfolio</a>
+    <a href="../" class="back">← Back to TapFlow</a>
     <a class="btn" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">Order custom bot →</a>
   </div>
 </div>
@@ -132,8 +129,8 @@
 <main class="wrap">
   <div class="hero-bar">
     <div>
-      <h1>Interactive Telegram Bot Simulator</h1>
-      <p>Click inline buttons inside the simulated bot on the left and watch real-time customer orders arrive on the business owner feed on the right.</p>
+      <h1>LIVE BOT <span>SIMULATOR</span>.</h1>
+      <p>Tap inline buttons in the Telegram phone on the left — watch real-time owner orders &amp; live revenue jump on the right.</p>
     </div>
     <div class="mode-tabs" role="tablist">
       <button type="button" class="m-tab active" id="modeShop">🛍 Shop Bot</button>
@@ -152,7 +149,7 @@
       </div>
       <div class="chat" id="chat"></div>
       <div class="tg-foot">
-        <span id="footHint">Click any inline button above</span>
+        <span>Click any inline button above</span>
         <span class="mono">aiogram 3 · SQLite</span>
       </div>
     </section>
@@ -160,13 +157,17 @@
     <aside class="owner-panel">
       <div class="owner-head">
         <div>
-          <b>Business Owner Telegram</b>
-          <div style="font-size:12.5px;color:var(--muted)">Live order &amp; booking notifications</div>
+          <b>Business Owner Terminal</b>
+          <div style="font-size:12px;color:var(--muted)">Real-time Telegram order stream</div>
         </div>
         <span class="pill-live mono">● LIVE</span>
       </div>
+      <div class="rev-box">
+        <span>Simulated Session Revenue</span>
+        <b class="mono" id="revNum">$0</b>
+      </div>
       <div class="feed" id="ownerFeed">
-        <div class="feed-empty" id="feedEmpty">Complete an order or booking in the bot on the left — the owner notification will appear here instantly.</div>
+        <div class="feed-empty" id="feedEmpty">Complete an order or booking on the left — the owner alert lands here immediately.</div>
       </div>
       <div class="real-links">
         <a class="btn ghost" id="realBotLink" href="https://t.me/MaftunbekShopBot" target="_blank" rel="noopener noreferrer">Open real @MaftunbekShopBot →</a>
@@ -179,63 +180,84 @@
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
 <script>
-const chat = document.getElementById("chat");
-const ownerFeed = document.getElementById("ownerFeed");
-const feedEmpty = document.getElementById("feedEmpty");
-let mode = "shop";
-let cart = [];
-let booking = {};
+// WebGL Cyber Cyan-Violet Plasma Shader
+(() => {
+  const c = document.getElementById("shaderBg");
+  const gl = c.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+  if (!gl) return;
+  const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs = `
+    precision mediump float;
+    uniform vec2 u_res; uniform float u_time;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+vec2(2.1,5.7);a*=.5;}return v;}
+    void main(){
+      vec2 uv=gl_FragCoord.xy/u_res;
+      vec2 p=(uv-.5)*vec2(u_res.x/u_res.y,1.);
+      float t=u_time*.16;
+      vec2 q=vec2(fbm(p*1.6+t), fbm(p*1.6-t*.7+vec2(1.5,3.2)));
+      float f=fbm(p*2.0+q*2.1);
+      vec3 c0=vec3(.015,.025,.06);
+      vec3 c1=vec3(.08,.56,.78); // electric cyan
+      vec3 c2=vec3(.56,.22,.88); // neon violet
+      vec3 col=mix(c0,c1,smoothstep(.22,.72,f));
+      col=mix(col,c2,smoothstep(.42,.86,q.x)*.75);
+      gl_FragColor=vec4(col*.75,1.);
+    }
+  `;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,"u_res"),uT=gl.getUniformLocation(pr,"u_time");
+  let t=0,last=performance.now();
+  const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rs=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d*.65;c.height=innerHeight*d*.65;gl.viewport(0,0,c.width,c.height);};
+  rs();addEventListener("resize",rs);
+  (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!rm)t+=dt;gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);})(last);
+})();
 
-function pushOwnerAlert(text) {
-  if (feedEmpty) feedEmpty.style.display = "none";
-  const el = document.createElement("div");
-  el.className = "alert-card";
-  el.textContent = text;
-  ownerFeed.prepend(el);
-  if (window.gsap) gsap.from(el, { y: -14, autoAlpha: 0, duration: 0.45, ease: "power2.out" });
+const chat = document.getElementById("chat"), ownerFeed = document.getElementById("ownerFeed"), feedEmpty = document.getElementById("feedEmpty"), revNum = document.getElementById("revNum");
+let mode = "shop", cart = [], booking = {}, rev = { v: 0 };
+
+function addRevenue(amount) {
+  const target = rev.v + amount;
+  if (window.gsap) gsap.to(rev, { v: target, duration: 0.55, ease: "power2.out", onUpdate: () => { revNum.textContent = "$" + Math.round(rev.v); } });
+  else { rev.v = target; revNum.textContent = "$" + target; }
 }
-
+function pushOwnerAlert(text, amount) {
+  if (feedEmpty) feedEmpty.style.display = "none";
+  const el = document.createElement("div"); el.className = "alert-card"; el.textContent = text;
+  ownerFeed.prepend(el);
+  addRevenue(amount);
+  if (window.gsap) gsap.from(el, { y: -16, scale: 0.96, autoAlpha: 0, duration: 0.45, ease: "back.out(1.6)" });
+}
 function addMsg(sender, text, buttons = []) {
-  const wrap = document.createElement("div");
-  wrap.className = "msg " + sender;
-  const b = document.createElement("div");
-  b.className = "bubble";
-  b.textContent = text;
-  wrap.appendChild(b);
+  const wrap = document.createElement("div"); wrap.className = "msg " + sender;
+  const b = document.createElement("div"); b.className = "bubble"; b.textContent = text; wrap.appendChild(b);
   if (buttons.length) {
-    const kb = document.createElement("div");
-    kb.className = "kb";
+    const kb = document.createElement("div"); kb.className = "kb";
     buttons.forEach(row => {
-      const r = document.createElement("div");
-      r.className = "kb-row";
-      row.forEach(btn => {
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = "ikb";
-        el.textContent = btn.label;
-        el.onclick = btn.action;
-        r.appendChild(el);
-      });
+      const r = document.createElement("div"); r.className = "kb-row";
+      row.forEach(btn => { const el = document.createElement("button"); el.type = "button"; el.className = "ikb"; el.textContent = btn.label; el.onclick = btn.action; r.appendChild(el); });
       kb.appendChild(r);
     });
     wrap.appendChild(kb);
   }
-  chat.appendChild(wrap);
-  chat.scrollTop = chat.scrollHeight;
+  chat.appendChild(wrap); chat.scrollTop = chat.scrollHeight;
   if (window.gsap) gsap.from(wrap, { y: 10, autoAlpha: 0, duration: 0.28, ease: "power2.out" });
 }
-
 function startShop() {
-  chat.innerHTML = "";
-  cart = [];
-  addMsg("bot", "👋 Welcome to TapFlow Demo Store!\nChoose a category or view your cart:", [
+  chat.innerHTML = ""; cart = [];
+  addMsg("bot", "👋 Welcome to TapFlow Demo Store!\nChoose a category:", [
     [{ label: "👟 Sneakers", action: showSneakers }, { label: "🧥 Hoodies", action: showHoodies }],
     [{ label: "🛒 Cart (0)", action: showCart }]
   ]);
 }
 function showSneakers() {
   addMsg("user", "👟 Sneakers");
-  addMsg("bot", "Select a pair to add to cart:", [
+  addMsg("bot", "Select a pair to add:", [
     [{ label: "Air Runner · $89 (+)", action: () => addToCart("Air Runner", 89) }],
     [{ label: "Street Low · $74 (+)", action: () => addToCart("Street Low", 74) }],
     [{ label: "🛒 Checkout", action: showCart }]
@@ -243,7 +265,7 @@ function showSneakers() {
 }
 function showHoodies() {
   addMsg("user", "🧥 Hoodies");
-  addMsg("bot", "Select a hoodie to add to cart:", [
+  addMsg("bot", "Select a hoodie to add:", [
     [{ label: "Heavyweight Black · $55 (+)", action: () => addToCart("Heavyweight Black Hoodie", 55) }],
     [{ label: "Oversize Cream · $59 (+)", action: () => addToCart("Oversize Cream Hoodie", 59) }],
     [{ label: "🛒 Checkout", action: showCart }]
@@ -258,47 +280,37 @@ function addToCart(name, price) {
   ]);
 }
 function showCart() {
-  if (!cart.length) return addMsg("bot", "Your cart is empty. Pick an item first:", [[{ label: "👟 Sneakers", action: showSneakers }, { label: "🧥 Hoodies", action: showHoodies }]]);
+  if (!cart.length) return addMsg("bot", "Cart is empty. Pick an item:", [[{ label: "👟 Sneakers", action: showSneakers }, { label: "🧥 Hoodies", action: showHoodies }]]);
   const sum = cart.reduce((s, i) => s + i.price, 0);
-  addMsg("bot", "🧾 Cart summary:\n" + cart.map(i => `• ${i.name} — $${i.price}`).join("\n") + `\n\nTotal: $${sum}`, [
-    [{ label: "✅ Confirm & Send Order", action: confirmShopOrder }]
-  ]);
+  addMsg("bot", "🧾 Summary:\n" + cart.map(i => `• ${i.name} — $${i.price}`).join("\n") + `\n\nTotal: $${sum}`, [[{ label: "✅ Confirm & Send Order", action: confirmShopOrder }]]);
 }
 function confirmShopOrder() {
   const sum = cart.reduce((s, i) => s + i.price, 0);
   const lines = cart.map(i => `• ${i.name} — $${i.price}`).join("\n");
   addMsg("user", "✅ Confirm Order");
-  addMsg("bot", "🎉 Order confirmed! The store owner received your order in Telegram.", [
-    [{ label: "↺ New demo order", action: startShop }]
-  ]);
-  pushOwnerAlert(`🔔 New Shop Bot Order\n${lines}\n\n💰 Total: $${sum}\n👤 Demo Visitor · +998 90 123 45 67\n🕒 Just now`);
+  addMsg("bot", "🎉 Order confirmed! Owner alert delivered.", [[{ label: "↺ New order", action: startShop }]]);
+  pushOwnerAlert(`🔔 New Shop Bot Order\n${lines}\n\n💰 Total: $${sum}\n👤 Demo Visitor · +998 90 123 45 67`, sum);
 }
-
 function startBooking() {
-  chat.innerHTML = "";
-  booking = {};
-  addMsg("bot", "📅 Welcome to TapFlow Booking Bot!\nChoose a service to book:", [
-    [{ label: "✂️ Fade + Beard ($38)", action: () => pickService("Fade + Beard ($38)") }],
-    [{ label: "✨ Silk Balayage ($85)", action: () => pickService("Silk Balayage ($85)") }]
+  chat.innerHTML = ""; booking = {};
+  addMsg("bot", "📅 Welcome to TapFlow Booking Bot!\nChoose a service:", [
+    [{ label: "✂️ Fade + Beard ($38)", action: () => pickService("Fade + Beard", 38) }],
+    [{ label: "✨ Silk Balayage ($85)", action: () => pickService("Silk Balayage", 85) }]
   ]);
 }
-function pickService(srv) {
-  booking.srv = srv;
-  addMsg("user", srv);
-  addMsg("bot", "Pick an open time slot for today:", [
+function pickService(srv, price) {
+  booking = { srv, price };
+  addMsg("user", `${srv} ($${price})`);
+  addMsg("bot", "Pick an open time slot:", [
     [{ label: "🕒 14:30", action: () => pickSlot("14:30") }, { label: "🕓 16:00", action: () => pickSlot("16:00") }],
     [{ label: "🕕 18:30", action: () => pickSlot("18:30") }]
   ]);
 }
 function pickSlot(slot) {
-  booking.slot = slot;
   addMsg("user", slot);
-  addMsg("bot", `✅ Booked: ${booking.srv} at ${slot}.\nOwner notification sent!`, [
-    [{ label: "↺ Book another slot", action: startBooking }]
-  ]);
-  pushOwnerAlert(`📅 New Booking Confirmed\n• Service: ${booking.srv}\n• Slot: Today · ${slot}\n👤 Demo Visitor · @demo_client\n🕒 Just now`);
+  addMsg("bot", `✅ Booked: ${booking.srv} at ${slot}.`, [[{ label: "↺ Book another", action: startBooking }]]);
+  pushOwnerAlert(`📅 New Booking Confirmed\n• Service: ${booking.srv} ($${booking.price})\n• Slot: Today · ${slot}\n👤 Demo Visitor · @demo_client`, booking.price);
 }
-
 function setMode(m) {
   mode = m;
   document.getElementById("modeShop").classList.toggle("active", m === "shop");
@@ -311,11 +323,9 @@ function setMode(m) {
   link.textContent = m === "shop" ? "Open real @MaftunbekShopBot →" : "Open real @MaftunbekBookingBot →";
   if (m === "shop") startShop(); else startBooking();
 }
-
 document.getElementById("modeShop").onclick = () => setMode("shop");
 document.getElementById("modeBooking").onclick = () => setMode("booking");
 document.getElementById("resetBtn").onclick = () => setMode(mode);
-
 setMode("shop");
 if (window.Lenis) new Lenis({ autoRaf: true, lerp: 0.1 });
 </script>

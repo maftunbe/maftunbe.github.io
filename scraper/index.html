@@ -3,150 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Scraper → Excel BI Explorer (Live Demo) — TapFlow</title>
-<meta name="description" content="Interactive analytics dashboard for 1,000 scraped catalog items exported to formatted Excel with live category chart, filters and sorting.">
+<title>Web Scraper → Holographic Excel BI (TapFlow)</title>
+<meta name="description" content="Holographic WebGL analytics explorer for 1,000 scraped catalog items exported to two-sheet Excel with live bar charts, filters and sorting.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
-    --bg:#070a0f;
-    --panel:#0e131d;
-    --panel-2:#151c2a;
-    --line:rgba(255,255,255,.09);
-    --ink:#f3f6fb;
-    --muted:#95a3b8;
-    --accent:#10b981;
-    --accent-bright:#34d399;
-    --cyan:#38bdf8;
-    --amber:#f59e0b;
+    --bg:#04080f;
+    --panel:rgba(10,16,28,.78);
+    --panel-2:rgba(18,27,45,.86);
+    --line:rgba(56,189,248,.18);
+    --ink:#f2f7ff;
+    --muted:#95a7c2;
+    --cyan:#22d3ee;
+    --lime:#a3e635;
+    --amber:#fbbf24;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);width:100%;overflow-x:clip}
   body{
     font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-    background:
-      radial-gradient(640px 360px at 85% 0%, rgba(56,189,248,.11), transparent 65%),
-      var(--bg);
-    color:var(--ink);line-height:1.55;overflow-x:clip;
+    background:transparent;color:var(--ink);line-height:1.55;width:100%;overflow-x:clip;
   }
-  h1,h2{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+  .topbar,main{position:relative;z-index:2}
+  h1,h2,.syne{font-family:"Syne","Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;line-height:1}
   .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   a{color:inherit;text-decoration:none}
   button,input,select{font:inherit;color:inherit}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 
-  .topbar{
-    position:sticky;top:0;z-index:40;
-    background:rgba(7,10,15,.85);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);padding:12px 0;font-size:13.5px;
+  #shaderBg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .bg-fallback{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(660px 440px at 85% 10%, rgba(34,211,238,.28), transparent 65%),
+      radial-gradient(580px 440px at 15% 85%, rgba(163,230,53,.18), transparent 65%),
+      #04080f;
   }
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .back{color:var(--accent-bright);font-weight:700}
-  .actions{display:flex;gap:9px;flex-wrap:wrap}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(4,8,15,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .back{color:var(--cyan);font-weight:800}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
   .btn{
-    display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#031b12;
-    padding:8px 15px;border-radius:10px;font-weight:800;font-size:13px;border:0;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#061202;
+    padding:9px 16px;border-radius:999px;font-weight:800;font-size:12.5px;border:0;cursor:pointer;
   }
-  .btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
 
-  header.hero{padding:36px 0 24px}
-  header.hero h1{font-size:clamp(26px, 3.8vw, 42px);margin-bottom:8px}
+  header.hero{padding:38px 0 24px}
+  header.hero h1{font-size:clamp(28px, 4.8vw, 56px);margin-bottom:10px}
+  header.hero h1 span{background:linear-gradient(95deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
   header.hero p{color:var(--muted);max-width:700px;font-size:15px}
 
-  /* KPI Strip */
   .kpis{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;margin:24px 0}
   @media(max-width:760px){.kpis{grid-template-columns:repeat(2, minmax(0, 1fr))}}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .kpi b{display:block;font-size:28px;font-weight:800;color:var(--accent-bright);line-height:1.1;margin-bottom:4px}
+  .kpi{
+    background:var(--panel);backdrop-filter:blur(14px);
+    border:1px solid var(--line);border-radius:20px;padding:20px;
+  }
+  .kpi b{display:block;font-size:32px;font-weight:800;color:var(--lime);line-height:1;margin-bottom:5px}
   .kpi span{font-size:12.5px;color:var(--muted)}
 
-  /* Live Category Bar Chart */
   .chart-card{
-    background:var(--panel);border:1px solid var(--line);border-radius:18px;
-    padding:20px 22px;margin-bottom:24px;
+    background:var(--panel);backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:24px;
   }
-  .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-  .chart-head h2{font-size:17px}
-  .chart-head span{font-size:12.5px;color:var(--muted)}
-  .bars{display:grid;gap:9px}
+  .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .chart-head h2{font-size:19px}
+  .chart-head span{font-size:12px;color:var(--cyan)}
+  .bars{display:grid;gap:11px}
   .bar-row{display:grid;grid-template-columns:130px 1fr 78px;gap:12px;align-items:center;font-size:13px}
-  .bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
-  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--cyan));transform-origin:0 50%}
+  .bar-track{height:11px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));transform-origin:0 50%;box-shadow:0 0 14px rgba(34,211,238,.45)}
 
-  /* Toolbar */
   .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-  .tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px}
-  .tab{background:transparent;border:0;padding:8px 15px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
-  .tab.active{background:var(--ink);color:var(--bg)}
+  .tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:999px}
+  .tab{background:transparent;border:0;padding:8px 16px;border-radius:999px;font-weight:800;font-size:12.5px;cursor:pointer;color:var(--muted)}
+  .tab.active{background:linear-gradient(120deg,var(--cyan),var(--lime));color:#041016}
   .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .filters input,.filters select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px}
+  .filters input,.filters select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px}
 
-  /* Responsive Data Table (Modern Web Guidance compliant: region + container query + sticky header) */
   .table-wrapper{
-    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    background:var(--panel);backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:22px;
     overflow:auto;max-inline-size:100%;max-block-size:min(540px, 72vh);
     margin-bottom:54px;container-type:inline-size;
   }
-  .table-wrapper:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
+  .table-wrapper:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
   table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   thead{position:sticky;inset-block-start:0;z-index:2}
-  th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line)}
-  thead th{background:#162030;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#cbd5e1}
-  tbody tr:hover td,tbody tr:hover th{background:rgba(255,255,255,.03)}
+  th,td{padding:13px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+  thead th{background:#0f192b;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--cyan)}
+  tbody tr:hover td,tbody tr:hover th{background:rgba(34,211,238,.06)}
   tbody th{font-weight:600}
   .stars{color:var(--amber);letter-spacing:1px}
-  .pill{display:inline-block;background:rgba(56,189,248,.13);color:#7dd3fc;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:700}
+  .pill{display:inline-block;background:rgba(34,211,238,.14);color:#7dd3fc;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
 
   @container (width < 600px){
     table,thead,tbody,tr,th,td{display:block}
     thead{display:none}
-    tr{margin:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel-2)}
-    tbody th{background:#182334;font-weight:700}
+    tr{margin:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel-2)}
+    tbody th{background:#122036;font-weight:700}
     td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}
     th,td{padding:9px 12px}
   }
 </style>
 </head>
 <body>
+<div class="bg-fallback" aria-hidden="true"></div>
+<canvas id="shaderBg" aria-hidden="true"></canvas>
+
 <div class="topbar">
   <div class="wrap">
-    <a href="../" class="back">← Back to TapFlow portfolio</a>
+    <a href="../" class="back">← Back to TapFlow</a>
     <div class="actions">
-      <a class="btn ghost" href="books.xlsx" download>⬇ Download books.xlsx (1,000 rows)</a>
+      <a class="btn ghost" href="books.xlsx" download>⬇ books.xlsx (1,000 rows)</a>
       <a class="btn ghost" href="https://github.com/maftunbe/maftunbe.github.io/tree/main/scraper" target="_blank" rel="noopener noreferrer">Python Code →</a>
-      <a class="btn" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">Order custom scraper →</a>
+      <a class="btn" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">Order scraper →</a>
     </div>
   </div>
 </div>
 
 <main class="wrap">
   <header class="hero">
-    <h1>Web Scraper → Formatted Excel Report</h1>
-    <p>Interactive analytics preview from 1,000 scraped catalog items (Books to Scrape public sandbox). Filter, sort, inspect category distributions or download the full two-sheet Excel workbook above.</p>
+    <h1>SCRAPER → <span>EXCEL BI</span>.</h1>
+    <p>Holographic preview of 1,000 scraped catalog items exported to formatted two-sheet Excel. Search, filter, sort or download the live workbook above.</p>
   </header>
 
   <section class="kpis" aria-label="Scraper metrics">
-    <div class="kpi"><b class="mono" data-count="1000">1,000</b><span>Total products scraped</span></div>
-    <div class="kpi"><b class="mono" data-count="50">50</b><span>Categories aggregated</span></div>
-    <div class="kpi"><b class="mono">2</b><span>Excel sheets (Books + Summary)</span></div>
-    <div class="kpi"><b class="mono">&lt; 2 min</b><span>Automated Python run</span></div>
+    <div class="kpi"><b class="mono" id="kpiProducts">1,000</b><span>Products scraped</span></div>
+    <div class="kpi"><b class="mono" id="kpiCats">50</b><span>Categories aggregated</span></div>
+    <div class="kpi"><b class="mono">2</b><span>Formatted Excel sheets</span></div>
+    <div class="kpi"><b class="mono">&lt; 2m</b><span>Automated Python run</span></div>
   </section>
 
   <section class="chart-card" aria-label="Top categories chart">
     <div class="chart-head">
-      <h2>Top Scraped Categories by Volume</h2>
-      <span class="mono">Live distribution from Sheet 2</span>
+      <h2>Top Scraped Categories</h2>
+      <span class="mono">LIVE DISTRIBUTION · SHEET 2</span>
     </div>
     <div class="bars" id="catBars"></div>
   </section>
 
   <div class="toolbar">
     <div class="tabs" role="tablist">
-      <button type="button" class="tab active" id="tabBooks">Sheet 1: Books (Sample)</button>
-      <button type="button" class="tab" id="tabSummary">Sheet 2: Category Summary</button>
+      <button type="button" class="tab active" id="tabBooks">Sheet 1: Books</button>
+      <button type="button" class="tab" id="tabSummary">Sheet 2: Summary</button>
     </div>
     <div class="filters" id="bookFilters">
       <input id="q" type="search" placeholder="Search title or category..." aria-label="Search books">
@@ -162,9 +169,7 @@
   </div>
 
   <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tblCaption" data-lenis-prevent>
-    <table id="tbl">
-      <caption id="tblCaption">Scraped product catalog and category summary</caption>
-    </table>
+    <table id="tbl"><caption id="tblCaption">Scraped product catalog</caption></table>
   </div>
 </main>
 
@@ -172,24 +177,57 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
 <script>
-const DATA = {"books": [{"title": "A Light in the Attic", "cat": "Poetry", "price": 51.77, "rating": 3, "stock": 22}, {"title": "Tipping the Velvet", "cat": "Historical Fiction", "price": 53.74, "rating": 1, "stock": 20}, {"title": "Soumission", "cat": "Fiction", "price": 50.1, "rating": 1, "stock": 20}, {"title": "Sharp Objects", "cat": "Mystery", "price": 47.82, "rating": 4, "stock": 20}, {"title": "Sapiens: A Brief History of Humankind", "cat": "History", "price": 54.23, "rating": 5, "stock": 20}, {"title": "The Requiem Red", "cat": "Young Adult", "price": 22.65, "rating": 1, "stock": 19}, {"title": "The Dirty Little Secrets of Getting Your Dream Job", "cat": "Business", "price": 33.34, "rating": 4, "stock": 19}, {"title": "The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull", "cat": "Default", "price": 17.93, "rating": 3, "stock": 19}, {"title": "The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics", "cat": "Default", "price": 22.6, "rating": 4, "stock": 19}, {"title": "The Black Maria", "cat": "Poetry", "price": 52.15, "rating": 1, "stock": 19}, {"title": "Starving Hearts (Triangular Trade Trilogy, #1)", "cat": "Default", "price": 13.99, "rating": 2, "stock": 19}, {"title": "Shakespeare's Sonnets", "cat": "Poetry", "price": 20.66, "rating": 4, "stock": 19}, {"title": "Set Me Free", "cat": "Young Adult", "price": 17.46, "rating": 5, "stock": 19}, {"title": "Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)", "cat": "Sequential Art", "price": 52.29, "rating": 5, "stock": 19}, {"title": "Rip it Up and Start Again", "cat": "Music", "price": 35.02, "rating": 5, "stock": 19}, {"title": "Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991", "cat": "Music", "price": 57.25, "rating": 3, "stock": 19}, {"title": "Olio", "cat": "Poetry", "price": 23.88, "rating": 1, "stock": 19}, {"title": "Mesaerion: The Best Science Fiction Stories 1800-1849", "cat": "Science Fiction", "price": 37.59, "rating": 1, "stock": 19}, {"title": "Libertarianism for Beginners", "cat": "Politics", "price": 51.33, "rating": 2, "stock": 19}, {"title": "It's Only the Himalayas", "cat": "Travel", "price": 45.17, "rating": 2, "stock": 19}, {"title": "In Her Wake", "cat": "Thriller", "price": 12.84, "rating": 1, "stock": 19}, {"title": "How Music Works", "cat": "Music", "price": 37.32, "rating": 2, "stock": 19}, {"title": "Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments, and More", "cat": "Food and Drink", "price": 30.52, "rating": 3, "stock": 19}, {"title": "Chase Me (Paris Nights #2)", "cat": "Romance", "price": 25.27, "rating": 5, "stock": 19}, {"title": "Black Dust", "cat": "Romance", "price": 34.53, "rating": 5, "stock": 19}, {"title": "Birdsong: A Story in Pictures", "cat": "Childrens", "price": 54.64, "rating": 3, "stock": 19}, {"title": "America's Cradle of Quarterbacks", "cat": "Default", "price": 22.5, "rating": 3, "stock": 19}, {"title": "Aladdin and His Wonderful Lamp", "cat": "Default", "price": 53.13, "rating": 3, "stock": 19}, {"title": "Worlds Elsewhere: Journeys Around Shakespeare's Globe", "cat": "Nonfiction", "price": 40.3, "rating": 5, "stock": 18}, {"title": "Wall and Piece", "cat": "Art", "price": 44.18, "rating": 4, "stock": 18}, {"title": "The Four Agreements: A Practical Guide to Personal Freedom", "cat": "Spirituality", "price": 17.66, "rating": 5, "stock": 18}, {"title": "The Five Love Languages", "cat": "Nonfiction", "price": 31.05, "rating": 3, "stock": 18}, {"title": "The Elephant Tree", "cat": "Thriller", "price": 23.82, "rating": 5, "stock": 18}, {"title": "The Bear and the Piano", "cat": "Childrens", "price": 36.89, "rating": 1, "stock": 18}, {"title": "Sophie's World", "cat": "Philosophy", "price": 15.94, "rating": 5, "stock": 18}], "summary": [{"cat": "Default", "items": 152, "avg_price": 34.39, "avg_rating": 2.84, "stock": 1345}, {"cat": "Nonfiction", "items": 110, "avg_price": 34.26, "avg_rating": 2.88, "stock": 975}, {"cat": "Sequential Art", "items": 75, "avg_price": 34.57, "avg_rating": 2.97, "stock": 686}, {"cat": "Add a comment", "items": 67, "avg_price": 35.8, "avg_rating": 2.76, "stock": 516}, {"cat": "Fiction", "items": 65, "avg_price": 36.07, "avg_rating": 3.18, "stock": 588}, {"cat": "Young Adult", "items": 54, "avg_price": 35.45, "avg_rating": 3.3, "stock": 464}, {"cat": "Fantasy", "items": 48, "avg_price": 39.59, "avg_rating": 3.08, "stock": 372}, {"cat": "Romance", "items": 35, "avg_price": 33.93, "avg_rating": 2.63, "stock": 269}, {"cat": "Mystery", "items": 32, "avg_price": 31.72, "avg_rating": 2.94, "stock": 290}, {"cat": "Food and Drink", "items": 30, "avg_price": 31.41, "avg_rating": 2.9, "stock": 319}, {"cat": "Childrens", "items": 29, "avg_price": 32.64, "avg_rating": 2.62, "stock": 229}, {"cat": "Historical Fiction", "items": 26, "avg_price": 33.64, "avg_rating": 3.23, "stock": 194}, {"cat": "Poetry", "items": 19, "avg_price": 35.97, "avg_rating": 3.53, "stock": 235}, {"cat": "Classics", "items": 19, "avg_price": 36.55, "avg_rating": 2.47, "stock": 55}, {"cat": "History", "items": 18, "avg_price": 37.29, "avg_rating": 2.94, "stock": 181}]};
+// WebGL Deep-Space Cyan/Lime Data-Wave Shader
+(() => {
+  const c = document.getElementById("shaderBg");
+  const gl = c.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+  if (!gl) return;
+  const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs = `
+    precision mediump float;
+    uniform vec2 u_res; uniform float u_time;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+vec2(1.4,4.8);a*=.5;}return v;}
+    void main(){
+      vec2 uv=gl_FragCoord.xy/u_res;
+      vec2 p=(uv-.5)*vec2(u_res.x/u_res.y,1.);
+      float t=u_time*.14;
+      vec2 q=vec2(fbm(p*1.6+t), fbm(p*1.6-t*.6+vec2(2.8,1.2)));
+      float f=fbm(p*2.0+q*2.0);
+      vec3 c0=vec3(.015,.03,.06);
+      vec3 c1=vec3(.05,.48,.68); // cyber cyan
+      vec3 c2=vec3(.38,.78,.22); // neon lime
+      vec3 col=mix(c0,c1,smoothstep(.24,.74,f));
+      col+=c2*pow(smoothstep(.55,.94,f*q.x),2.0)*.62;
+      gl_FragColor=vec4(col*.72,1.);
+    }
+  `;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,"u_res"),uT=gl.getUniformLocation(pr,"u_time");
+  let t=0,last=performance.now();
+  const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rs=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d*.65;c.height=innerHeight*d*.65;gl.viewport(0,0,c.width,c.height);};
+  rs();addEventListener("resize",rs);
+  (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!rm)t+=dt;gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);})(last);
+})();
+
+const DATA = {"books": [{"title": "A Light in the Attic", "cat": "Poetry", "price": 51.77, "rating": 3, "stock": 22}, {"title": "Tipping the Velvet", "cat": "Historical Fiction", "price": 53.74, "rating": 1, "stock": 20}, {"title": "Soumission", "cat": "Fiction", "price": 50.1, "rating": 1, "stock": 20}, {"title": "Sharp Objects", "cat": "Mystery", "price": 47.82, "rating": 4, "stock": 20}, {"title": "Sapiens: A Brief History of Humankind", "cat": "History", "price": 54.23, "rating": 5, "stock": 20}, {"title": "The Requiem Red", "cat": "Young Adult", "price": 22.65, "rating": 1, "stock": 19}, {"title": "The Dirty Little Secrets of Getting Your Dream Job", "cat": "Business", "price": 33.34, "rating": 4, "stock": 19}, {"title": "The Coming Woman: Victoria Woodhull", "cat": "Default", "price": 17.93, "rating": 3, "stock": 19}, {"title": "The Boys in the Boat", "cat": "Default", "price": 22.6, "rating": 4, "stock": 19}, {"title": "The Black Maria", "cat": "Poetry", "price": 52.15, "rating": 1, "stock": 19}, {"title": "Starving Hearts (Triangular Trade #1)", "cat": "Default", "price": 13.99, "rating": 2, "stock": 19}, {"title": "Shakespeare's Sonnets", "cat": "Poetry", "price": 20.66, "rating": 4, "stock": 19}, {"title": "Set Me Free", "cat": "Young Adult", "price": 17.46, "rating": 5, "stock": 19}, {"title": "Scott Pilgrim's Precious Little Life", "cat": "Sequential Art", "price": 52.29, "rating": 5, "stock": 19}, {"title": "Rip it Up and Start Again", "cat": "Music", "price": 35.02, "rating": 5, "stock": 19}, {"title": "Our Band Could Be Your Life", "cat": "Music", "price": 57.25, "rating": 3, "stock": 19}, {"title": "Olio", "cat": "Poetry", "price": 23.88, "rating": 1, "stock": 19}, {"title": "Mesaerion: Best Science Fiction 1800-1849", "cat": "Science Fiction", "price": 37.59, "rating": 1, "stock": 19}, {"title": "Libertarianism for Beginners", "cat": "Politics", "price": 51.33, "rating": 2, "stock": 19}, {"title": "It's Only the Himalayas", "cat": "Travel", "price": 45.17, "rating": 2, "stock": 19}, {"title": "In Her Wake", "cat": "Thriller", "price": 12.84, "rating": 1, "stock": 19}, {"title": "How Music Works", "cat": "Music", "price": 37.32, "rating": 2, "stock": 19}, {"title": "Foolproof Preserving", "cat": "Food and Drink", "price": 30.52, "rating": 3, "stock": 19}, {"title": "Chase Me (Paris Nights #2)", "cat": "Romance", "price": 25.27, "rating": 5, "stock": 19}, {"title": "Black Dust", "cat": "Romance", "price": 34.53, "rating": 5, "stock": 19}, {"title": "Birdsong: A Story in Pictures", "cat": "Childrens", "price": 54.64, "rating": 3, "stock": 19}, {"title": "Worlds Elsewhere: Shakespeare's Globe", "cat": "Nonfiction", "price": 40.3, "rating": 5, "stock": 18}, {"title": "Wall and Piece", "cat": "Art", "price": 44.18, "rating": 4, "stock": 18}, {"title": "The Four Agreements", "cat": "Spirituality", "price": 17.66, "rating": 5, "stock": 18}, {"title": "Sophie's World", "cat": "Philosophy", "price": 15.94, "rating": 5, "stock": 18}], "summary": [{"cat": "Default", "items": 152, "avg_price": 34.39, "avg_rating": 2.84, "stock": 1345}, {"cat": "Nonfiction", "items": 110, "avg_price": 34.26, "avg_rating": 2.88, "stock": 975}, {"cat": "Sequential Art", "items": 75, "avg_price": 34.57, "avg_rating": 2.97, "stock": 686}, {"cat": "Add a comment", "items": 67, "avg_price": 35.8, "avg_rating": 2.76, "stock": 516}, {"cat": "Fiction", "items": 65, "avg_price": 36.07, "avg_rating": 3.18, "stock": 588}, {"cat": "Young Adult", "items": 54, "avg_price": 35.45, "avg_rating": 3.3, "stock": 464}, {"cat": "Fantasy", "items": 48, "avg_price": 39.59, "avg_rating": 3.08, "stock": 372}, {"cat": "Romance", "items": 35, "avg_price": 33.93, "avg_rating": 2.63, "stock": 269}, {"cat": "Mystery", "items": 32, "avg_price": 31.72, "avg_rating": 2.94, "stock": 290}, {"cat": "Food and Drink", "items": 30, "avg_price": 31.41, "avg_rating": 2.9, "stock": 319}]};
 
 let mode = "books";
 const catSel = document.getElementById("catSel");
-[...new Set(DATA.books.map(b => b.cat))].sort().forEach(c => {
-  const o = document.createElement("option");
-  o.value = c; o.textContent = c;
-  catSel.appendChild(o);
-});
+[...new Set(DATA.books.map(b => b.cat))].sort().forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catSel.appendChild(o); });
 
-// Top 6 categories chart
 const top6 = DATA.summary.slice(0, 6);
 const maxItems = Math.max(...top6.map(x => x.items));
 document.getElementById("catBars").innerHTML = top6.map(r => `
   <div class="bar-row">
     <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.cat}</span>
     <div class="bar-track"><div class="bar-fill" style="width:${(r.items / maxItems * 100).toFixed(1)}%"></div></div>
-    <span class="mono" style="text-align:right">${r.items} items</span>
+    <span class="mono" style="text-align:right">${r.items}</span>
   </div>`).join("");
 
 function render() {
@@ -199,37 +237,19 @@ function render() {
       DATA.summary.map(r => `<tr><th><span class="pill">${r.cat}</span></th><td class="mono" data-label="Items">${r.items}</td><td class="mono" data-label="Avg Price">£${r.avg_price.toFixed(2)}</td><td class="mono" data-label="Avg Rating">${r.avg_rating.toFixed(2)} ★</td><td class="mono" data-label="Total Stock">${r.stock}</td></tr>`).join("") + `</tbody>`;
     return;
   }
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const cat = catSel.value;
-  const sort = document.getElementById("sortSel").value;
+  const q = document.getElementById("q").value.trim().toLowerCase(), cat = catSel.value, sort = document.getElementById("sortSel").value;
   let rows = DATA.books.filter(b => (!cat || b.cat === cat) && (!q || b.title.toLowerCase().includes(q) || b.cat.toLowerCase().includes(q)));
   if (sort === "price_asc") rows.sort((a, b) => a.price - b.price);
   if (sort === "price_desc") rows.sort((a, b) => b.price - a.price);
   if (sort === "rating_desc") rows.sort((a, b) => b.rating - a.rating);
   if (sort === "stock_desc") rows.sort((a, b) => b.stock - a.stock);
-
   tbl.innerHTML = `<caption id="tblCaption">Books sample sheet</caption><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Rating</th><th>In Stock</th></tr></thead><tbody>` +
     (rows.length ? rows.map(b => `<tr><th>${b.title}</th><td data-label="Category"><span class="pill">${b.cat}</span></td><td class="mono" data-label="Price">£${b.price.toFixed(2)}</td><td class="stars" data-label="Rating">${"★".repeat(b.rating)}${"☆".repeat(5 - b.rating)}</td><td class="mono" data-label="In Stock">${b.stock}</td></tr>`).join("")
       : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:28px">No matching books in sample.</td></tr>`) + `</tbody>`;
 }
-
-document.getElementById("tabBooks").onclick = () => {
-  mode = "books";
-  document.getElementById("tabBooks").classList.add("active");
-  document.getElementById("tabSummary").classList.remove("active");
-  document.getElementById("bookFilters").style.display = "flex";
-  render();
-};
-document.getElementById("tabSummary").onclick = () => {
-  mode = "summary";
-  document.getElementById("tabSummary").classList.add("active");
-  document.getElementById("tabBooks").classList.remove("active");
-  document.getElementById("bookFilters").style.display = "none";
-  render();
-};
-document.getElementById("q").oninput = render;
-catSel.onchange = render;
-document.getElementById("sortSel").onchange = render;
+document.getElementById("tabBooks").onclick = () => { mode = "books"; document.getElementById("tabBooks").classList.add("active"); document.getElementById("tabSummary").classList.remove("active"); document.getElementById("bookFilters").style.display = "flex"; render(); };
+document.getElementById("tabSummary").onclick = () => { mode = "summary"; document.getElementById("tabSummary").classList.add("active"); document.getElementById("tabBooks").classList.remove("active"); document.getElementById("bookFilters").style.display = "none"; render(); };
+document.getElementById("q").oninput = render; catSel.onchange = render; document.getElementById("sortSel").onchange = render;
 render();
 
 if (window.Lenis && window.gsap && window.ScrollTrigger) {
@@ -238,8 +258,10 @@ if (window.Lenis && window.gsap && window.ScrollTrigger) {
   lenis.on("scroll", ScrollTrigger.update);
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".kpi", { y: 18, autoAlpha: 0, duration: 0.6, ease: "power2.out", stagger: 0.08 });
-    gsap.from(".bar-fill", { scaleX: 0, duration: 0.85, ease: "power3.out", stagger: 0.08, delay: 0.15 });
+    const c1 = { v: 0 }, c2 = { v: 0 };
+    gsap.to(c1, { v: 1000, duration: 1.1, ease: "power2.out", onUpdate: () => { document.getElementById("kpiProducts").textContent = Math.round(c1.v).toLocaleString(); } });
+    gsap.to(c2, { v: 50, duration: 0.9, ease: "power2.out", onUpdate: () => { document.getElementById("kpiCats").textContent = Math.round(c2.v); } });
+    gsap.from(".bar-fill", { scaleX: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.12 });
   });
 }
 </script>
