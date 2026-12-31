@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
-    --bg:#04080f;
-    --panel:rgba(10,16,28,.78);
-    --panel-2:rgba(18,27,45,.86);
-    --line:rgba(56,189,248,.18);
-    --ink:#f2f7ff;
-    --muted:#95a7c2;
-    --cyan:#22d3ee;
-    --lime:#a3e635;
+    --bg:#090b10;
+    --panel:rgba(16,20,29,.82);
+    --panel-2:rgba(24,30,43,.90);
+    --line:rgba(249,115,22,.22);
+    --ink:#f8fafc;
+    --muted:#9aa6ba;
+    --cyan:#f97316;
+    --lime:#14b8a6;
     --amber:#fbbf24;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -39,24 +39,24 @@
   .bg-fallback{
     position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:
-      radial-gradient(660px 440px at 85% 10%, rgba(34,211,238,.28), transparent 65%),
-      radial-gradient(580px 440px at 15% 85%, rgba(163,230,53,.18), transparent 65%),
-      #04080f;
+      radial-gradient(660px 440px at 85% 10%, rgba(249,115,22,.24), transparent 65%),
+      radial-gradient(580px 440px at 15% 85%, rgba(20,184,166,.20), transparent 65%),
+      #090b10;
   }
 
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(4,8,15,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(9,11,16,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
   .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .back{color:var(--cyan);font-weight:800}
   .actions{display:flex;gap:8px;flex-wrap:wrap}
   .btn{
-    display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#061202;
+    display:inline-flex;align-items:center;gap:6px;background:var(--cyan);color:#ffffff;
     padding:9px 16px;border-radius:999px;font-weight:800;font-size:12.5px;border:0;cursor:pointer;
   }
-  .btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
 
   header.hero{padding:38px 0 24px}
   header.hero h1{font-size:clamp(28px, 4.8vw, 56px);margin-bottom:10px}
-  header.hero h1 span{background:linear-gradient(95deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header.hero h1 span{background:linear-gradient(95deg,#f97316,#fb923c,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
   header.hero p{color:var(--muted);max-width:700px;font-size:15px}
 
   .kpis{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;margin:24px 0}
@@ -65,7 +65,7 @@
     background:var(--panel);backdrop-filter:blur(14px);
     border:1px solid var(--line);border-radius:20px;padding:20px;
   }
-  .kpi b{display:block;font-size:32px;font-weight:800;color:var(--lime);line-height:1;margin-bottom:5px}
+  .kpi b{display:block;font-size:32px;font-weight:800;color:#fb923c;line-height:1;margin-bottom:5px}
   .kpi span{font-size:12.5px;color:var(--muted)}
 
   .chart-card{
@@ -74,18 +74,18 @@
   }
   .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
   .chart-head h2{font-size:19px}
-  .chart-head span{font-size:12px;color:var(--cyan)}
+  .chart-head span{font-size:12px;color:var(--lime)}
   .bars{display:grid;gap:11px}
   .bar-row{display:grid;grid-template-columns:130px 1fr 78px;gap:12px;align-items:center;font-size:13px}
   .bar-track{height:11px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--lime));transform-origin:0 50%;box-shadow:0 0 14px rgba(34,211,238,.45)}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#f97316,#14b8a6);transform-origin:0 50%;box-shadow:0 0 14px rgba(249,115,22,.45)}
 
   .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   .tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:999px}
   .tab{background:transparent;border:0;padding:8px 16px;border-radius:999px;font-weight:800;font-size:12.5px;cursor:pointer;color:var(--muted)}
-  .tab.active{background:linear-gradient(120deg,var(--cyan),var(--lime));color:#041016}
+  .tab.active{background:linear-gradient(120deg,#f97316,#14b8a6);color:#ffffff}
   .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .filters input,.filters select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px}
+  .filters input,.filters select{background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 13px;font-size:13px}
 
   .table-wrapper{
     background:var(--panel);backdrop-filter:blur(16px);
@@ -93,22 +93,22 @@
     overflow:auto;max-inline-size:100%;max-block-size:min(540px, 72vh);
     margin-bottom:54px;container-type:inline-size;
   }
-  .table-wrapper:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+  .table-wrapper:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
   caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   thead{position:sticky;inset-block-start:0;z-index:2}
   th,td{padding:13px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
-  thead th{background:#0f192b;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--cyan)}
-  tbody tr:hover td,tbody tr:hover th{background:rgba(34,211,238,.06)}
+  thead th{background:#121722;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#fb923c}
+  tbody tr:hover td,tbody tr:hover th{background:rgba(249,115,22,.07)}
   tbody th{font-weight:600}
   .stars{color:var(--amber);letter-spacing:1px}
-  .pill{display:inline-block;background:rgba(34,211,238,.14);color:#7dd3fc;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+  .pill{display:inline-block;background:rgba(20,184,166,.16);color:#5eead4;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
 
   @container (width < 600px){
     table,thead,tbody,tr,th,td{display:block}
     thead{display:none}
     tr{margin:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel-2)}
-    tbody th{background:#122036;font-weight:700}
+    tbody th{background:#171d2b;font-weight:700}
     td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}
     th,td{padding:9px 12px}
   }
@@ -195,12 +195,12 @@
       float t=u_time*.14;
       vec2 q=vec2(fbm(p*1.6+t), fbm(p*1.6-t*.6+vec2(2.8,1.2)));
       float f=fbm(p*2.0+q*2.0);
-      vec3 c0=vec3(.015,.03,.06);
-      vec3 c1=vec3(.05,.48,.68); // cyber cyan
-      vec3 c2=vec3(.38,.78,.22); // neon lime
-      vec3 col=mix(c0,c1,smoothstep(.24,.74,f));
-      col+=c2*pow(smoothstep(.55,.94,f*q.x),2.0)*.62;
-      gl_FragColor=vec4(col*.72,1.);
+      vec3 c0=vec3(.035,.043,.063); // carbon slate
+      vec3 c1=vec3(.62,.22,.08);    // burnt coral-orange
+      vec3 c2=vec3(.06,.56,.52);    // crisp teal
+      vec3 col=mix(c0,c1,smoothstep(.26,.76,f)*.72);
+      col+=c2*pow(smoothstep(.54,.92,f*q.x),2.0)*.68;
+      gl_FragColor=vec4(col*.78,1.);
     }
   `;
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};

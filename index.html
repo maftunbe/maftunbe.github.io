@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TapFlow — Next-Gen Websites, Telegram Bots &amp; Mini Apps</title>
 <meta name="description" content="Cinematic animated websites, Telegram bots, Mini Apps and data automation. Experience 7 live interactive demos and launch in 2–7 days.">
-<meta name="theme-color" content="#05050a">
+<meta name="theme-color" content="#060a18">
 <link rel="canonical" href="https://maftunbe.github.io/">
 <link rel="icon" type="image/png" href="img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,18 +14,18 @@
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
-    --bg:#05050a;
-    --surface:rgba(13,14,26,.72);
-    --surface-solid:#0d0e1a;
-    --surface-2:rgba(24,26,46,.78);
-    --line:rgba(255,255,255,.1);
-    --line-hi:rgba(163,230,53,.45);
-    --ink:#f7f8fc;
-    --muted:#a1a7c4;
-    --violet:#7c3aed;
-    --cyan:#06b6d4;
-    --lime:#a3e635;
-    --lime-ink:#071303;
+    --bg:#060a18;
+    --surface:rgba(12,18,38,.74);
+    --surface-solid:#0c1226;
+    --surface-2:rgba(20,30,62,.8);
+    --line:rgba(191,219,254,.14);
+    --line-hi:rgba(255,77,109,.55);
+    --ink:#f8fafc;
+    --muted:#a6b5d4;
+    --violet:#2563eb;
+    --cyan:#38bdf8;
+    --lime:#ff4d6d;
+    --lime-ink:#ffffff;
     --r-outer:28px;
     --r-inner:20px;
   }
@@ -62,10 +62,10 @@
   .bg-fallback{
     position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:
-      radial-gradient(720px 520px at 80% 18%, rgba(124,58,237,.44), transparent 65%),
-      radial-gradient(660px 500px at 18% 78%, rgba(6,182,212,.34), transparent 65%),
-      radial-gradient(500px 360px at 52% 48%, rgba(163,230,53,.14), transparent 70%),
-      #05050a;
+      radial-gradient(760px 520px at 82% 16%, rgba(37,99,235,.48), transparent 65%),
+      radial-gradient(660px 500px at 18% 78%, rgba(255,77,109,.30), transparent 65%),
+      radial-gradient(500px 360px at 52% 48%, rgba(56,189,248,.18), transparent 70%),
+      #060a18;
   }
   .grain{
     position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
@@ -116,7 +116,7 @@
     border:0;cursor:pointer;white-space:nowrap;
     transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,background .18s;
   }
-  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 18px 44px -10px rgba(163,230,53,.65);background:#bef264}
+  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 18px 44px -10px rgba(255,77,109,.65);background:#ff6b86}
   .btn.sm{padding:10px 18px;font-size:13px}
   .btn.glass{
     background:rgba(255,255,255,.07);color:var(--ink);
@@ -137,9 +137,9 @@
   .status-chip{
     display:inline-flex;align-items:center;gap:9px;
     padding:7px 14px;border-radius:999px;
-    background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.35);color:var(--lime);
+    background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.4);color:#7dd3fc;
   }
-  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8}
   .hero-h1{
     font-size:clamp(32px, 5.6vw, 84px);
     font-weight:800;line-height:1.02;letter-spacing:-.04em;
@@ -896,10 +896,10 @@ motionBtn.addEventListener("click", () => {
       vec2 m=(u_mouse-.5)*.45;
       vec2 q=vec2(fbm(p*1.6+t+m), fbm(p*1.6-t*.8+vec2(2.1,1.4)+u_scroll*.8));
       float f=fbm(p*2.1+q*2.2+vec2(t*.5, -t*.4));
-      vec3 c0=vec3(.02,.02,.04);
-      vec3 c1=vec3(.48,.22,.92); // electric violet
-      vec3 c2=vec3(.02,.71,.83); // hyper cyan
-      vec3 c3=vec3(.64,.90,.21); // acid lime
+      vec3 c0=vec3(.02,.04,.10);
+      vec3 c1=vec3(.14,.38,.92); // royal cobalt blue
+      vec3 c2=vec3(.22,.74,.97); // ice cyan
+      vec3 c3=vec3(1.0,.30,.43); // electric coral
       vec3 col=mix(c0,c1,smoothstep(.16,.68,f));
       col=mix(col,c2,smoothstep(.30,.82,q.x));
       col+=c3*pow(smoothstep(.58,.94,f*q.y),2.0)*.68;
