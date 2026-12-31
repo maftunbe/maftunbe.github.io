@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TapFlow Studio — Tactile Digital Systems · Bots, Mini Apps &amp; Web</title>
-<meta name="description" content="TapFlow Studio engineers tactile digital systems: Telegram Mini Apps, 24/7 Booking Engines, Interactive Bots, and Automated Data Pipelines delivered in 2–7 days.">
-<meta property="og:title" content="TapFlow Studio — Tactile Digital Systems">
-<meta property="og:description" content="Telegram Mini Apps · Booking Engines · Data Pipelines · 6 Live Interactive Demos.">
+<title>TapFlow 3D — Systems Built in Depth · Tactile WebGL Studio</title>
+<meta name="description" content="TapFlow Studio engineers interactive 3D WebGL experiences, Telegram Mini Apps, 24/7 Booking Engines, and Automated Data Pipelines delivered in 2–7 days.">
+<meta property="og:title" content="TapFlow 3D — Systems Built in Depth">
+<meta property="og:description" content="Scroll-driven 3D Exploded Device architecture · 6 Live Interactive Demos · Telegram Bots & Mini Apps.">
 <meta property="og:image" content="https://maftunbe.github.io/img/coffee-bento-hero.jpg">
 <link rel="icon" type="image/png" href="img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,625 +15,349 @@
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   :root{
-    --void:#0b0c0f;
-    --chassis:#13151a;
-    --chassis-hi:#181b22;
-    --well:#0f1116;
-    --slot:#1d2028;
-    --border:rgba(255,255,255,.085);
-    --border-hi:rgba(255,255,255,.16);
-    --ink:#f4f5f3;
-    --muted:#8a909b;
-    --dim:#59606d;
+    --void:#07080b;
+    --chassis:#12141a;
+    --well:#0d0f14;
+    --slot:#1b1e27;
+    --border:rgba(255,255,255,.09);
+    --border-hi:rgba(255,255,255,.18);
+    --ink:#f5f6f4;
+    --muted:#8b929e;
+    --dim:#565d6a;
     --orange:#ff4d00;
-    --orange-hi:#ff6320;
-    --orange-glow:rgba(255,77,0,.38);
+    --orange-hi:#ff6a26;
+    --orange-glow:rgba(255,77,0,.42);
+    --cyan:#38bdf8;
     --led:#22c55e;
     --r-panel:18px;
-    --r-inner:12px;
-    --r-btn:10px;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{background:var(--void);width:100%;overflow-x:clip;scroll-behavior:auto}
+  html{background:var(--void);width:100%;overflow-x:clip}
   body{
     font-family:"Inter",system-ui,-apple-system,sans-serif;
-    background:
-      radial-gradient(900px 520px at 50% -120px, rgba(255,77,0,.07), transparent 65%),
-      var(--void);
-    color:var(--ink);line-height:1.5;min-height:100vh;width:100%;overflow-x:clip;
+    background:var(--void);color:var(--ink);line-height:1.5;min-height:100vh;width:100%;overflow-x:clip;
     -webkit-font-smoothing:antialiased;
   }
-  .disp{font-family:"Barlow Condensed","Inter",sans-serif;letter-spacing:.01em;text-transform:uppercase;line-height:.94}
+  .disp{font-family:"Barlow Condensed","Inter",sans-serif;letter-spacing:.015em;text-transform:uppercase;line-height:.92}
   .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   a{color:inherit;text-decoration:none}
-  button,select{font:inherit;color:inherit}
+  button{font:inherit;color:inherit}
 
-  .shell{max-width:1360px;margin:0 auto;padding:16px 18px 64px;display:grid;gap:14px}
-
-  /* Hardware Panel Base */
-  .hw-panel{
-    position:relative;
-    background:linear-gradient(180deg, #16181e 0%, #121419 100%);
-    border:1px solid var(--border);
-    border-radius:var(--r-panel);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 18px 42px -24px rgba(0,0,0,.85);
-    overflow:hidden;
-  }
-
-  /* Precision Ruler Ticks */
-  .ticks-top{
-    position:absolute;top:14px;right:18px;width:96px;height:8px;pointer-events:none;opacity:.34;
-    background:repeating-linear-gradient(90deg, rgba(255,255,255,.7) 0 1px, transparent 1px 6px);
-  }
-  .ticks-right{
-    position:absolute;top:44px;right:12px;width:8px;height:110px;pointer-events:none;opacity:.28;
-    background:repeating-linear-gradient(180deg, rgba(255,255,255,.7) 0 1px, transparent 1px 6px);
-  }
-
-  /* Top Hardware Command Bar */
+  /* Floating Top Command Pill */
+  .nav-wrap{position:fixed;top:14px;left:0;right:0;z-index:90;padding:0 18px;pointer-events:none}
   .cmd-bar{
+    max-width:1340px;margin:0 auto;pointer-events:auto;
     display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    padding:10px 14px;position:sticky;top:10px;z-index:80;
-    background:rgba(19,21,26,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    padding:9px 14px;border-radius:14px;
+    background:rgba(15,17,22,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--border);box-shadow:0 16px 40px -18px rgba(0,0,0,.9);
   }
-  .brand-grp{display:flex;align-items:center;gap:12px}
-  .brand-link{display:inline-flex;align-items:center;gap:10px}
-  .brand-mark{width:30px;height:30px;display:grid;place-items:center;color:var(--ink)}
-  .brand-txt{display:flex;flex-direction:column;line-height:1.05}
-  .brand-txt b{font-family:"Barlow Condensed",sans-serif;font-size:18px;letter-spacing:.06em}
-  .brand-txt span{font-size:10px;letter-spacing:.14em;color:var(--muted)}
-  .sys-pill{
-    display:inline-flex;align-items:center;gap:7px;
-    background:var(--well);border:1px solid var(--border);border-radius:8px;
-    padding:5px 10px;font-size:10.5px;letter-spacing:.08em;color:var(--muted);
+  .brand{display:inline-flex;align-items:center;gap:10px}
+  .brand b{font-family:"Barlow Condensed",sans-serif;font-size:21px;letter-spacing:.08em}
+  .nav-links{display:inline-flex;align-items:center;gap:20px;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .cmd-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .webgl-pill{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;
+    background:rgba(255,77,0,.11);border:1px solid rgba(255,77,0,.35);
+    font-size:10px;font-weight:700;letter-spacing:.09em;color:#ffb08c;
   }
-  .led{width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);flex-shrink:0}
-  .led.pulse{animation:ledPulse 2.2s ease-in-out infinite}
-  .led.off{background:#3a3f4b;box-shadow:none;animation:none}
-  @keyframes ledPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
-
-  .seg-nav{
-    display:inline-flex;align-items:center;gap:2px;
-    background:var(--well);border:1px solid var(--border);border-radius:10px;padding:3px;
-  }
-  .seg-nav a{
-    padding:6px 13px;border-radius:7px;font-size:11px;font-weight:600;letter-spacing:.08em;
-    color:var(--muted);transition:all .16s;
-  }
-  .seg-nav a:hover,.seg-nav a.active{background:var(--slot);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-
-  .cmd-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .latency-lbl{font-size:10.5px;letter-spacing:.08em;color:var(--dim)}
-  .lang-rack{
-    display:inline-flex;gap:2px;background:var(--well);border:1px solid var(--border);
-    border-radius:8px;padding:2px;
-  }
-  .lang-rack button{
-    background:transparent;border:0;color:var(--muted);padding:4px 7px;border-radius:6px;
-    font-size:10px;font-weight:700;cursor:pointer;transition:all .14s;
-  }
+  .webgl-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+  .lang-rack{display:inline-flex;gap:2px;background:var(--well);border:1px solid var(--border);border-radius:8px;padding:2px}
+  .lang-rack button{background:transparent;border:0;color:var(--muted);padding:4px 7px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer}
   .lang-rack button.active{background:var(--slot);color:var(--ink)}
+  .btn-connect{
+    padding:7px 14px;border-radius:999px;background:var(--slot);border:1px solid var(--border-hi);
+    font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  }
+  .btn-connect:hover{border-color:var(--orange);color:#fff}
 
+  /* 3D SCROLL-DRIVEN EXPLODED DEVICE STAGE */
+  .stage-track{position:relative;height:310vh;width:100%}
+  .stage-sticky{
+    position:sticky;top:0;height:100vh;min-height:660px;width:100%;overflow:hidden;
+    background:
+      radial-gradient(900px 620px at 66% 52%, rgba(255,77,0,.10), transparent 60%),
+      radial-gradient(700px 540px at 78% 24%, rgba(56,189,248,.07), transparent 58%),
+      var(--void);
+  }
+  .floor-grid{
+    position:absolute;inset:0;pointer-events:none;opacity:.22;
+    background-image:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 75% 65% at 62% 55%, #000 10%, transparent 75%);
+  }
+  #scene3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;touch-action:pan-y}
+
+  /* Overlay HUD inside Sticky Stage */
+  .stage-hud{
+    position:relative;z-index:5;max-width:1340px;height:100%;margin:0 auto;padding:96px 22px 34px;
+    display:grid;grid-template-columns:minmax(310px, .92fr) 1.08fr;align-items:center;pointer-events:none;
+  }
+  .hero-copy{pointer-events:auto;display:grid;gap:16px;max-width:500px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+  .hero-copy h1{font-size:clamp(54px, 6.2vw, 88px);font-weight:800;color:var(--ink)}
+  .hero-copy p{font-size:14.5px;color:var(--muted);max-width:44ch}
+  .hero-btns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
   .btn-orange{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     background:linear-gradient(180deg, var(--orange-hi), var(--orange));
-    color:#ffffff;border:1px solid rgba(255,140,80,.5);border-radius:var(--r-btn);
-    padding:9px 16px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    cursor:pointer;box-shadow:0 8px 24px -6px var(--orange-glow), inset 0 1px 0 rgba(255,255,255,.28);
-    transition:transform .16s, box-shadow .16s;
+    color:#fff;border:1px solid rgba(255,140,80,.5);border-radius:999px;
+    padding:12px 22px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    cursor:pointer;box-shadow:0 12px 30px -6px var(--orange-glow);transition:transform .16s;
   }
-  .btn-orange:hover{transform:translateY(-1px);box-shadow:0 12px 28px -4px rgba(255,77,0,.55), inset 0 1px 0 rgba(255,255,255,.35)}
-  .btn-orange:active{transform:translateY(0)}
-  .btn-hw{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    background:var(--slot);color:var(--ink);border:1px solid var(--border-hi);border-radius:var(--r-btn);
-    padding:9px 14px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-    cursor:pointer;transition:all .16s;
+  .btn-orange:hover{transform:translateY(-1px)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;
   }
-  .btn-hw:hover{border-color:rgba(255,255,255,.3);background:#242833}
+  .btn-ghost:hover{border-color:var(--border-hi)}
 
-  /* 3-Column Bento OS Cockpit */
-  .cockpit{
-    display:grid;
-    grid-template-columns:minmax(290px, 1.04fr) minmax(360px, 1.32fr) minmax(260px, .84fr);
-    gap:14px;align-items:stretch;
+  .phase-card{
+    margin-top:8px;padding:14px 16px;border-radius:14px;
+    background:rgba(15,17,22,.78);backdrop-filter:blur(12px);border:1px solid var(--border);
+    display:grid;gap:6px;
   }
-  .col-stack{display:grid;gap:14px;align-content:stretch}
-
-  /* Hero Command Module */
-  .hero-mod{padding:26px 24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-  .hero-mod h1{font-size:clamp(48px, 5vw, 72px);font-weight:800;color:var(--ink)}
-  .hero-sub{margin-top:12px;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-  .hero-controls{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px}
-  .toggles-row{display:flex;gap:12px;flex-wrap:wrap}
-  .hw-toggle{display:flex;flex-direction:column;gap:6px;cursor:pointer;user-select:none}
-  .hw-toggle span{font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-  .sw-track{
-    width:46px;height:24px;border-radius:999px;background:#0a0b0e;
-    border:1px solid var(--border-hi);padding:3px;display:flex;align-items:center;
-    box-shadow:inset 0 2px 6px rgba(0,0,0,.8);transition:border-color .2s;
-  }
-  .sw-knob{
-    width:16px;height:16px;border-radius:50%;
-    background:linear-gradient(180deg, #525866, #2c303a);
-    box-shadow:0 2px 4px rgba(0,0,0,.6);transition:transform .22s cubic-bezier(.22,1,.36,1), background .22s;
-  }
-  .hw-toggle.on .sw-track{border-color:rgba(255,77,0,.55)}
-  .hw-toggle.on .sw-knob{transform:translateX(22px);background:linear-gradient(180deg, #ff7a3d, #ff4d00);box-shadow:0 0 10px rgba(255,77,0,.65)}
-
-  /* Left Bottom Mini Modules */
-  .mini-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .mini-mod{padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-  .mod-head{display:flex;align-items:center;gap:9px}
-  .mod-ico{
-    width:26px;height:26px;border-radius:7px;background:var(--well);border:1px solid var(--border);
-    display:grid;place-items:center;color:var(--ink);flex-shrink:0;
-  }
-  .mod-title{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-
-  /* Mini Calendar (Salon) */
-  .cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:9px;color:var(--dim);text-align:center;margin-bottom:4px}
-  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .cal-cell{
-    aspect-ratio:1;border-radius:4px;background:#1c1f27;border:1px solid rgba(255,255,255,.04);
-    cursor:pointer;transition:all .14s;padding:0;
-  }
-  .cal-cell:hover{border-color:rgba(255,255,255,.25)}
-  .cal-cell.hot{background:rgba(255,77,0,.22);border-color:rgba(255,77,0,.5)}
-  .cal-cell.picked{background:var(--orange);border-color:#ff844b;box-shadow:0 0 10px var(--orange-glow)}
-  .hw-select{
-    width:100%;background:var(--well);border:1px solid var(--border);border-radius:8px;
-    padding:7px 9px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-    outline:none;cursor:pointer;
-  }
-  .hw-select:focus{border-color:var(--orange)}
-
-  /* Mini Slots (Barber) */
-  .slot-stack{display:grid;gap:7px}
-  .slot-key{
-    width:100%;padding:8px 10px;border-radius:8px;background:var(--slot);border:1px solid var(--border);
-    font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .15s;text-align:center;
-  }
-  .slot-key:hover{border-color:var(--border-hi)}
-  .slot-key.active{background:rgba(255,77,0,.15);border-color:var(--orange);color:#fff}
-  .status-bar{
-    text-align:center;padding:7px;border-radius:8px;background:var(--well);
-    border:1px solid var(--border);font-size:10px;letter-spacing:.1em;color:var(--led);
+  .phase-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.12em;color:var(--orange)}
+  .phase-card b{font-family:"Barlow Condensed",sans-serif;font-size:22px;letter-spacing:.04em}
+  .phase-card span{font-size:12.5px;color:var(--muted)}
+  .telemetry-foot{
+    padding-top:12px;border-top:1px solid var(--border);
+    font-size:10.5px;letter-spacing:.11em;color:var(--dim);
+    display:flex;gap:14px;flex-wrap:wrap;
   }
 
-  /* Center Dot-Matrix Blueprint Stage */
-  .stage-mod{
-    position:relative;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:28px 20px 64px;
-    background:
-      radial-gradient(circle at 50% 48%, rgba(255,77,0,.09), transparent 56%),
-      radial-gradient(rgba(255,255,255,.11) 1px, transparent 1px),
-      #101216;
-    background-size:100% 100%, 16px 16px, 100% 100%;
+  /* Dynamic 3D Layer Callout Pins */
+  .pins-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+  .pin{
+    position:absolute;display:flex;align-items:center;gap:10px;
+    transform:translateY(-50%);transition:opacity .2s;white-space:nowrap;
   }
-  .reticle{position:absolute;width:16px;height:16px;color:var(--dim);opacity:.7;pointer-events:none}
-  .reticle.tl{top:14px;left:14px}.reticle.tr{top:14px;right:14px}
-  .reticle.bl{bottom:14px;left:14px}.reticle.br{bottom:14px;right:14px}
-  .crosshair-h{position:absolute;left:24px;right:24px;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);pointer-events:none}
-  .crosshair-v{position:absolute;top:24px;bottom:56px;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.11),transparent);pointer-events:none}
+  .pin-line{width:46px;height:1px;background:linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,.15))}
+  .pin.hot .pin-line{background:linear-gradient(90deg, var(--orange), rgba(255,77,0,.25));width:56px}
+  .pin-lbl{
+    font-size:10.5px;letter-spacing:.11em;color:var(--muted);
+    background:rgba(7,8,11,.72);padding:3px 8px;border-radius:6px;border:1px solid var(--border);
+  }
+  .pin.hot .pin-lbl{color:#fff;border-color:rgba(255,77,0,.55)}
+  .pin-lbl i{color:var(--orange);font-style:normal;font-weight:700;margin-right:4px}
 
-  /* 3D Titanium Smartphone Mockup */
-  .phone-wrap{position:relative;z-index:4;perspective:1200px}
-  .phone-body{
-    width:274px;border-radius:38px;padding:9px;
-    background:linear-gradient(145deg, #62666e 0%, #2a2d34 28%, #16181d 65%, #4a4e57 100%);
-    box-shadow:-18px 28px 54px rgba(0,0,0,.82), 0 0 0 1px rgba(255,255,255,.18);
-    transform:rotateZ(-4deg) rotateY(-8deg) rotateX(4deg);
-    transition:transform .45s cubic-bezier(.22,1,.36,1);
-  }
-  .stage-mod:hover .phone-body{transform:rotateZ(-1.5deg) rotateY(-2deg) rotateX(1deg)}
-  .phone-screen{
-    background:#0d0e11;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.07);
-    display:flex;flex-direction:column;
-  }
-  .ph-status{
-    display:flex;align-items:center;justify-content:space-between;padding:10px 16px 6px;
-    font-size:10px;font-weight:700;color:var(--ink);
-  }
-  .ph-island{width:64px;height:15px;border-radius:999px;background:#000}
-  .ph-nav{
-    display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;
-    font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink);
-  }
-  .ph-hero{margin:0 12px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#1a1c22;position:relative}
-  .ph-hero img{width:100%;height:100%;object-fit:cover;display:block}
-  .ph-body{padding:12px 14px 14px;display:grid;gap:8px}
-  .ph-title-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .ph-title-row b{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.04em}
-  .ph-title-row span{font-size:15px;font-weight:700;color:var(--orange)}
-  .ph-desc{font-size:10.5px;color:var(--muted);line-height:1.35}
-  .ph-specs{display:grid;gap:5px;padding:7px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:10.5px}
-  .ph-spec-row{display:flex;justify-content:space-between;color:var(--muted)}
-  .ph-spec-row b{color:var(--ink);font-weight:600}
-  .ph-cta{
-    width:100%;padding:10px;border-radius:10px;border:0;
-    background:linear-gradient(180deg, var(--orange-hi), var(--orange));
-    color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    box-shadow:0 8px 20px -6px var(--orange-glow);
+  .scroll-cue{
+    position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:6;
+    display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+    background:rgba(15,17,22,.78);border:1px solid var(--border);font-size:10px;letter-spacing:.12em;color:var(--muted);
   }
 
-  .stage-dock{
-    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;
-    display:inline-flex;gap:3px;background:rgba(11,12,15,.88);backdrop-filter:blur(10px);
-    border:1px solid var(--border);border-radius:10px;padding:3px;
+  /* LOWER TACTILE BENTO OS SHOWROOM & ESTIMATOR */
+  .shell{max-width:1340px;margin:0 auto;padding:36px 18px 68px;display:grid;gap:18px;position:relative;z-index:10;background:var(--void)}
+  .hw-panel{
+    position:relative;background:linear-gradient(180deg,#15181f 0%,#101218 100%);
+    border:1px solid var(--border);border-radius:var(--r-panel);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 18px 42px -24px rgba(0,0,0,.85);
+    overflow:hidden;
   }
-  .stage-dock button{
-    background:transparent;border:0;color:var(--muted);padding:6px 10px;border-radius:7px;
-    font-size:10px;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .14s;
-  }
-  .stage-dock button.active{background:var(--slot);color:var(--ink)}
-
-  /* Right Telemetry Modules */
-  .orders-mod{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-  .orders-top{display:flex;justify-content:space-between;align-items:center}
-  .orders-top span{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
-  .orders-num{font-size:clamp(42px, 4.2vw, 58px);font-weight:700;letter-spacing:-.03em;line-height:1}
-  .spark-wrap{width:100%;height:42px}
-  .orders-delta{font-size:11px;letter-spacing:.08em;color:var(--led)}
-
-  .scraper-mod{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-  .eq-bars{
-    height:112px;display:grid;grid-template-columns:repeat(14,1fr);gap:5px;align-items:end;
-    padding:8px 0;
-  }
-  .eq-col{height:100%;background:rgba(255,255,255,.04);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
-  .eq-fill{width:100%;border-radius:3px;transform-origin:50% 100%;transition:height .4s ease}
-  .eq-fill.org{background:linear-gradient(180deg,#ff6a26,#ff4d00);box-shadow:0 0 10px rgba(255,77,0,.35)}
-  .eq-fill.wht{background:linear-gradient(180deg,#f4f5f3,#9ea5b1)}
-  .scraper-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-  .acc-val{font-size:28px;font-weight:700;line-height:1}
-  .acc-sub{font-size:9.5px;letter-spacing:.08em;color:var(--muted);margin-top:4px}
-
-  /* Lower Showroom Rack */
-  .sec-bar{
-    display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
-    margin-top:16px;padding:6px 2px;
-  }
-  .sec-bar h2{font-size:clamp(28px, 3.2vw, 40px);font-weight:800}
-  .sec-bar p{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .sec-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:6px 2px}
+  .sec-bar h2{font-size:clamp(30px, 3.6vw, 44px);font-weight:800}
+  .sec-bar p{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
 
   .rack-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:14px}
-  .rack-card{
-    padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-    transition:border-color .18s, transform .2s;
-  }
-  .rack-card:hover{border-color:rgba(255,77,0,.45);transform:translateY(-2px)}
+  .rack-card{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .18s,transform .2s}
+  .rack-card:hover{border-color:rgba(255,77,0,.5);transform:translateY(-2px)}
   .rack-top{display:flex;justify-content:space-between;align-items:center}
   .rack-id{font-size:10.5px;color:var(--orange);letter-spacing:.1em}
-  .rack-card h3{font-family:"Barlow Condensed",sans-serif;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+  .mod-ico{width:28px;height:28px;border-radius:7px;background:var(--well);border:1px solid var(--border);display:grid;place-items:center;color:var(--ink)}
+  .rack-card h3{font-family:"Barlow Condensed",sans-serif;font-size:25px;letter-spacing:.04em;text-transform:uppercase}
   .rack-card p{font-size:13px;color:var(--muted);line-height:1.5}
   .rack-meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--dim)}
   .rack-meta b{color:var(--ink)}
 
-  /* Hardware Estimator Console */
   .est-mod{padding:24px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center}
   .est-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:10px}
   .est-opt{
     padding:14px;border-radius:12px;background:var(--well);border:1px solid var(--border);
     cursor:pointer;text-align:left;transition:all .16s;display:flex;justify-content:space-between;align-items:center;gap:10px;
   }
-  .est-opt:hover{border-color:var(--border-hi)}
-  .est-opt.on{border-color:var(--orange);background:rgba(255,77,0,.09)}
+  .est-opt.on{border-color:var(--orange);background:rgba(255,77,0,.1)}
   .est-opt b{display:block;font-size:13px;color:var(--ink)}
   .est-opt span{font-size:11px;color:var(--muted)}
-  .est-readout{
-    background:var(--well);border:1px solid var(--border);border-radius:14px;padding:20px;
-    display:grid;gap:12px;
-  }
+  .est-readout{background:var(--well);border:1px solid var(--border);border-radius:14px;padding:20px;display:grid;gap:12px}
   .est-price{font-size:44px;font-weight:700;color:var(--orange);line-height:1}
 
-  footer{
-    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-    padding:16px 20px;font-size:11.5px;color:var(--muted);
-  }
+  footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;font-size:11px;color:var(--muted)}
 
-  @media(max-width:1120px){
-    .cockpit{grid-template-columns:1fr 1fr}
-    .col-right{grid-column:1 / -1;grid-template-columns:1fr 1fr}
+  @media(max-width:960px){
+    .nav-links{display:none}
+    .nav-wrap{top:8px;padding:0 10px}
+    .cmd-bar{padding:8px 10px;gap:8px}
+    .brand b{font-size:18px}
+    .stage-hud{grid-template-columns:1fr;align-items:start;padding:74px 14px 16px}
+    .hero-copy{max-width:100%;gap:10px}
+    .hero-copy h1{font-size:clamp(36px, 10vw, 46px);line-height:.96}
+    .hero-copy p{font-size:13px;line-height:1.45}
+    .btn-orange,.btn-ghost{padding:10px 15px;font-size:10.5px}
+    .phase-card,.telemetry-foot{display:none}
+    .pins-layer{display:none}
+    .rack-grid,.est-mod,.est-grid{grid-template-columns:1fr}
   }
-  @media(max-width:820px){
-    .shell{padding:10px 10px 44px}
-    .cockpit,.col-right,.rack-grid,.est-mod,.est-grid{grid-template-columns:1fr}
-    .seg-nav,.latency-lbl{display:none}
-    .mini-pair{grid-template-columns:1fr 1fr}
-    .stage-mod{min-height:490px}
-  }
-  @media(max-width:460px){
-    .mini-pair{grid-template-columns:1fr}
-    .cmd-bar{padding:8px 10px}
-    .btn-orange{padding:8px 12px;font-size:10.5px}
+  @media(max-width:560px){
+    .webgl-pill,.btn-connect{display:none}
+    .lang-rack button{padding:3px 6px;font-size:10px}
   }
 </style>
 </head>
 <body>
-<div class="shell">
-  <!-- TOP HARDWARE COMMAND BAR -->
-  <header class="hw-panel cmd-bar">
-    <div class="brand-grp">
-      <a href="#top" class="brand-link">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
-            <path d="M5 7h6v5h5V6h7M5 14h5v7h7v-5h6M11 12v5"/>
-            <rect x="3.5" y="5.5" width="3" height="3" fill="currentColor"/>
-            <rect x="21.5" y="4.5" width="3" height="3" fill="currentColor"/>
-            <rect x="21.5" y="14.5" width="3" height="3" fill="currentColor"/>
-            <rect x="3.5" y="12.5" width="3" height="3" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-txt"><b>TAPFLOW</b><span class="mono">STUDIO</span></span>
-      </a>
-      <span class="sys-pill mono"><i class="led pulse" id="sysLed"></i><span id="sysStatus">SYS.04 // ONLINE</span></span>
-    </div>
-
-    <nav class="seg-nav mono" aria-label="Primary">
-      <a href="#showroom" class="active" data-i18n="nav_show">SHOWROOM</a>
-      <a href="miniapp/" data-i18n="nav_mini">MINI APPS</a>
-      <a href="scraper/" data-i18n="nav_scr">SCRAPERS</a>
+<div class="nav-wrap">
+  <header class="cmd-bar">
+    <a href="#top" class="brand">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+        <path d="M5 7h6v5h5V6h7M5 14h5v7h7v-5h6M11 12v5"/>
+        <rect x="3.5" y="5.5" width="3" height="3" fill="currentColor"/>
+        <rect x="21.5" y="4.5" width="3" height="3" fill="currentColor"/>
+      </svg>
+      <b>TAPFLOW</b>
+    </a>
+    <nav class="nav-links mono" aria-label="Primary">
+      <a href="#top" data-i18n="nav_3d">3D ARCHITECTURE</a>
+      <a href="#showroom" data-i18n="nav_show">SHOWROOM</a>
+      <a href="miniapp/">MINI APP</a>
       <a href="#estimator" data-i18n="nav_est">PRICING</a>
     </nav>
-
     <div class="cmd-right">
-      <span class="latency-lbl mono" id="latencyTxt">LATENCY // 12MS</span>
-      <div class="lang-rack mono" role="group" aria-label="Language">
+      <span class="webgl-pill mono"><i class="webgl-dot"></i><span id="webglBadge">WEBGL 2.0 · LIVE</span></span>
+      <div class="lang-rack mono">
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="uz">UZ</button>
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="ky">KG</button>
         <button type="button" data-lang="kk">KZ</button>
       </div>
-      <a class="btn-orange" href="https://t.me/TapFlowStudioBot?start=web" target="_blank" rel="noopener noreferrer" data-i18n="cta_start">START PROJECT</a>
+      <a class="btn-connect mono" href="https://t.me/TapFlowStudioBot?start=3d" target="_blank" rel="noopener noreferrer" data-i18n="cta_connect">CONNECT</a>
     </div>
   </header>
+</div>
 
-  <!-- PRIMARY 3-COLUMN TACTILE BENTO OS COCKPIT -->
-  <main id="top" class="cockpit">
-    <!-- LEFT COLUMN -->
-    <div class="col-stack">
-      <section class="hw-panel hero-mod">
-        <span class="ticks-top" aria-hidden="true"></span>
-        <span class="ticks-right" aria-hidden="true"></span>
-        <div>
-          <h1 class="disp" data-i18n="h1">TACTILE<br>DIGITAL<br>SYSTEMS</h1>
-          <p class="hero-sub mono" data-i18n="sub">TELEGRAM MINI APPS · BOOKING ENGINES · DATA PIPELINES</p>
-        </div>
-        <div class="hero-controls">
-          <div class="toggles-row">
-            <div class="hw-toggle on" id="tgEngine" role="switch" aria-checked="true" tabindex="0">
-              <span class="mono">LIVE ENGINE</span>
-              <div class="sw-track"><div class="sw-knob"></div></div>
-            </div>
-            <div class="hw-toggle on" id="tgTelemetry" role="switch" aria-checked="true" tabindex="0">
-              <span class="mono">TELEMETRY</span>
-              <div class="sw-track"><div class="sw-knob"></div></div>
-            </div>
-            <div class="hw-toggle on" id="tgSync" role="switch" aria-checked="true" tabindex="0">
-              <span class="mono">SYNC</span>
-              <div class="sw-track"><div class="sw-knob"></div></div>
-            </div>
-          </div>
-          <a href="#showroom" class="btn-orange" data-i18n="open_show">
-            OPEN SHOWROOM
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg>
-          </a>
-        </div>
-      </section>
+<!-- SCROLL-DRIVEN 3D EXPLODED DEVICE STAGE -->
+<section id="top" class="stage-track" aria-label="Interactive 3D Exploded Device">
+  <div class="stage-sticky">
+    <div class="floor-grid" aria-hidden="true"></div>
+    <canvas id="scene3d"></canvas>
 
-      <!-- DUAL LIVE MINI-INSTRUMENTS -->
-      <div class="mini-pair">
-        <!-- LUMIERE SALON -->
-        <section class="hw-panel mini-mod">
-          <div class="mod-head">
-            <span class="mod-ico" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            </span>
-            <span class="mod-title">LUMIÈRE SALON</span>
-          </div>
-          <div>
-            <div class="cal-head mono"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-            <div class="cal-grid" id="miniCal"></div>
-          </div>
-          <div style="display:grid;gap:7px">
-            <select class="hw-select mono" id="miniSalonSrv" aria-label="Select treatment">
-              <option value="Silk Balayage · $85">SILK BALAYAGE · $85</option>
-              <option value="HydraGlow Facial · $65">HYDRAGLOW FACIAL · $65</option>
-              <option value="Nude Gel Ritual · $35">NUDE GEL RITUAL · $35</option>
-            </select>
-            <a href="salon/" class="btn-hw mono" data-i18n="book_now">BOOK NOW</a>
-          </div>
-        </section>
-
-        <!-- NOIR BARBER -->
-        <section class="hw-panel mini-mod">
-          <div class="mod-head">
-            <span class="mod-ico" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>
-            </span>
-            <span class="mod-title">NOIR BARBER</span>
-          </div>
-          <div class="slot-stack mono" id="miniBarberSlots">
-            <button type="button" class="slot-key" data-slot="14:00">14:00</button>
-            <button type="button" class="slot-key active" data-slot="15:30">15:30</button>
-            <button type="button" class="slot-key" data-slot="17:00">17:00</button>
-          </div>
-          <a href="barber/" class="status-bar mono" id="barberStatus">CONFIRMED · 15:30</a>
-        </section>
-      </div>
+    <!-- Dynamic 3D-Projected Layer Callouts -->
+    <div class="pins-layer mono" aria-hidden="true">
+      <div class="pin" id="pin0"><span class="pin-line"></span><span class="pin-lbl"><i>01 //</i> UI LAYER</span></div>
+      <div class="pin hot" id="pin1"><span class="pin-line"></span><span class="pin-lbl"><i>02 //</i> AIOGRAM CORE</span></div>
+      <div class="pin" id="pin2"><span class="pin-line"></span><span class="pin-lbl"><i>03 //</i> 24/7 ENGINE</span></div>
+      <div class="pin" id="pin3"><span class="pin-line"></span><span class="pin-lbl"><i>04 //</i> TITANIUM CHASSIS</span></div>
     </div>
 
-    <!-- CENTER COLUMN: 3D TITANIUM SMARTPHONE STAGE -->
-    <section class="hw-panel stage-mod" aria-label="Interactive live device showroom">
-      <svg class="reticle tl" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5"/><path d="M8 0v16M0 8h16"/></svg>
-      <svg class="reticle tr" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5"/><path d="M8 0v16M0 8h16"/></svg>
-      <svg class="reticle bl" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5"/><path d="M8 0v16M0 8h16"/></svg>
-      <svg class="reticle br" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="5"/><path d="M8 0v16M0 8h16"/></svg>
-      <div class="crosshair-h" aria-hidden="true"></div>
-      <div class="crosshair-v" aria-hidden="true"></div>
+    <div class="stage-hud">
+      <div class="hero-copy">
+        <span class="eyebrow mono"><i></i><span data-i18n="eyebrow">TAPFLOW 3D // SPATIAL WEB ARCHITECTURE</span></span>
+        <h1 class="disp" data-i18n="h1">SYSTEMS BUILT<br>IN DEPTH</h1>
+        <p data-i18n="lead">Scroll down to explode the 3D device into its live layers — Telegram Mini App UI, Aiogram 3 Core, 24/7 SQLite Engine, and Titanium Shell.</p>
+        <div class="hero-btns">
+          <button type="button" class="btn-orange mono" id="explodeToggleBtn" data-i18n="btn_explode">EXPLODE 3D →</button>
+          <a href="miniapp/" class="btn-ghost mono" data-i18n="btn_mini">OPEN MINI APP ↗</a>
+        </div>
 
-      <div class="phone-wrap">
-        <div class="phone-body" id="phoneDevice">
-          <div class="phone-screen">
-            <div class="ph-status mono">
-              <span>9:41</span>
-              <span class="ph-island"></span>
-              <span>5G</span>
-            </div>
-            <div class="ph-nav mono">
-              <span id="phHeader">ROAST &amp; CO.</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
-            </div>
-            <div class="ph-hero"><img id="phImg" src="img/coffee-bento-hero.jpg" alt="Roast & Co Specialty Espresso"></div>
-            <div class="ph-body">
-              <div class="ph-title-row">
-                <b id="phTitle">ROAST &amp; CO.</b>
-                <span class="mono" id="phPrice">$4.80</span>
-              </div>
-              <p class="ph-desc" id="phDesc">Single-origin double espresso · Telegram WebApp native checkout.</p>
-              <div class="ph-specs mono" id="phSpecs">
-                <div class="ph-spec-row"><span>BREW RATIO</span><b>1:2.0 // 38G</b></div>
-                <div class="ph-spec-row"><span>BOT ENGINE</span><b>AIOGRAM 3</b></div>
-                <div class="ph-spec-row"><span>CHECKOUT</span><b>1-TAP SENDDATA</b></div>
-              </div>
-              <button type="button" class="ph-cta mono" id="phActionBtn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-                <span id="phBtnTxt">ORDER NOW</span>
-              </button>
-            </div>
+        <div class="phase-card">
+          <div class="phase-top mono">
+            <span id="phaseCode">LAYER 01–04 // INTERACTIVE 3D</span>
+            <span id="phasePct">EXPLODE: 42%</span>
           </div>
+          <b id="phaseTitle">ROAST &amp; CO. MINI APP + 24/7 BOT STACK</b>
+          <span id="phaseDesc">Scroll to inspect each internal layer or drag the 3D titanium device directly.</span>
+        </div>
+
+        <div class="telemetry-foot mono">
+          <span>LATENCY: 12MS</span>
+          <span id="fpsReadout">FPS: 60</span>
+          <span>RENDER: THREE.JS WEBGL2</span>
         </div>
       </div>
-
-      <div class="stage-dock mono" id="stageDock">
-        <button type="button" class="active" data-mode="miniapp">MINI APP</button>
-        <button type="button" data-mode="salon">SALON</button>
-        <button type="button" data-mode="barber">BARBER</button>
-        <button type="button" data-mode="bot">BOT SIM</button>
-      </div>
-    </section>
-
-    <!-- RIGHT COLUMN: LIVE TELEMETRY & SCRAPER MODULES -->
-    <div class="col-stack col-right">
-      <section class="hw-panel orders-mod">
-        <span class="ticks-right" aria-hidden="true"></span>
-        <div class="orders-top mono">
-          <span data-i18n="ord_lbl">24/7 LIVE ORDERS</span>
-          <i class="led pulse" id="ordLed"></i>
-        </div>
-        <div class="orders-num mono" id="ordersCount">1,482</div>
-        <svg class="spark-wrap" viewBox="0 0 220 44" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="spkFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ff4d00" stop-opacity=".35"/>
-              <stop offset="100%" stop-color="#ff4d00" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M2 34 C 24 32, 34 24, 52 27 C 70 30, 82 14, 98 21 C 114 28, 126 6, 144 19 C 160 30, 178 14, 218 22 L 218 44 L 2 44 Z" fill="url(#spkFill)"/>
-          <path id="sparkLine" d="M2 34 C 24 32, 34 24, 52 27 C 70 30, 82 14, 98 21 C 114 28, 126 6, 144 19 C 160 30, 178 14, 218 22" stroke="#ff4d00" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <div class="orders-delta mono">+14.2% EST. // AUTO-DISPATCH</div>
-      </section>
-
-      <section class="hw-panel scraper-mod">
-        <div class="mod-head" style="justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:9px">
-            <span class="mod-ico" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-            </span>
-            <span class="mod-title">EXCEL SCRAPER</span>
-          </div>
-          <a href="scraper/" class="mono" style="font-size:10px;color:var(--orange)">OPEN ↗</a>
-        </div>
-        <div class="eq-bars" id="eqBars" aria-hidden="true"></div>
-        <div class="scraper-foot">
-          <div>
-            <div class="acc-val mono">99.8% <span style="font-size:10px;color:var(--muted);font-weight:500">ACCURACY</span></div>
-            <div class="acc-sub mono">DATA THROUGHPUT // 58.8K B/PS</div>
-          </div>
-          <div class="hw-toggle on" id="tgScraper" role="switch" aria-checked="true" tabindex="0">
-            <div class="sw-track"><div class="sw-knob"></div></div>
-          </div>
-        </div>
-      </section>
+      <div></div>
     </div>
-  </main>
 
-  <!-- FULL SYSTEM SHOWROOM RACK -->
+    <div class="scroll-cue mono" id="scrollCue" data-i18n="scroll_cue">SCROLL TO EXPLODE &amp; REASSEMBLE 3D ↓</div>
+  </div>
+</section>
+
+<!-- LOWER SHOWROOM & ESTIMATOR -->
+<div class="shell">
   <section id="showroom">
     <div class="sec-bar">
       <div>
         <span class="mono" style="font-size:10.5px;color:var(--orange);letter-spacing:.12em">MOD.01 // LIVE DEPLOYED SYSTEMS</span>
         <h2 class="disp" data-i18n="rack_h2">INTERACTIVE SHOWROOM RACK</h2>
       </div>
-      <p class="mono" data-i18n="rack_p">CLICK ANY MODULE TO LAUNCH THE FULL LIVE SYSTEM</p>
+      <p class="mono" data-i18n="rack_p">CLICK ANY MODULE TO LAUNCH THE LIVE DEMO</p>
     </div>
 
     <div class="rack-grid">
+      <a href="miniapp/" class="hw-panel rack-card">
+        <div class="rack-top"><span class="rack-id mono">SYS.01 // WEBAPP</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span></div>
+        <div><h3>ROAST &amp; CO. MINI APP</h3><p data-i18n="c3_p">Native Telegram WebApp coffee storefront synced with @MaftunbekAIBot server-side checkout.</p></div>
+        <div class="rack-meta mono"><span>TG WEBAPP · AIOGRAM</span><b>LAUNCH ↗</b></div>
+      </a>
+
       <a href="salon/" class="hw-panel rack-card">
-        <div class="rack-top"><span class="rack-id mono">SYS.01 // BOOKING</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span></div>
-        <div><h3>LUMIÈRE BEAUTY SALON</h3><p data-i18n="c1_p">Tactile salon booking console with category filters, slot picker, and 1-second Telegram appointment dispatch.</p></div>
-        <div class="rack-meta mono"><span>HTML · GSAP · TG</span><b>LAUNCH ↗</b></div>
+        <div class="rack-top"><span class="rack-id mono">SYS.02 // BOOKING</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span></div>
+        <div><h3>LUMIÈRE BEAUTY SALON</h3><p data-i18n="c1_p">Tactile salon booking console with category filters, slot picker, and 1-second Telegram dispatch.</p></div>
+        <div class="rack-meta mono"><span>BENTO OS · DIALOG</span><b>LAUNCH ↗</b></div>
       </a>
 
       <a href="barber/" class="hw-panel rack-card">
-        <div class="rack-top"><span class="rack-id mono">SYS.02 // GROOMING</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></span></div>
-        <div><h3>NOIR BARBER CLUB</h3><p data-i18n="c2_p">Matte-black chair booking cockpit with live master slots (14:00 / 15:30 / 17:00) and instant confirmation.</p></div>
-        <div class="rack-meta mono"><span>BENTO UI · DIALOG</span><b>LAUNCH ↗</b></div>
-      </a>
-
-      <a href="miniapp/" class="hw-panel rack-card">
-        <div class="rack-top"><span class="rack-id mono">SYS.03 // WEBAPP</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span></div>
-        <div><h3>ROAST &amp; CO MINI APP</h3><p data-i18n="c3_p">Native Telegram WebApp coffee store synced with @MaftunbekAIBot server-side pricing and instant cart checkout.</p></div>
-        <div class="rack-meta mono"><span>TG WEBAPP · AIOGRAM</span><b>LAUNCH ↗</b></div>
+        <div class="rack-top"><span class="rack-id mono">SYS.03 // GROOMING</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20"/></svg></span></div>
+        <div><h3>NOIR BARBER CLUB</h3><p data-i18n="c2_p">Matte-black chair booking cockpit with live slots (14:00 / 15:30 / 17:00) and instant confirmation.</p></div>
+        <div class="rack-meta mono"><span>BENTO OS · TG</span><b>LAUNCH ↗</b></div>
       </a>
 
       <a href="bot-demo/" class="hw-panel rack-card">
         <div class="rack-top"><span class="rack-id mono">SYS.04 // SIMULATOR</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div>
-        <div><h3>BOT TELEMETRY SIM</h3><p data-i18n="c4_p">Dual-screen live simulator: tap inline bot buttons on the left and watch real-time owner order alerts fire on the right.</p></div>
+        <div><h3>BOT TELEMETRY SIM</h3><p data-i18n="c4_p">Dual-screen live simulator: tap inline bot buttons on the left and watch real-time owner alerts fire on the right.</p></div>
         <div class="rack-meta mono"><span>SHOP + BOOKING BOT</span><b>LAUNCH ↗</b></div>
       </a>
 
       <a href="scraper/" class="hw-panel rack-card">
         <div class="rack-top"><span class="rack-id mono">SYS.05 // DATA BI</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span></div>
-        <div><h3>EXCEL BI SCRAPER</h3><p data-i18n="c5_p">Automated Python scraper exporting 1,000 products to two-sheet formatted Excel with live browser search &amp; charts.</p></div>
+        <div><h3>EXCEL BI SCRAPER</h3><p data-i18n="c5_p">Automated Python scraper exporting 1,000 products to two-sheet formatted Excel with live charts.</p></div>
         <div class="rack-meta mono"><span>PYTHON · OPENPYXL</span><b>LAUNCH ↗</b></div>
       </a>
 
-      <a href="https://t.me/TapFlowStudioBot?start=web" target="_blank" rel="noopener noreferrer" class="hw-panel rack-card">
+      <a href="https://t.me/TapFlowStudioBot?start=3d" target="_blank" rel="noopener noreferrer" class="hw-panel rack-card">
         <div class="rack-top"><span class="rack-id mono">SYS.06 // 24/7 AGENT</span><span class="mod-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span></div>
-        <div><h3>@TAPFLOWSTUDIOBOT</h3><p data-i18n="c6_p">Our live 24/7 automated sales consultant in Telegram — calculates project quotes and books async launches.</p></div>
+        <div><h3>@TAPFLOWSTUDIOBOT</h3><p data-i18n="c6_p">Our live 24/7 automated sales consultant in Telegram — calculates quotes and accepts project briefs.</p></div>
         <div class="rack-meta mono"><span>AIOGRAM 3 · SQLITE</span><b>OPEN TG ↗</b></div>
       </a>
     </div>
   </section>
 
-  <!-- HARDWARE PROJECT ESTIMATOR -->
   <section id="estimator" class="hw-panel est-mod">
     <div>
       <span class="mono" style="font-size:10.5px;color:var(--orange);letter-spacing:.12em">MOD.02 // INSTANT SCOPE CALCULATOR</span>
       <h2 class="disp" style="font-size:36px;margin:4px 0 14px" data-i18n="est_h2">CONFIGURE YOUR SYSTEM</h2>
       <div class="est-grid" id="estGrid">
-        <button type="button" class="est-opt on" data-price="180" data-days="3"><div><b>Tactile Landing / Site</b><span class="mono">Bento OS · Mobile + Desktop</span></div><span class="mono" style="color:var(--orange)">+$180</span></button>
+        <button type="button" class="est-opt on" data-price="240" data-days="4"><div><b>3D WebGL / Bento Site</b><span class="mono">Three.js · Mobile + Desktop</span></div><span class="mono" style="color:var(--orange)">+$240</span></button>
         <button type="button" class="est-opt on" data-price="150" data-days="2"><div><b>Telegram Sales / Booking Bot</b><span class="mono">aiogram 3 · SQLite · 24/7</span></div><span class="mono" style="color:var(--orange)">+$150</span></button>
         <button type="button" class="est-opt" data-price="240" data-days="4"><div><b>Telegram Mini App Store</b><span class="mono">Native Cart · Server Checkout</span></div><span class="mono" style="color:var(--orange)">+$240</span></button>
-        <button type="button" class="est-opt" data-price="120" data-days="2"><div><b>Python Scraper → Excel/Sheets</b><span class="mono">Auto-Parser · Clean BI Report</span></div><span class="mono" style="color:var(--orange)">+$120</span></button>
+        <button type="button" class="est-opt" data-price="120" data-days="2"><div><b>Python Scraper → Excel BI</b><span class="mono">Auto-Parser · Clean Report</span></div><span class="mono" style="color:var(--orange)">+$120</span></button>
       </div>
     </div>
     <div class="est-readout">
       <div class="mono" style="font-size:10.5px;color:var(--muted);letter-spacing:.1em">ESTIMATED INVESTMENT</div>
-      <div class="est-price mono" id="estPrice">$330</div>
-      <div class="mono" style="font-size:11.5px;color:var(--ink)" id="estDays">DELIVERY // 3–5 DAYS · ASYNC WRITTEN</div>
+      <div class="est-price mono" id="estPrice">$390</div>
+      <div class="mono" style="font-size:11.5px;color:var(--ink)" id="estDays">DELIVERY // 4–6 DAYS · ASYNC WRITTEN</div>
       <div class="mono" style="font-size:10.5px;color:var(--dim)">UZCARD · HUMO · CLICK · PAYME · VISA</div>
-      <a class="btn-orange" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="est_cta">LOCK QUOTE IN TELEGRAM ↗</a>
+      <a class="btn-orange mono" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" data-i18n="est_cta">LOCK QUOTE IN TELEGRAM ↗</a>
     </div>
   </section>
 
   <footer class="hw-panel mono">
-    <span>© 2026 TAPFLOW STUDIO · ASYNC WRITTEN DELIVERY</span>
+    <span>© 2026 TAPFLOW 3D STUDIO · ASYNC WRITTEN DELIVERY</span>
     <span style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@MAFTUNBEK_DEV</a>
       <a href="https://t.me/TapFlowStudioBot" target="_blank" rel="noopener noreferrer">@TAPFLOWSTUDIOBOT</a>
@@ -643,23 +367,17 @@
 </div>
 
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
-<script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+
+// --- 5-Language i18n ---
 const I18N = {
-  en:{nav_show:"SHOWROOM",nav_mini:"MINI APPS",nav_scr:"SCRAPERS",nav_est:"PRICING",cta_start:"START PROJECT",h1:"TACTILE<br>DIGITAL<br>SYSTEMS",sub:"TELEGRAM MINI APPS · BOOKING ENGINES · DATA PIPELINES",open_show:"OPEN SHOWROOM",book_now:"BOOK NOW",ord_lbl:"24/7 LIVE ORDERS",rack_h2:"INTERACTIVE SHOWROOM RACK",rack_p:"CLICK ANY MODULE TO LAUNCH THE FULL LIVE SYSTEM",c1_p:"Tactile salon booking console with category filters, slot picker, and 1-second Telegram appointment dispatch.",c2_p:"Matte-black chair booking cockpit with live master slots (14:00 / 15:30 / 17:00) and instant confirmation.",c3_p:"Native Telegram WebApp coffee store synced with @MaftunbekAIBot server-side pricing and instant cart checkout.",c4_p:"Dual-screen live simulator: tap inline bot buttons on the left and watch real-time owner order alerts fire on the right.",c5_p:"Automated Python scraper exporting 1,000 products to two-sheet formatted Excel with live browser search & charts.",c6_p:"Our live 24/7 automated sales consultant in Telegram — calculates project quotes and books async launches.",est_h2:"CONFIGURE YOUR SYSTEM",est_cta:"LOCK QUOTE IN TELEGRAM ↗"},
-  uz:{nav_show:"VITRINA",nav_mini:"MINI APPLAR",nav_scr:"PARSERLAR",nav_est:"NARXLAR",cta_start:"LOYIHA BOSHLASH",h1:"TAKTIL<br>RAQAMLI<br>TIZIMLAR",sub:"TELEGRAM MINI APP · BRON TIZIMLARI · DATA PARSERLAR",open_show:"VITRINANI OCHISH",book_now:"BAND QILISH",ord_lbl:"24/7 JONLI BUYURTMALAR",rack_h2:"INTERAKTIV TIZIMLAR VITRINASI",rack_p:"ISTALGAN MODULNI BOSIB JONLI DEMONI OCHING",c1_p:"Go'zallik saloni uchun taktil bron konsoli: xizmat filtrlari, vaqt tanlash va 1 soniyada Telegramga tushish.",c2_p:"Mat-qora barbershop kreslo bron tizimi: 14:00 / 15:30 / 17:00 jonli slotlar va tezkor tasdiqlash.",c3_p:"@MaftunbekAIBot bilan ulangan haqiqiy Telegram Mini App qahva do'koni — server narx hisobi va 1 bosishda buyurtma.",c4_p:"Ikki ekranli bot simulyatori: chapda tugmalarni bosing, o'ngda biznes egasiga real vaqtda keluvchi tushumni ko'ring.",c5_p:"1,000 ta mahsulotni avtomatik yig'ib 2 varaqli Excel jadvalga chiqaruvchi Python parser va jonli BI panel.",c6_p:"Telegramdagi 24/7 avtomatik sotuv konsultantimiz — narxni hisoblaydi va loyihani qabul qiladi.",est_h2:"TIZIMINGIZNI YIG'ING",est_cta:"TELEGRAMDA BUYURTMA BERISH ↗"},
-  ru:{nav_show:"ШОУРУМ",nav_mini:"MINI APPS",nav_scr:"ПАРСЕРЫ",nav_est:"ЦЕНЫ",cta_start:"НАЧАТЬ ПРОЕКТ",h1:"ТАКТИЛЬНЫЕ<br>ЦИФРОВЫЕ<br>СИСТЕМЫ",sub:"TELEGRAM MINI APPS · БРОНИРОВАНИЕ · ПАРСИНГ ДАННЫХ",open_show:"ОТКРЫТЬ ШОУРУМ",book_now:"ЗАПИСАТЬСЯ",ord_lbl:"24/7 ЗАКАЗЫ ОНЛАЙН",rack_h2:"ИНТЕРАКТИВНЫЙ ШОУРУМ СИСТЕМ",rack_p:"НАЖМИТЕ НА ЛЮБОЙ МОДУЛЬ ДЛЯ ЗАПУСКА ЖИВОГО ДЕМО",c1_p:"Тактильная консоль записи для салона красоты: фильтры услуг, выбор времени и мгновенная отправка в Telegram.",c2_p:"Матово-чёрная система записи в барбершоп: слоты 14:00 / 15:30 / 17:00 и моментальное подтверждение.",c3_p:"Нативный Telegram Mini App магазин кофе, связанный с @MaftunbekAIBot и серверным расчётом корзины.",c4_p:"Двухэкранный симулятор бота: нажимайте кнопки слева и смотрите живые заказы владельца справа.",c5_p:"Автоматический Python-парсер на 1 000 товаров с экспортом в Excel и живой аналитикой.",c6_p:"Наш 24/7 бот-консультант в Telegram — рассчитывает смету и принимает заказы асинхронно.",est_h2:"СОБЕРИТЕ СВОЮ СИСТЕМУ",est_cta:"ЗАФИКСИРОВАТЬ В TELEGRAM ↗"},
-  ky:{nav_show:"ВИТРИНА",nav_mini:"MINI APPS",nav_scr:"ПАРСЕРЛЕР",nav_est:"БААЛАР",cta_start:"ДОЛБООР БАШТОО",h1:"ТАКТИЛДИК<br>САНАРИП<br>СИСТЕМАЛАР",sub:"TELEGRAM MINI APP · БРОНДОО · МААЛЫМАТ ПАРСЕРЛЕРИ",open_show:"ВИТРИНАНЫ АЧУУ",book_now:"БРОНДОО",ord_lbl:"24/7 ЖАНДУУ БУЮРТМАЛАР",rack_h2:"ИНТЕРАКТИВДҮҮ ВИТРИНА",rack_p:"ЖАНДУУ ДЕМОНУ АЧУУ ҮЧҮН МОДУЛДУ БАСЫҢЫЗ",c1_p:"Сулуулук салону үчүн брондоо консолу — 1 секундда Telegramга түшөт.",c2_p:"Барбершоп үчүн 14:00 / 15:30 / 17:00 жандуу убакыт слоттору.",c3_p:"@MaftunbekAIBot менен иштеген Telegram Mini App кофе дүкөнү.",c4_p:"Эки экрандуу бот симулятору — солдо басыңыз, оңдо кирешени көрүңүз.",c5_p:"1,000 товарды Excelге чыгаруучу Python парсер жана аналитика.",c6_p:"Telegramдагы 24/7 автоматтык сатуу консультанты.",est_h2:"СИСТЕМАҢЫЗДЫ ТҮЗҮҢҮЗ",est_cta:"TELEGRAMДАН БАЙЛАНЫШУУ ↗"},
-  kk:{nav_show:"ВИТРИНА",nav_mini:"MINI APPS",nav_scr:"ПАРСЕРЛЕР",nav_est:"БАҒАЛАР",cta_start:"ЖОБА БАСТАУ",h1:"ТАКТИЛЬДІ<br>ЦИФРЛЫҚ<br>ЖҮЙЕЛЕР",sub:"TELEGRAM MINI APP · БРОНДАУ · ДЕРЕК ПАРСЕРЛЕРІ",open_show:"ВИТРИНАНЫ АШУ",book_now:"БРОНДАУ",ord_lbl:"24/7 ТІКЕЛЕЙ ТАПСЫРЫСТАР",rack_h2:"ИНТЕРАКТИВТІ ВИТРИНА",rack_p:"ТІКЕЛЕЙ ДЕМОНЫ АШУ ҮШІН МОДУЛЬДІ БАСЫҢЫЗ",c1_p:"Сұлулық салонына арналған брондау консолі — 1 секундта Telegramға түседі.",c2_p:"Барбершопқа арналған 14:00 / 15:30 / 17:00 тікелей слоттар.",c3_p:"@MaftunbekAIBot-пен байланысқан Telegram Mini App кофе дүкені.",c4_p:"Қос экранды бот симуляторы — сол жақта басып, оң жақта табысты көріңіз.",c5_p:"1,000 тауарды Excel-ге шығаратын Python парсер және BI панель.",c6_p:"Telegram-дағы 24/7 автоматты сату кеңесшісі.",est_h2:"ЖҮЙЕҢІЗДІ ЖИНАҢЫЗ",est_cta:"TELEGRAM-ДА ТАПСЫРЫС БЕРУ ↗"}
+  en:{nav_3d:"3D ARCHITECTURE",nav_show:"SHOWROOM",nav_est:"PRICING",cta_connect:"CONNECT",eyebrow:"TAPFLOW 3D // SPATIAL WEB ARCHITECTURE",h1:"SYSTEMS BUILT<br>IN DEPTH",lead:"Scroll down to explode the 3D device into its live layers — Telegram Mini App UI, Aiogram 3 Core, 24/7 SQLite Engine, and Titanium Shell.",btn_explode:"EXPLODE 3D →",btn_mini:"OPEN MINI APP ↗",scroll_cue:"SCROLL TO EXPLODE & REASSEMBLE 3D ↓",rack_h2:"INTERACTIVE SHOWROOM RACK",rack_p:"CLICK ANY MODULE TO LAUNCH THE LIVE DEMO",c1_p:"Tactile salon booking console with category filters, slot picker, and 1-second Telegram dispatch.",c2_p:"Matte-black chair booking cockpit with live slots (14:00 / 15:30 / 17:00) and instant confirmation.",c3_p:"Native Telegram WebApp coffee storefront synced with @MaftunbekAIBot server-side checkout.",c4_p:"Dual-screen live simulator: tap inline bot buttons on the left and watch real-time owner alerts fire on the right.",c5_p:"Automated Python scraper exporting 1,000 products to two-sheet formatted Excel with live charts.",c6_p:"Our live 24/7 automated sales consultant in Telegram — calculates quotes and accepts project briefs.",est_h2:"CONFIGURE YOUR SYSTEM",est_cta:"LOCK QUOTE IN TELEGRAM ↗"},
+  uz:{nav_3d:"3D ARXITEKTURA",nav_show:"VITRINA",nav_est:"NARXLAR",cta_connect:"BOG'LANISH",eyebrow:"TAPFLOW 3D // FAZOVIY VEB ARXITEKTURA",h1:"CHUQUR YASALGAN<br>3D TIZIMLAR",lead:"Pastga suring — 3D telefon 4 ta jonli qatlamga ajraladi: Telegram Mini App UI, Aiogram 3 yadrosi, 24/7 server va Titanium korpus.",btn_explode:"3D AJRATISH →",btn_mini:"MINI APP OCHISH ↗",scroll_cue:"3D QATLAMLARNI OCHISH UCHUN PASTGA SURING ↓",rack_h2:"INTERAKTIV TIZIMLAR VITRINASI",rack_p:"ISTALGAN MODULNI BOSIB JONLI DEMONI OCHING",c1_p:"Go'zallik saloni uchun taktil bron konsoli: xizmat filtrlari, vaqt tanlash va 1 soniyada Telegramga tushish.",c2_p:"Mat-qora barbershop kreslo bron tizimi: 14:00 / 15:30 / 17:00 jonli slotlar va tezkor tasdiqlash.",c3_p:"@MaftunbekAIBot bilan ulangan haqiqiy Telegram Mini App qahva do'koni — server narx hisobi va 1 bosishda buyurtma.",c4_p:"Ikki ekranli bot simulyatori: chapda tugmalarni bosing, o'ngda biznes egasiga real vaqtda keluvchi tushumni ko'ring.",c5_p:"1,000 ta mahsulotni avtomatik yig'ib 2 varaqli Excel jadvalga chiqaruvchi Python parser va jonli BI panel.",c6_p:"Telegramdagi 24/7 avtomatik sotuv konsultantimiz — narxni hisoblaydi va loyihani qabul qiladi.",est_h2:"TIZIMINGIZNI YIG'ING",est_cta:"TELEGRAMDA BUYURTMA BERISH ↗"},
+  ru:{nav_3d:"3D АРХИТЕКТУРА",nav_show:"ШОУРУМ",nav_est:"ЦЕНЫ",cta_connect:"СВЯЗАТЬСЯ",eyebrow:"TAPFLOW 3D // ПРОСТРАНСТВЕННАЯ ВЕБ-АРХИТЕКТУРА",h1:"СИСТЕМЫ,<br>СОЗДАННЫЕ ВГЛУБЬ",lead:"Прокрутите вниз — 3D-устройство разделится на 4 слоя: UI Mini App, ядро Aiogram 3, движок 24/7 и титановый корпус.",btn_explode:"РАЗОБРАТЬ 3D →",btn_mini:"ОТКРЫТЬ MINI APP ↗",scroll_cue:"ПРОКРУТИТЕ ДЛЯ РАЗБОРКИ И СБОРКИ 3D ↓",rack_h2:"ИНТЕРАКТИВНЫЙ ШОУРУМ СИСТЕМ",rack_p:"НАЖМИТЕ НА ЛЮБОЙ МОДУЛЬ ДЛЯ ЗАПУСКА ЖИВОГО ДЕМО",c1_p:"Тактильная консоль записи для салона красоты с мгновенной отправкой заявок в Telegram.",c2_p:"Матово-чёрная система записи в барбершоп: слоты 14:00 / 15:30 / 17:00.",c3_p:"Нативный Telegram Mini App магазин кофе, связанный с @MaftunbekAIBot и серверным расчётом.",c4_p:"Двухэкранный симулятор бота: нажимайте кнопки слева и смотрите живые заказы справа.",c5_p:"Автоматический Python-парсер на 1 000 товаров с экспортом в Excel и живой аналитикой.",c6_p:"Наш 24/7 бот-консультант в Telegram — рассчитывает смету и принимает заказы.",est_h2:"СОБЕРИТЕ СВОЮ СИСТЕМУ",est_cta:"ЗАФИКСИРОВАТЬ В TELEGRAM ↗"},
+  ky:{nav_3d:"3D АРХИТЕКТУРА",nav_show:"ВИТРИНА",nav_est:"БААЛАР",cta_connect:"БАЙЛАНЫШ",eyebrow:"TAPFLOW 3D // МЕЙКИНДИК ВЕБ АРХИТЕКТУРА",h1:"ТЕРЕҢ ТҮЗҮЛГӨН<br>3D СИСТЕМАЛАР",lead:"Ылдый сыдырыңыз — 3D телефон 4 катмарга бөлүнөт: Mini App UI, Aiogram 3, 24/7 сервер жана Titanium корпус.",btn_explode:"3D АЖЫРАТУУ →",btn_mini:"MINI APP АЧУУ ↗",scroll_cue:"3D КӨРҮҮ ҮЧҮН ЫЛДЫЙ СЫДЫРЫҢЫЗ ↓",rack_h2:"ИНТЕРАКТИВДҮҮ ВИТРИНА",rack_p:"ЖАНДУУ ДЕМОНУ АЧУУ ҮЧҮН МОДУЛДУ БАСЫҢЫЗ",c1_p:"Сулуулук салону үчүн брондоо консолу — 1 секундда Telegramга түшөт.",c2_p:"Барбершоп үчүн 14:00 / 15:30 / 17:00 жандуу убакыт слоттору.",c3_p:"@MaftunbekAIBot менен иштеген Telegram Mini App кофе дүкөнү.",c4_p:"Эки экрандуу бот симулятору.",c5_p:"1,000 товарды Excelге чыгаруучу Python парсер.",c6_p:"Telegramдагы 24/7 автоматтык сатуу консультанты.",est_h2:"СИСТЕМАҢЫЗДЫ ТҮЗҮҢҮЗ",est_cta:"TELEGRAMДАН БАЙЛАНЫШУУ ↗"},
+  kk:{nav_3d:"3D АРХИТЕКТУРА",nav_show:"ВИТРИНА",nav_est:"БАҒАЛАР",cta_connect:"БАЙЛАНЫС",eyebrow:"TAPFLOW 3D // КЕҢІСТІКТІК ВЕБ АРХИТЕКТУРА",h1:"ТЕРЕҢ ЖАСАЛҒАН<br>3D ЖҮЙЕЛЕР",lead:"Төмен сырғытыңыз — 3D телефон 4 қабатқа бөлінеді: Mini App UI, Aiogram 3, 24/7 қозғалтқыш және Titanium корпус.",btn_explode:"3D БӨЛУ →",btn_mini:"MINI APP АШУ ↗",scroll_cue:"3D ҚАБАТТАРЫН АШУ ҮШІН ТӨМЕН СЫРҒЫТЫҢЫЗ ↓",rack_h2:"ИНТЕРАКТИВТІ ВИТРИНА",rack_p:"ТІКЕЛЕЙ ДЕМОНЫ АШУ ҮШІН МОДУЛЬДІ БАСЫҢЫЗ",c1_p:"Сұлулық салонына арналған брондау консолі — 1 секундта Telegramға түседі.",c2_p:"Барбершопқа арналған 14:00 / 15:30 / 17:00 тікелей слоттар.",c3_p:"@MaftunbekAIBot-пен байланысқан Telegram Mini App кофе дүкені.",c4_p:"Қос экранды бот симуляторы.",c5_p:"1,000 тауарды Excel-ге шығаратын Python парсер.",c6_p:"Telegram-дағы 24/7 автоматты сату кеңесшісі.",est_h2:"ЖҮЙЕҢІЗДІ ЖИНАҢЫЗ",est_cta:"TELEGRAM-ДА ТАПСЫРЫС БЕРУ ↗"}
 };
-
-const DEVICES = {
-  miniapp:{hdr:"ROAST & CO.",img:"img/coffee-bento-hero.jpg",title:"ROAST & CO.",price:"$4.80",desc:"Single-origin double espresso · Telegram WebApp native checkout.",specs:[["BREW RATIO","1:2.0 // 38G"],["BOT ENGINE","AIOGRAM 3"],["CHECKOUT","1-TAP SENDDATA"]],btn:"ORDER NOW",url:"miniapp/"},
-  salon:{hdr:"LUMIÈRE SALON",img:"img/salon-bento-hero.jpg",title:"SILK BALAYAGE",price:"$85.00",desc:"Senior colorist Alina · 3-tap booking lands straight in Telegram.",specs:[["DURATION","120 MIN"],["NEXT SLOT","TODAY 14:30"],["DISPATCH","TELEGRAM BOT"]],btn:"OPEN SALON",url:"salon/"},
-  barber:{hdr:"NOIR BARBER",img:"img/barber-bento-hero.jpg",title:"SKIN FADE + BEARD",price:"$38.00",desc:"Master Barber Timur · Hot towel & straight razor finish.",specs:[["CHAIR","NO. 02 // OPEN"],["NEXT SLOT","TODAY 15:30"],["CONFIRM","INSTANT TG"]],btn:"BOOK CHAIR",url:"barber/"},
-  bot:{hdr:"@MAFTUNBEKSHOPBOT",img:"img/coffee-bento-hero.jpg",title:"LIVE BOT ENGINE",price:"24/7",desc:"Automated inline catalog, cart, and instant owner order telemetry.",specs:[["STACK","PYTHON AIOGRAM"],["DB","SQLITE ACID"],["UPTIME","99.9% VPS"]],btn:"RUN SIMULATOR",url:"bot-demo/"}
-};
-
 let lang = (() => {
   const q = new URLSearchParams(location.search).get("lang");
   if (q && I18N[q]) return q;
@@ -671,8 +389,7 @@ function applyLang(l){
   try { localStorage.setItem("mdev_lang", lang); } catch(_){}
   const d = I18N[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = d[el.dataset.i18n];
-    if (!v) return;
+    const v = d[el.dataset.i18n]; if (!v) return;
     if (el.dataset.i18n === "h1") el.innerHTML = v; else el.textContent = v;
   });
   document.querySelectorAll(".lang-rack button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
@@ -680,89 +397,7 @@ function applyLang(l){
 document.querySelectorAll(".lang-rack button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
 applyLang(lang);
 
-// Mini Calendar (Salon)
-const calEl = document.getElementById("miniCal");
-for (let i = 1; i <= 21; i++) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "cal-cell" + (i === 11 ? " picked" : ([4,8,15,18].includes(i) ? " hot" : ""));
-  b.setAttribute("aria-label", "Day " + i);
-  b.onclick = () => {
-    calEl.querySelectorAll(".cal-cell").forEach(c => c.classList.remove("picked"));
-    b.classList.add("picked");
-  };
-  calEl.appendChild(b);
-}
-
-// Mini Barber Slots
-document.querySelectorAll("#miniBarberSlots .slot-key").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("#miniBarberSlots .slot-key").forEach(x => x.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("barberStatus").textContent = "CONFIRMED · " + btn.dataset.slot;
-  };
-});
-
-// Center Phone Mode Switcher
-let currentUrl = "miniapp/";
-function setPhoneMode(mode){
-  const m = DEVICES[mode] || DEVICES.miniapp;
-  currentUrl = m.url;
-  document.getElementById("phHeader").textContent = m.hdr;
-  document.getElementById("phImg").src = m.img;
-  document.getElementById("phTitle").textContent = m.title;
-  document.getElementById("phPrice").textContent = m.price;
-  document.getElementById("phDesc").textContent = m.desc;
-  document.getElementById("phBtnTxt").textContent = m.btn;
-  document.getElementById("phSpecs").innerHTML = m.specs.map(r => `<div class="ph-spec-row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
-  document.querySelectorAll("#stageDock button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
-}
-document.querySelectorAll("#stageDock button").forEach(b => b.onclick = () => setPhoneMode(b.dataset.mode));
-
-// Live Orders Counter + Phone CTA
-let orders = 1482, engineOn = true;
-const ordEl = document.getElementById("ordersCount");
-function bumpOrder(){
-  orders++;
-  ordEl.textContent = orders.toLocaleString();
-  if (window.gsap) gsap.fromTo(ordEl, { scale: 1.06, color: "#ff4d00" }, { scale: 1, color: "#f4f5f3", duration: 0.35 });
-}
-document.getElementById("phActionBtn").onclick = () => { bumpOrder(); setTimeout(() => { location.href = currentUrl; }, 220); };
-setInterval(() => {
-  if (!engineOn) return;
-  if (Math.random() > 0.45) bumpOrder();
-  document.getElementById("latencyTxt").textContent = "LATENCY // " + (9 + Math.floor(Math.random() * 6)) + "MS";
-}, 4200);
-
-// Hardware Toggle Switches
-["tgEngine","tgTelemetry","tgScraper","tgSync"].forEach(id => {
-  const el = document.getElementById(id);
-  const flip = () => {
-    const on = el.classList.toggle("on");
-    el.setAttribute("aria-checked", on ? "true" : "false");
-    if (id === "tgEngine") {
-      engineOn = on;
-      document.getElementById("sysLed").classList.toggle("off", !on);
-      document.getElementById("ordLed").classList.toggle("off", !on);
-      document.getElementById("sysStatus").textContent = on ? "SYS.04 // ONLINE" : "SYS.04 // STANDBY";
-    }
-  };
-  el.onclick = flip;
-  el.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
-});
-
-// Excel Scraper Hardware Equalizer Bars
-const eqHeights = [46,72,58,86,40,66,92,52,78,62,88,48,96,68];
-const eqEl = document.getElementById("eqBars");
-eqEl.innerHTML = eqHeights.map((h, i) => `<div class="eq-col"><div class="eq-fill ${i % 2 === 0 ? 'org' : 'wht'}" style="height:${h}%"></div></div>`).join("");
-setInterval(() => {
-  if (!document.getElementById("tgScraper").classList.contains("on")) return;
-  eqEl.querySelectorAll(".eq-fill").forEach(bar => {
-    bar.style.height = (28 + Math.floor(Math.random() * 68)) + "%";
-  });
-}, 2400);
-
-// Hardware Estimator
+// --- Hardware Estimator ---
 function calcEst(){
   let sum = 0, days = 0;
   document.querySelectorAll("#estGrid .est-opt.on").forEach(b => { sum += +b.dataset.price; days += +b.dataset.days; });
@@ -772,6 +407,381 @@ function calcEst(){
 }
 document.querySelectorAll("#estGrid .est-opt").forEach(b => b.onclick = () => { b.classList.toggle("on"); calcEst(); });
 calcEst();
+
+// --- Procedural Canvas Textures for the 4 Exploded 3D Layers ---
+function makeRoundedShape(w, h, r){
+  const s = new THREE.Shape();
+  const x = -w/2, y = -h/2;
+  s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r);
+  s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r);
+  s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y);
+  return s;
+}
+
+function makeUITexture(){
+  const c = document.createElement("canvas"); c.width = 512; c.height = 1024;
+  const g = c.getContext("2d");
+  // Dark glass OLED surface
+  const bg = g.createLinearGradient(0,0,512,1024);
+  bg.addColorStop(0,"#141822"); bg.addColorStop(1,"#0b0d13");
+  g.fillStyle = bg; g.fillRect(0,0,512,1024);
+  // Subtle grid
+  g.strokeStyle = "rgba(255,255,255,0.05)"; g.lineWidth = 1;
+  for(let x=0;x<512;x+=32){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,1024); g.stroke(); }
+  for(let y=0;y<1024;y+=32){ g.beginPath(); g.moveTo(0,y); g.lineTo(512,y); g.stroke(); }
+  // Dynamic island + status bar
+  g.fillStyle = "#040507"; g.beginPath(); g.roundRect(186,28,140,30,15); g.fill();
+  g.fillStyle = "#e2e8f0"; g.font = "bold 20px monospace"; g.fillText("9:41",36,50); g.fillText("5G",444,50);
+  // Header
+  g.fillStyle = "#ff4d00"; g.font = "bold 18px monospace"; g.fillText("SYS.03 // MINI APP",36,112);
+  g.fillStyle = "#ffffff"; g.font = "bold 44px sans-serif"; g.fillText("ROAST & CO.",36,162);
+  // Featured Card
+  g.fillStyle = "rgba(255,255,255,0.07)"; g.strokeStyle = "rgba(255,255,255,0.16)"; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(32,196,448,240,26); g.fill(); g.stroke();
+  // Espresso glow circle inside card
+  const rg = g.createRadialGradient(256,316,12,256,316,110);
+  rg.addColorStop(0,"rgba(255,140,56,0.9)"); rg.addColorStop(0.55,"rgba(120,62,24,0.6)"); rg.addColorStop(1,"rgba(15,17,22,0)");
+  g.fillStyle = rg; g.beginPath(); g.arc(256,316,110,0,Math.PI*2); g.fill();
+  g.fillStyle = "#181a20"; g.strokeStyle = "#f4f5f3"; g.lineWidth = 4; g.beginPath(); g.arc(256,316,52,0,Math.PI*2); g.fill(); g.stroke();
+  g.fillStyle = "#c97a3a"; g.beginPath(); g.arc(256,316,38,0,Math.PI*2); g.fill();
+  // Two Bento Metric Tiles
+  g.fillStyle = "rgba(255,255,255,0.06)"; g.strokeStyle = "rgba(255,255,255,0.14)"; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(32,462,214,190,22); g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(266,462,214,190,22); g.fill(); g.stroke();
+  g.fillStyle = "#94a3b8"; g.font = "bold 16px monospace"; g.fillText("LIVE ORDERS",52,502); g.fillText("ACCURACY",286,502);
+  g.fillStyle = "#ffffff"; g.font = "bold 46px monospace"; g.fillText("1,482",52,566);
+  g.fillStyle = "#ff4d00"; g.fillText("99.8%",286,566);
+  // Sparkline
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 4; g.beginPath();
+  g.moveTo(52,616); g.lineTo(94,598); g.lineTo(132,612); g.lineTo(174,582); g.lineTo(222,592); g.stroke();
+  // Equalizer bars
+  for(let i=0;i<7;i++){
+    const bh = 28 + ((i*19)%58);
+    g.fillStyle = i%2===0 ? "#ff4d00" : "#e2e8f0";
+    g.fillRect(286 + i*24, 628-bh, 14, bh);
+  }
+  // Spec rows
+  g.fillStyle = "rgba(255,255,255,0.05)"; g.beginPath(); g.roundRect(32,678,448,150,22); g.fill();
+  g.fillStyle = "#94a3b8"; g.font = "18px monospace";
+  g.fillText("BOT ENGINE",54,724); g.fillText("DATABASE",54,766); g.fillText("CHECKOUT",54,808);
+  g.fillStyle = "#ffffff"; g.font = "bold 18px monospace";
+  g.fillText("AIOGRAM 3",340,724); g.fillText("SQLITE",340,766); g.fillText("1-TAP",340,808);
+  // Signal Orange ORDER CTA
+  const cg = g.createLinearGradient(32,860,480,940);
+  cg.addColorStop(0,"#ff6a26"); cg.addColorStop(1,"#ff4d00");
+  g.fillStyle = cg; g.beginPath(); g.roundRect(32,862,448,84,22); g.fill();
+  g.fillStyle = "#ffffff"; g.font = "bold 26px monospace"; g.fillText("ORDER NOW  ↗",158,914);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
+}
+
+function makeCoreTexture(){
+  const c = document.createElement("canvas"); c.width = 512; c.height = 1024;
+  const g = c.getContext("2d");
+  g.clearRect(0,0,512,1024);
+  const rad = g.createRadialGradient(256,512,10,256,512,340);
+  rad.addColorStop(0,"rgba(255,140,40,0.92)"); rad.addColorStop(0.35,"rgba(255,77,0,0.48)"); rad.addColorStop(1,"rgba(255,77,0,0.06)");
+  g.fillStyle = rad; g.fillRect(0,0,512,1024);
+  // Concentric energy rings
+  g.strokeStyle = "rgba(255,170,95,0.85)"; g.lineWidth = 3;
+  [64,116,174,232].forEach(r => { g.beginPath(); g.arc(256,512,r,0,Math.PI*2); g.stroke(); });
+  // Radial neural lines & glowing nodes
+  g.strokeStyle = "rgba(255,120,40,0.55)"; g.lineWidth = 2;
+  for(let a=0;a<12;a++){
+    const ang = (a/12)*Math.PI*2;
+    const x1 = 256 + Math.cos(ang)*64, y1 = 512 + Math.sin(ang)*64;
+    const x2 = 256 + Math.cos(ang)*245, y2 = 512 + Math.sin(ang)*360;
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+    g.fillStyle = "#ffd6a8"; g.beginPath(); g.arc(x2,y2,5,0,Math.PI*2); g.fill();
+  }
+  // Border glow
+  g.strokeStyle = "#ff6a26"; g.lineWidth = 8; g.strokeRect(10,10,492,1004);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}
+
+function makePCBTexture(){
+  const c = document.createElement("canvas"); c.width = 512; c.height = 1024;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0e1520"; g.fillRect(0,0,512,1024);
+  // Copper / Cyan circuit traces
+  g.strokeStyle = "rgba(56,189,248,0.45)"; g.lineWidth = 3;
+  for(let i=0;i<36;i++){
+    const x = 28 + (i*13)%456;
+    g.beginPath(); g.moveTo(x,30); g.lineTo(x,280+(i*29)%320); g.lineTo(x+32,330+(i*29)%320); g.lineTo(x+32,980); g.stroke();
+  }
+  g.strokeStyle = "rgba(255,140,60,0.42)"; g.lineWidth = 2;
+  for(let j=0;j<18;j++){
+    const y = 60 + j*52;
+    g.beginPath(); g.moveTo(24,y); g.lineTo(488,y); g.stroke();
+  }
+  // Central silicon processor chip
+  g.fillStyle = "#181d26"; g.strokeStyle = "#d4a359"; g.lineWidth = 5;
+  g.fillRect(156,396,200,200); g.strokeRect(156,396,200,200);
+  g.fillStyle = "#f5f6f4"; g.font = "bold 24px monospace"; g.fillText("TAPFLOW",204,486);
+  g.fillStyle = "#ff4d00"; g.font = "bold 18px monospace"; g.fillText("24/7 CORE",206,518);
+  // Gold solder pads
+  g.fillStyle = "#e5b95c";
+  for(let p=0;p<10;p++){
+    g.fillRect(166+p*18,382,8,10); g.fillRect(166+p*18,600,8,10);
+    g.fillRect(142,406+p*18,10,8); g.fillRect(360,406+p*18,10,8);
+  }
+  // Smaller IC modules
+  g.fillStyle = "#11161f"; g.strokeStyle = "#475569"; g.lineWidth = 3;
+  [[48,140,120,140],[344,140,120,140],[48,720,160,180],[280,720,180,120]].forEach(([x,y,w,h]) => {
+    g.fillRect(x,y,w,h); g.strokeRect(x,y,w,h);
+  });
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
+}
+
+// --- Build True Three.js WebGL2 Exploded 3D Device ---
+const canvas = document.getElementById("scene3d");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+} catch(e) {
+  document.getElementById("webglBadge").textContent = "2D FALLBACK";
+}
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 1.8, 11.4);
+
+  // Studio Lighting (Key + Signal Orange Rim + Cool Ice Rim)
+  scene.add(new THREE.AmbientLight(0xdbeafe, 0.55));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(5, 8, 6);
+  scene.add(keyLight);
+  const orangeRim = new THREE.PointLight(0xff4d00, 9.5, 16, 1.6);
+  orangeRim.position.set(1.2, 0.4, 2.6);
+  scene.add(orangeRim);
+  const cyanRim = new THREE.DirectionalLight(0x38bdf8, 1.6);
+  cyanRim.position.set(-6, 3, -4);
+  scene.add(cyanRim);
+
+  // Master Isometric Device Group (initialized directly to flat-isometric pose for Frame 1)
+  const deviceGroup = new THREE.Group();
+  deviceGroup.rotation.set(-1.08, 0.22, -0.54);
+  scene.add(deviceGroup);
+
+  const W = 2.65, H = 5.2, R = 0.36;
+  const plateGeo = new THREE.PlaneGeometry(W - 0.12, H - 0.12);
+
+  // LAYER 01: UI LAYER (Translucent OLED Glass Screen + Bezel)
+  const layerUI = new THREE.Group();
+  const uiGlass = new THREE.Mesh(
+    new THREE.BoxGeometry(W, H, 0.06),
+    new THREE.MeshPhysicalMaterial({ color: 0x1e2430, metalness: 0.2, roughness: 0.12, transparent: true, opacity: 0.72, clearcoat: 1 })
+  );
+  const uiFace = new THREE.Mesh(
+    plateGeo,
+    new THREE.MeshBasicMaterial({ map: makeUITexture(), transparent: true, opacity: 0.94 })
+  );
+  uiFace.position.z = 0.036;
+  layerUI.add(uiGlass, uiFace);
+  deviceGroup.add(layerUI);
+
+  // LAYER 02: AIOGRAM CORE (Glowing Signal Orange Holographic Signal Plate)
+  const layerCore = new THREE.Group();
+  const corePlate = new THREE.Mesh(
+    plateGeo,
+    new THREE.MeshBasicMaterial({ map: makeCoreTexture(), transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+  );
+  const coreFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(W, H, 0.03),
+    new THREE.MeshStandardMaterial({ color: 0xff4d00, emissive: 0xff4d00, emissiveIntensity: 0.7, transparent: true, opacity: 0.28, roughness: 0.2 })
+  );
+  const coreRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.62, 0.025, 16, 48),
+    new THREE.MeshBasicMaterial({ color: 0xff8c42 })
+  );
+  coreRing.position.z = 0.03;
+  layerCore.add(coreFrame, corePlate, coreRing);
+  deviceGroup.add(layerCore);
+
+  // LAYER 03: 24/7 ENGINE (Anodized PCB Motherboard + Raised Silicon CPU & Components)
+  const layerPCB = new THREE.Group();
+  const pcbBoard = new THREE.Mesh(
+    new THREE.BoxGeometry(W - 0.12, H - 0.12, 0.07),
+    new THREE.MeshStandardMaterial({ map: makePCBTexture(), metalness: 0.55, roughness: 0.35 })
+  );
+  const cpuChip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.95, 0.95, 0.14),
+    new THREE.MeshStandardMaterial({ color: 0x1e2530, metalness: 0.85, roughness: 0.22 })
+  );
+  cpuChip.position.set(0, 0.08, 0.07);
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
+  [[-0.75,1.45],[0.75,1.45],[-0.7,-1.35],[0.72,-1.25]].forEach(([x,y]) => {
+    const ic = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 0.11), capMat);
+    ic.position.set(x, y, 0.05);
+    layerPCB.add(ic);
+  });
+  layerPCB.add(pcbBoard, cpuChip);
+  deviceGroup.add(layerPCB);
+
+  // LAYER 04: TITANIUM CHASSIS (Brushed Extruded Unibody Shell + Triple Camera Island)
+  const layerShell = new THREE.Group();
+  const shellGeo = new THREE.ExtrudeGeometry(makeRoundedShape(W, H, R), {
+    depth: 0.24, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 4
+  });
+  shellGeo.center();
+  const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x7b7f87, metalness: 0.92, roughness: 0.28 });
+  const shellMesh = new THREE.Mesh(shellGeo, titaniumMat);
+  const innerWell = new THREE.Mesh(
+    new THREE.BoxGeometry(W - 0.24, H - 0.24, 0.16),
+    new THREE.MeshStandardMaterial({ color: 0x14161b, metalness: 0.5, roughness: 0.6 })
+  );
+  innerWell.position.z = 0.07;
+  // Triple camera lenses on top-right
+  const lensMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.95, roughness: 0.08 });
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0xb0b5be, metalness: 0.95, roughness: 0.2 });
+  [[0.58,1.72],[0.58,1.18],[0.08,1.45]].forEach(([lx,ly]) => {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 24), ringMat);
+    r.rotation.x = Math.PI/2; r.position.set(lx, ly, 0.14);
+    const l = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.14, 24), lensMat);
+    l.rotation.x = Math.PI/2; l.position.set(lx, ly, 0.14);
+    layerShell.add(r, l);
+  });
+  layerShell.add(shellMesh, innerWell);
+  deviceGroup.add(layerShell);
+
+  // Subtle floating 3D signal particles around the core
+  const pCount = 90;
+  const pPos = new Float32Array(pCount * 3);
+  for(let i=0;i<pCount;i++){
+    pPos[i*3] = (Math.random()-0.5)*4.2;
+    pPos[i*3+1] = (Math.random()-0.5)*5.6;
+    pPos[i*3+2] = (Math.random()-0.5)*3.4;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xff6a26, size: 0.045, transparent: true, opacity: 0.65 }));
+  deviceGroup.add(particles);
+
+  // Resize Handler
+  function resize(){
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    const isMob = w < 960;
+    deviceGroup.position.set(isMob ? 0 : 1.65, isMob ? -0.52 : 0.12, 0);
+    deviceGroup.scale.setScalar(isMob ? 0.56 : 0.84);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  // Scroll + Manual Explode + Cursor Interaction
+  let targetExplode = 0.62, currentExplode = 0.62, manualBoost = 0;
+  let pointerX = 0, pointerY = 0, dragRotY = 0, isDragging = false, lastX = 0;
+  const track = document.querySelector(".stage-track");
+
+  function updateFromScroll(){
+    const rect = track.getBoundingClientRect();
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const prog = Math.min(1, Math.max(0, -rect.top / scrollable));
+    // Smooth bell curve: starts nicely exploded (0.55), peaks at 1.0 mid-scroll, reassembles to 0.06 at bottom!
+    let ex;
+    if (prog < 0.55) ex = 0.55 + (prog / 0.55) * 0.45;
+    else ex = 1.0 - ((prog - 0.55) / 0.45) * 0.94;
+    targetExplode = Math.min(1.05, Math.max(0.05, ex + manualBoost));
+
+    const pct = Math.round(Math.min(100, targetExplode * 100));
+    document.getElementById("phasePct").textContent = `EXPLODE: ${pct}%`;
+    const codeEl = document.getElementById("phaseCode"), titleEl = document.getElementById("phaseTitle"), descEl = document.getElementById("phaseDesc");
+    if (prog < 0.22) {
+      codeEl.textContent = "LAYER 01 // UI LAYER";
+      titleEl.textContent = "ROAST & CO. MINI APP + GLASS UI";
+      descEl.textContent = "Native Telegram WebApp storefront with instant cart, custom SVG icons & 60 FPS animations.";
+    } else if (prog < 0.48) {
+      codeEl.textContent = "LAYER 02 // AIOGRAM CORE";
+      titleEl.textContent = "SIGNAL-ORANGE BOT DISPATCH ENGINE";
+      descEl.textContent = "Server-side price validation, zero-trust checkout, and 1-second owner telemetry alerts.";
+    } else if (prog < 0.76) {
+      codeEl.textContent = "LAYER 03 // 24/7 ENGINE";
+      titleEl.textContent = "SQLITE VAULT & PYTHON DATA PIPELINE";
+      descEl.textContent = "Persistent ACID database, automated Excel scrapers, and 24/7 VPS watchdog uptime.";
+    } else {
+      codeEl.textContent = "LAYER 04 // ASSEMBLED SYSTEM";
+      titleEl.textContent = "READY TO LAUNCH IN 2–7 DAYS";
+      descEl.textContent = "All layers lock back into one unified digital product. Scroll below to test all 6 live demos.";
+    }
+    document.getElementById("scrollCue").style.opacity = prog > 0.85 ? "0" : "1";
+  }
+  window.addEventListener("scroll", updateFromScroll, { passive: true });
+  updateFromScroll();
+
+  document.getElementById("explodeToggleBtn").onclick = () => {
+    manualBoost = manualBoost > 0.2 ? -0.5 : 0.4;
+    updateFromScroll();
+  };
+
+  window.addEventListener("pointermove", e => {
+    pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (isDragging) { dragRotY += (e.clientX - lastX) * 0.008; lastX = e.clientX; }
+  });
+  canvas.addEventListener("pointerdown", e => { isDragging = true; lastX = e.clientX; });
+  window.addEventListener("pointerup", () => { isDragging = false; });
+
+  const pins = [
+    { el: document.getElementById("pin0"), obj: layerUI },
+    { el: document.getElementById("pin1"), obj: layerCore },
+    { el: document.getElementById("pin2"), obj: layerPCB },
+    { el: document.getElementById("pin3"), obj: layerShell },
+  ];
+  const projVec = new THREE.Vector3();
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = 0, lastNow = performance.now();
+
+  function animate(now){
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    if (!rm) t += dt;
+
+    currentExplode += (targetExplode - currentExplode) * 0.09;
+    const gap = 0.14 + currentExplode * 1.15;
+    layerUI.position.z    =  gap * 1.55;
+    layerCore.position.z  =  gap * 0.52;
+    layerPCB.position.z   = -gap * 0.52;
+    layerShell.position.z = -gap * 1.55;
+
+    // Iconic flat-isometric 3D exploded stack matching reference comp
+    const baseRx = -1.08 + pointerY * 0.12;
+    const baseRy =  0.22 + pointerX * 0.18 + dragRotY + Math.sin(t * 0.6) * 0.04;
+    const baseRz = -0.54;
+    deviceGroup.rotation.x += (baseRx - deviceGroup.rotation.x) * 0.08;
+    deviceGroup.rotation.y += (baseRy - deviceGroup.rotation.y) * 0.08;
+    deviceGroup.rotation.z += (baseRz - deviceGroup.rotation.z) * 0.08;
+
+    coreRing.rotation.z = t * 0.9;
+    orangeRim.intensity = 7.5 + currentExplode * 6.5 + Math.sin(t * 2.6) * 1.2;
+    particles.rotation.y = t * 0.14;
+
+    renderer.render(scene, camera);
+
+    // Project 3D layer edges to HTML callout pins with clean vertical spacing
+    if (window.innerWidth >= 960) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      pins.forEach(({ el, obj }, idx) => {
+        projVec.set(W * 0.52, -H * 0.12, 0);
+        obj.localToWorld(projVec);
+        projVec.project(camera);
+        const sx = (projVec.x * 0.5 + 0.5) * w;
+        const sy = (-projVec.y * 0.5 + 0.5) * h;
+        el.style.left = Math.min(w - 220, Math.max(w * 0.62, sx + 12)) + "px";
+        el.style.top = Math.min(h - 48, Math.max(108, sy)) + "px";
+        el.style.opacity = currentExplode > 0.18 ? "1" : "0";
+      });
+    }
+  }
+  requestAnimationFrame(animate);
+}
 
 if (window.Lenis) new Lenis({ autoRaf: true, lerp: 0.1 });
 </script>
