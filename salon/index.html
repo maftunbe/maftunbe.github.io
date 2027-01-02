@@ -1,337 +1,295 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LUMIÈRE SALON — Tactile Booking Console (TapFlow Studio)</title>
-<meta name="description" content="Tactile Bento OS booking console for Lumière Beauty Salon with live treatment menu, interactive date matrix, and 1-second Telegram appointment dispatch.">
+<title>Lumière Beauty Salon — Go'zallik Saloni Jonli Demosi (TapFlow)</title>
+<meta name="description" content="Go'zallik saloni uchun zamonaviy yorug' editorial sayt: xizmat filtrlari, usta va vaqtni 3 bosishda tanlash va Telegramga 1 soniyada tushish.">
 <link rel="icon" type="image/png" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#0b0c0f;--chassis:#13151a;--well:#0f1116;--slot:#1d2028;
-    --border:rgba(255,255,255,.085);--border-hi:rgba(255,255,255,.18);
-    --ink:#f4f5f3;--muted:#8a909b;--dim:#59606d;
-    --accent:#ff5a2c;--accent-hi:#ff744d;--accent-glow:rgba(255,90,44,.38);
-    --led:#22c55e;--r-panel:18px;
+    --bg:#faf6f1;--card:#ffffff;--soft:#f3ebe2;
+    --ink:#24141b;--muted:#6e5560;--line:rgba(36,20,27,.11);
+    --rose:#c85a53;--rose-h:#b34942;--plum:#24141b;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{background:var(--void);width:100%;overflow-x:clip}
-  body{
-    font-family:"Inter",system-ui,sans-serif;
-    background:radial-gradient(840px 460px at 80% -100px, rgba(255,90,44,.08), transparent 65%), var(--void);
-    color:var(--ink);line-height:1.5;min-height:100vh;width:100%;overflow-x:clip;
-  }
-  .disp{font-family:"Barlow Condensed","Inter",sans-serif;letter-spacing:.02em;text-transform:uppercase;line-height:.95}
-  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+  html{scroll-behavior:smooth;background:var(--bg);width:100%;overflow-x:clip}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;width:100%;overflow-x:clip}
+  h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:.98;letter-spacing:-.015em}
   a{color:inherit;text-decoration:none}
   button,input,select{font:inherit;color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 
-  .shell{max-width:1280px;margin:0 auto;padding:16px 18px 64px;display:grid;gap:14px}
-  .hw-panel{
-    position:relative;background:linear-gradient(180deg,#16181e 0%,#121419 100%);
-    border:1px solid var(--border);border-radius:var(--r-panel);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 18px 42px -24px rgba(0,0,0,.85);
-    overflow:hidden;
-  }
-  .ticks-top{position:absolute;top:14px;right:18px;width:84px;height:8px;opacity:.32;pointer-events:none;background:repeating-linear-gradient(90deg, rgba(255,255,255,.7) 0 1px, transparent 1px 6px)}
+  /* Top TapFlow Demo Strip */
+  .demo-bar{background:#1d1217;color:#f7ece6;font-size:12.5px;padding:9px 0}
+  .demo-in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .demo-back{font-weight:700;color:#f5c5b8}
+  .demo-right{display:flex;align-items:center;gap:10px}
+  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.1);border-radius:8px;padding:2px}
+  .lang-sw button{background:transparent;border:0;color:#d6c4bc;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+  .lang-sw button.active{background:#fff;color:#1d1217}
+  .order-pill{background:var(--rose);color:#fff;padding:5px 12px;border-radius:999px;font-weight:700;font-size:11.5px}
 
-  .cmd-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    padding:10px 14px;position:sticky;top:10px;z-index:70;
-    background:rgba(19,21,26,.9);backdrop-filter:blur(16px);
-  }
-  .cmd-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .back-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:var(--well);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted)}
-  .back-btn:hover{color:var(--ink);border-color:var(--border-hi)}
-  .brand{display:inline-flex;align-items:center;gap:9px}
-  .brand-mark{width:28px;height:28px;border-radius:7px;background:var(--well);border:1px solid var(--border-hi);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:800;color:var(--accent)}
-  .brand b{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.08em}
-  .sys-pill{display:inline-flex;align-items:center;gap:7px;background:var(--well);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:10.5px;color:var(--muted)}
-  .led{width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
+  /* Salon Editorial Header */
+  .site-nav{position:sticky;top:0;z-index:60;background:rgba(250,246,241,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:inline-flex;align-items:center;gap:10px}
+  .brand-circle{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rose);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:700;color:var(--rose)}
+  .brand span{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.14em;font-weight:700}
+  .nav-links{display:flex;gap:24px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
 
-  .cmd-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .lang-rack{display:inline-flex;gap:2px;background:var(--well);border:1px solid var(--border);border-radius:8px;padding:2px}
-  .lang-rack button{background:transparent;border:0;color:var(--muted);padding:4px 7px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer}
-  .lang-rack button.active{background:var(--slot);color:var(--ink)}
-  .btn-accent{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:#fff;
-    border:1px solid rgba(255,140,100,.45);border-radius:10px;padding:9px 16px;
-    font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
-    box-shadow:0 8px 22px -6px var(--accent-glow);
-  }
-  .btn-hw{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    background:var(--slot);color:var(--ink);border:1px solid var(--border-hi);border-radius:10px;
-    padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
-  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:13.5px;border:0;cursor:pointer;transition:all .16s}
+  .btn-plum{background:var(--plum);color:#fff}
+  .btn-plum:hover{background:#3a202c;transform:translateY(-1px)}
+  .btn-rose{background:var(--rose);color:#fff}
+  .btn-rose:hover{background:var(--rose-h)}
+  .btn-outline{background:var(--card);border:1px solid var(--line);color:var(--ink)}
 
-  /* Hero Bento Grid */
-  .hero-bento{display:grid;grid-template-columns:1.05fr 1.15fr;gap:14px;align-items:stretch}
-  .hero-left{padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-  .hero-left h1{font-size:clamp(46px, 5.2vw, 72px);font-weight:800}
-  .hero-left h1 span{color:var(--accent)}
-  .hero-lead{font-size:14px;color:var(--muted);max-width:48ch;margin-top:10px}
-  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .kpi-box{background:var(--well);border:1px solid var(--border);border-radius:12px;padding:12px}
-  .kpi-box b{display:block;font-size:22px;color:var(--ink);line-height:1}
-  .kpi-box span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;display:block}
+  /* Hero */
+  .hero{padding:52px 0 60px;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--rose);font-size:12px;font-weight:700;letter-spacing:.05em;margin-bottom:16px}
+  .hero h1{font-size:clamp(44px, 5.8vw, 72px);margin-bottom:16px}
+  .hero h1 em{color:var(--rose);font-style:italic}
+  .hero-lead{font-size:16px;color:var(--muted);max-width:46ch;margin-bottom:26px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--rose);line-height:1}
+  .stat span{font-size:12.5px;color:var(--muted)}
 
-  .hero-stage{
-    padding:16px;display:grid;gap:12px;
-    background:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px), #101216;
-    background-size:16px 16px;
+  .hero-photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px -28px rgba(36,20,27,.28)}
+  .hero-photo img{width:100%;aspect-ratio:4/4.4;object-fit:cover;display:block}
+  .float-slot{
+    position:absolute;left:16px;right:16px;bottom:16px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid var(--line);
+    border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   }
-  .stage-img{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--border-hi)}
-  .stage-img img{width:100%;height:100%;object-fit:cover;display:block}
-  .stage-bar{
-    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-    background:var(--chassis);border:1px solid var(--border);border-radius:12px;padding:12px 14px;
-  }
-  .stage-bar b{display:block;font-size:13px;letter-spacing:.04em}
-  .stage-bar span{font-size:11px;color:var(--muted)}
+  .float-slot b{display:block;font-size:14px}
+  .float-slot span{font-size:12px;color:var(--muted)}
 
-  /* Interactive Service Menu Rack */
-  .rack-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--border)}
-  .tabs{display:inline-flex;gap:4px;background:var(--well);border:1px solid var(--border);border-radius:10px;padding:3px}
-  .tab{background:transparent;border:0;color:var(--muted);padding:7px 14px;border-radius:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-  .tab.active{background:var(--accent);color:#fff}
-  .menu-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:12px;padding:18px 20px}
-  .srv-card{
-    background:var(--well);border:1px solid var(--border);border-radius:14px;padding:16px;
-    display:flex;flex-direction:column;justify-content:space-between;gap:12px;cursor:pointer;transition:border-color .16s, transform .18s;
-  }
-  .srv-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  /* Services */
+  .sec{padding:56px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+  .sec-head h2{font-size:clamp(34px, 4.2vw, 50px)}
+  .tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+  .tab.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:16px}
+  .srv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;cursor:pointer;transition:transform .18s,border-color .18s}
+  .srv:hover{transform:translateY(-3px);border-color:var(--rose)}
   .srv-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .srv-top b{font-family:"Barlow Condensed",sans-serif;font-size:21px;letter-spacing:.04em;text-transform:uppercase}
-  .srv-top span{font-size:15px;font-weight:700;color:var(--accent)}
-  .srv-desc{font-size:12.5px;color:var(--muted)}
-  .srv-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);font-size:10.5px;color:var(--dim)}
+  .srv-top b{font-family:"Cormorant Garamond",serif;font-size:26px}
+  .srv-top span{font-weight:800;color:var(--rose);font-size:16px}
+  .srv p{font-size:13.5px;color:var(--muted)}
+  .srv-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
 
-  /* Lookbook Strip */
-  .look-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:14px}
-  .look-card{padding:10px;display:grid;gap:10px}
-  .look-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-  .look-cap{display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px;font-size:12px}
-  .look-cap span{color:var(--muted);font-size:11px}
+  /* Lookbook */
+  .look-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:18px}
+  .look{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .look img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .look-cap{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+  .look-cap span{color:var(--muted);font-size:12px}
 
-  /* Native Dialog Booking Console */
-  dialog:modal{
-    margin:auto;border:1px solid var(--border-hi);border-radius:20px;
-    background:#13151a;color:var(--ink);width:min(460px, calc(100vw - 24px));
-    padding:22px;box-shadow:0 36px 90px rgba(0,0,0,.9);overscroll-behavior:contain;
-  }
-  dialog::backdrop{background:rgba(5,6,8,.76);backdrop-filter:blur(8px);overflow:hidden;overscroll-behavior:contain}
-  .dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .dlg-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--well);cursor:pointer;display:grid;place-items:center}
-  .dlg-form{display:grid;gap:11px}
-  .dlg-form label{display:grid;gap:5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .dlg-form input,.dlg-form select{background:var(--well);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
-  .slot-grid{display:flex;gap:7px;flex-wrap:wrap}
-  .slot-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--slot);font-size:12px;font-weight:700;cursor:pointer}
-  .slot-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-  .dlg-result{display:none;background:var(--well);border:1px solid rgba(34,197,94,.45);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.55;white-space:pre-line;margin-top:8px}
+  /* Dialog */
+  dialog:modal{margin:auto;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);width:min(460px, calc(100vw - 24px));padding:24px;box-shadow:0 36px 90px rgba(36,20,27,.28)}
+  dialog::backdrop{background:rgba(36,20,27,.45);backdrop-filter:blur(6px)}
+  .dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .dlg-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-weight:700}
+  .dlg-form{display:grid;gap:12px}
+  .dlg-form label{display:grid;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .dlg-form input,.dlg-form select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--ink)}
+  .slot-grid{display:flex;gap:8px;flex-wrap:wrap}
+  .slot-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;cursor:pointer}
+  .slot-btn.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .dlg-res{display:none;margin-top:12px;background:#f4fbf6;border:1px solid #86efac;color:#14532d;border-radius:14px;padding:14px;font-size:13px;white-space:pre-line}
 
-  footer{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  /* Bottom Conversion Bar */
+  .owner-cta{background:var(--plum);color:#fff;border-radius:24px;padding:30px 28px;margin:20px 0 48px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .owner-cta h3{font-family:"Cormorant Garamond",serif;font-size:32px}
+  .owner-cta p{color:#d6c4bc;font-size:14px;margin-top:4px}
 
-  @media(max-width:920px){
-    .hero-bento,.menu-grid,.look-grid{grid-template-columns:1fr}
-    .shell{padding:10px 10px 44px}
+  @media(max-width:900px){
+    .hero,.menu-grid,.look-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero{padding:32px 0 40px}
   }
 </style>
 </head>
 <body>
-<div class="shell">
-  <header class="hw-panel cmd-bar">
-    <div class="cmd-left">
-      <a href="../" class="back-btn mono" data-i18n="back">← TAPFLOW</a>
-      <span class="brand"><span class="brand-mark">L</span><b>LUMIÈRE</b></span>
-      <span class="sys-pill mono"><i class="led"></i><span>BOOKING // LIVE</span></span>
-    </div>
-    <div class="cmd-right">
-      <div class="lang-rack mono">
-        <button type="button" data-lang="en">EN</button>
+<div class="demo-bar">
+  <div class="wrap demo-in">
+    <a href="../" class="demo-back" data-i18n="back">← Barcha demolar (TapFlow)</a>
+    <div class="demo-right">
+      <div class="lang-sw">
         <button type="button" data-lang="uz">UZ</button>
         <button type="button" data-lang="ru">RU</button>
-        <button type="button" data-lang="ky">KG</button>
-        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
-      <button type="button" class="btn-accent" data-book="" data-i18n="book_now">BOOK APPOINTMENT</button>
+      <a class="order-pill" href="https://t.me/TapFlowStudioBot?start=demo_salon" target="_blank" rel="noopener noreferrer" data-i18n="ord_top">Shunday sayt buyurtma →</a>
     </div>
-  </header>
+  </div>
+</div>
 
-  <main class="hero-bento">
-    <section class="hw-panel hero-left">
-      <span class="ticks-top" aria-hidden="true"></span>
-      <div>
-        <span class="mono" style="font-size:10.5px;color:var(--accent);letter-spacing:.12em">SYS.01 // ARCHITECTURAL BEAUTY STUDIO</span>
-        <h1 class="disp" style="margin-top:10px" data-i18n="h1">PRECISION FOR HAIR, <span>SKIN</span> &amp; RITUAL.</h1>
-        <p class="hero-lead" data-i18n="lead">Transparent service specs, senior stylists, and 3-tap tactile booking that dispatches straight to Telegram in 1 second.</p>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="btn-accent" data-book="" data-i18n="book_now">BOOK APPOINTMENT</button>
-        <a href="#services" class="btn-hw mono" data-i18n="view_menu">SERVICE MENU ↓</a>
-      </div>
-      <div class="kpi-row mono">
-        <div class="kpi-box"><b>4.9 / 5</b><span data-i18n="st_1">640+ REVIEWS</span></div>
-        <div class="kpi-box"><b>15 MIN</b><span data-i18n="st_2">FAST CONFIRM</span></div>
-        <div class="kpi-box"><b>09–21</b><span data-i18n="st_3">OPEN DAILY</span></div>
-      </div>
-    </section>
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><span class="brand-circle">L</span><span>LUMIÈRE</span></a>
+    <nav class="nav-links">
+      <a href="#services" data-i18n="nav_s">Xizmatlar</a>
+      <a href="#lookbook" data-i18n="nav_l">Ishlarimiz</a>
+    </nav>
+    <button type="button" class="btn btn-plum" data-book="" data-i18n="book">Vaqt band qilish</button>
+  </div>
+</header>
 
-    <section class="hw-panel hero-stage">
-      <div class="stage-img">
-        <img src="../img/salon-bento-hero.jpg" alt="Lumière Architectural Beauty Salon">
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow" data-i18n="eye">✦ Go'zallik saloni jonli demosi</span>
+      <h1 data-i18n="h1">Soch, <em>teri</em> va go'zallik uchun nozik hashamat.</h1>
+      <p class="hero-lead" data-i18n="lead">Aniq narxlar, tajribali ustalar va 3 bosishda onlayn yozilish — buyurtma 1 soniyada salon egasining Telegramiga tushadi.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-plum" data-book="" data-i18n="book">Vaqt band qilish</button>
+        <a href="#services" class="btn btn-outline" data-i18n="see_p">Narxlarni ko'rish ↓</a>
       </div>
-      <div class="stage-bar">
+      <div class="stats">
+        <div class="stat"><b>4.9★</b><span data-i18n="st1">640+ mamnun mijoz</span></div>
+        <div class="stat"><b>15 daq</b><span data-i18n="st2">Tezkor tasdiqlash</span></div>
+        <div class="stat"><b>09–21</b><span data-i18n="st3">Har kuni ochiq</span></div>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="../img/salon-hero.jpg" alt="Lumière go'zallik saloni interyeri">
+      <div class="float-slot">
         <div>
-          <b class="mono" data-i18n="fl_t">NEXT OPEN SLOT · 14:30</b>
-          <span data-i18n="fl_s">Senior Colorist Alina · Suite 02</span>
+          <b data-i18n="fl1">Keyingi bo'sh vaqt · 14:30</b>
+          <span data-i18n="fl2">Katta kolorist Alina · Bugun</span>
         </div>
-        <button type="button" class="btn-accent" data-book="Silk Balayage" data-i18n="fl_btn">RESERVE ↗</button>
+        <button type="button" class="btn btn-rose" style="padding:9px 18px;font-size:12.5px" data-book="Silk Balayage" data-i18n="fl_b">Band qilish</button>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <section id="services" class="hw-panel">
-    <div class="rack-head">
-      <div>
-        <span class="mono" style="font-size:10px;color:var(--accent);letter-spacing:.12em">MOD.01 // TREATMENT MATRIX</span>
-        <h2 class="disp" style="font-size:32px" data-i18n="srv_h2">CURATED SERVICES &amp; PRICING</h2>
-      </div>
-      <div class="tabs mono" id="catTabs">
-        <button type="button" class="tab active" data-cat="all" data-i18n="c_all">ALL</button>
-        <button type="button" class="tab" data-cat="hair" data-i18n="c_hair">HAIR</button>
-        <button type="button" class="tab" data-cat="nails" data-i18n="c_nails">NAILS</button>
-        <button type="button" class="tab" data-cat="skin" data-i18n="c_skin">SKIN</button>
+  <section class="sec" id="services">
+    <div class="sec-head">
+      <h2 data-i18n="srv_h">Xizmatlar va aniq narxlar</h2>
+      <div class="tabs" id="catTabs">
+        <button type="button" class="tab active" data-cat="all" data-i18n="c_all">Hammasi</button>
+        <button type="button" class="tab" data-cat="hair" data-i18n="c_hair">Soch</button>
+        <button type="button" class="tab" data-cat="nails" data-i18n="c_nails">Tirnoq</button>
+        <button type="button" class="tab" data-cat="skin" data-i18n="c_skin">Teri &amp; Qosh</button>
       </div>
     </div>
     <div class="menu-grid" id="menuGrid"></div>
   </section>
 
-  <section class="look-grid" aria-label="Salon Lookbook">
-    <article class="hw-panel look-card"><img src="../img/salon-look-1.jpg" alt="Soft Balayage" loading="lazy"><div class="look-cap"><b>SOFT BALAYAGE</b><span class="mono">ALINA · 120M</span></div></article>
-    <article class="hw-panel look-card"><img src="../img/salon-look-2.jpg" alt="Silk Blowout" loading="lazy"><div class="look-cap"><b>SILK BLOWOUT</b><span class="mono">MADINA · 60M</span></div></article>
-    <article class="hw-panel look-card"><img src="../img/salon-look-3.jpg" alt="Nude Gel Ritual" loading="lazy"><div class="look-cap"><b>NUDE GEL RITUAL</b><span class="mono">KAMOLA · 75M</span></div></article>
+  <section class="sec" id="lookbook" style="padding-top:16px">
+    <div class="sec-head"><h2 data-i18n="lb_h">Ustalarimiz ishlari</h2></div>
+    <div class="look-grid">
+      <article class="look"><img src="../img/salon-look-1.jpg" alt="Soft Balayage" loading="lazy"><div class="look-cap"><b>Soft Balayage</b><span>Alina · 120 daq</span></div></article>
+      <article class="look"><img src="../img/salon-look-2.jpg" alt="Silk Blowout" loading="lazy"><div class="look-cap"><b>Silk Blowout</b><span>Madina · 60 daq</span></div></article>
+      <article class="look"><img src="../img/salon-look-3.jpg" alt="Nude Gel Manikyur" loading="lazy"><div class="look-cap"><b>Nude Gel Manikyur</b><span>Kamola · 75 daq</span></div></article>
+    </div>
   </section>
 
-  <footer class="hw-panel mono">
-    <span>LUMIÈRE DEMO · BUILT BY TAPFLOW STUDIO</span>
-    <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">ORDER SIMILAR SYSTEM → @MAFTUNBEK_DEV</a>
-  </footer>
-</div>
+  <div class="owner-cta">
+    <div>
+      <h3 data-i18n="ow_h">Saloningiz uchun xuddi shunday sayt kerakmi?</h3>
+      <p data-i18n="ow_p">48 soat ichida sizning saloningiz nomi va narxlari bilan bepul jonli demo tayyorlab beramiz.</p>
+    </div>
+    <a class="btn btn-rose" href="https://t.me/TapFlowStudioBot?start=demo_salon" target="_blank" rel="noopener noreferrer" data-i18n="ow_b">Bepul demo so'rash →</a>
+  </div>
+</main>
 
 <dialog id="bookDlg" closedby="any" aria-labelledby="dlgTitle">
   <div class="dlg-head">
-    <h1 class="disp" id="dlgTitle" style="font-size:28px" data-i18n="dlg_h">BOOK APPOINTMENT</h1>
-    <button type="button" class="dlg-close" id="dlgClose" aria-label="Close">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
+    <h2 id="dlgTitle" style="font-size:30px" data-i18n="book">Vaqt band qilish</h2>
+    <button type="button" class="dlg-close" id="dlgClose">✕</button>
   </div>
   <form class="dlg-form" id="bookForm">
-    <label class="mono">SERVICE
+    <label>Xizmat
       <select id="fSrv">
         <option value="Silk Balayage ($85)">Silk Balayage — $85</option>
-        <option value="Architectural Cut ($45)">Architectural Cut — $45</option>
-        <option value="Nude Gel Manicure ($35)">Nude Gel Manicure — $35</option>
-        <option value="Spa Pedicure ($42)">Spa Pedicure — $42</option>
-        <option value="HydraGlow Facial ($65)">HydraGlow Facial — $65</option>
-        <option value="Brow Lamination ($30)">Brow Lamination — $30</option>
+        <option value="Soch kesish va ukladka ($45)">Soch kesish va ukladka — $45</option>
+        <option value="Nude Gel Manikyur ($35)">Nude Gel Manikyur — $35</option>
+        <option value="Spa Pedikyur ($42)">Spa Pedikyur — $42</option>
+        <option value="HydraGlow Yuz parvarishi ($65)">HydraGlow Yuz parvarishi — $65</option>
+        <option value="Qosh laminatsiyasi ($30)">Qosh laminatsiyasi — $30</option>
       </select>
     </label>
-    <label class="mono">TIME SLOT (TODAY)
-      <div class="slot-grid mono" id="slotGrid">
+    <label>Bo'sh vaqt (Bugun)
+      <div class="slot-grid" id="slotGrid">
         <button type="button" class="slot-btn active" data-slot="14:30">14:30</button>
         <button type="button" class="slot-btn" data-slot="16:00">16:00</button>
         <button type="button" class="slot-btn" data-slot="17:30">17:30</button>
         <button type="button" class="slot-btn" data-slot="19:00">19:00</button>
       </div>
     </label>
-    <label class="mono">YOUR NAME <input id="fName" required placeholder="Malika"></label>
-    <label class="mono">PHONE / TELEGRAM <input id="fPhone" required placeholder="+998 90 123 45 67"></label>
-    <button type="submit" class="btn-accent" style="width:100%" data-i18n="dlg_sub">CONFIRM &amp; SEND TO TELEGRAM</button>
+    <label>Ismingiz <input id="fName" required placeholder="Malika"></label>
+    <label>Telefon / Telegram <input id="fPhone" required placeholder="+998 90 123 45 67"></label>
+    <button type="submit" class="btn btn-plum" style="width:100%">Tasdiqlash va Telegramga yuborish</button>
   </form>
-  <div class="dlg-result mono" id="dlgRes"></div>
+  <div class="dlg-res" id="dlgRes"></div>
 </dialog>
 
-<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 <script>
 const SERVICES = [
-  {cat:"hair",name:"Silk Balayage",price:"$85",dur:"120 MIN",desc:"Hand-painted dimension with gloss toner & silk blowout."},
-  {cat:"hair",name:"Architectural Cut",price:"$45",dur:"60 MIN",desc:"Precision wash, scalp massage, and structured styling."},
-  {cat:"nails",name:"Nude Gel Manicure",price:"$35",dur:"75 MIN",desc:"Russian cuticle craft with sheer architectural builder base."},
-  {cat:"nails",name:"Spa Pedicure",price:"$42",dur:"80 MIN",desc:"Warm botanical soak, smoothing treatment & gel polish."},
-  {cat:"skin",name:"HydraGlow Facial",price:"$65",dur:"60 MIN",desc:"Deep ultrasonic cleanse, peptide infusion & LED therapy."},
-  {cat:"skin",name:"Brow Lamination",price:"$30",dur:"45 MIN",desc:"Organic brow lift, precision tint & keratin conditioning."}
+  {cat:"hair",name:"Silk Balayage",price:"$85",dur:"120 daq",desc:"Tabiiy rang o'tishi, porloq tonlash va ipak ukladka."},
+  {cat:"hair",name:"Soch kesish va ukladka",price:"$45",dur:"60 daq",desc:"Individual shakl berish, parvarish va professional quritish."},
+  {cat:"nails",name:"Nude Gel Manikyur",price:"$35",dur:"75 daq",desc:"Apparatli tozalash, mustahkamlovchi baza va nozik nude qoplama."},
+  {cat:"nails",name:"Spa Pedikyur",price:"$42",dur:"80 daq",desc:"Iliq vanna, silliqlash, massaj va chidamli gel-lak."},
+  {cat:"skin",name:"HydraGlow Yuz parvarishi",price:"$65",dur:"60 daq",desc:"Chuqur tozalash, namlantiruvchi zardob va yorqinlik terapiyasi."},
+  {cat:"skin",name:"Qosh laminatsiyasi",price:"$30",dur:"45 daq",desc:"Tabiiy shakl berish, bo'yash va keratinli parvarish."}
 ];
 const T = {
-  en:{back:"← TAPFLOW",book_now:"BOOK APPOINTMENT",h1:"PRECISION FOR HAIR, <span>SKIN</span> &amp; RITUAL.",lead:"Transparent service specs, senior stylists, and 3-tap tactile booking that dispatches straight to Telegram in 1 second.",view_menu:"SERVICE MENU ↓",st_1:"640+ REVIEWS",st_2:"FAST CONFIRM",st_3:"OPEN DAILY",fl_t:"NEXT OPEN SLOT · 14:30",fl_s:"Senior Colorist Alina · Suite 02",fl_btn:"RESERVE ↗",srv_h2:"CURATED SERVICES &amp; PRICING",c_all:"ALL",c_hair:"HAIR",c_nails:"NAILS",c_skin:"SKIN",dlg_h:"BOOK APPOINTMENT",dlg_sub:"CONFIRM &amp; SEND TO TELEGRAM"},
-  uz:{back:"← TAPFLOW",book_now:"VAQT BAND QILISH",h1:"SOCH, <span>TERI</span> VA GO'ZALLIK UCHUN ANIQLIK.",lead:"Aniq narxlar, tajribali ustalar va 3 bosishda yozilish — buyurtma 1 soniyada salon egasining Telegramiga tushadi.",view_menu:"XIZMATLAR ↓",st_1:"640+ MIJOZ",st_2:"TEZ TASDIQLASH",st_3:"HAR KUNI OCHIQ",fl_t:"KEYINGI BO'SH VAQT · 14:30",fl_s:"Katta kolorist Alina · Xona 02",fl_btn:"BAND QILISH ↗",srv_h2:"XIZMATLAR VA ANIQ NARXLAR",c_all:"HAMMASI",c_hair:"SOCH",c_nails:"TIRNOQ",c_skin:"TERI",dlg_h:"VAQT BAND QILISH",dlg_sub:"TASDIQLASH VA TELEGRAMGA YUBORISH"},
-  ru:{back:"← TAPFLOW",book_now:"ЗАПИСАТЬСЯ",h1:"ТОЧНОСТЬ ДЛЯ ВОЛОС, <span>КОЖИ</span> И УХОДА.",lead:"Честные цены, топ-мастера и запись в 3 касания — заявка уходит в Telegram владельца за 1 секунду.",view_menu:"УСЛУГИ ↓",st_1:"640+ ОТЗЫВОВ",st_2:"БЫСТРОЕ ПОДТВ.",st_3:"ЕЖЕДНЕВНО",fl_t:"БЛИЖАЙШИЙ СЛОТ · 14:30",fl_s:"Топ-колорист Алина · Зал 02",fl_btn:"ЗАБРОНИРОВАТЬ ↗",srv_h2:"УСЛУГИ И ЧЕСТНЫЕ ЦЕНЫ",c_all:"ВСЕ",c_hair:"ВОЛОСЫ",c_nails:"НОГТИ",c_skin:"КОЖА",dlg_h:"ЗАПИСЬ НА ПРИЁМ",dlg_sub:"ПОДТВЕРДИТЬ В TELEGRAM"},
-  ky:{back:"← TAPFLOW",book_now:"ЖАЗЫЛУУ",h1:"ЧАЧ ЖАНА <span>ТЕРИ</span> ҮЧҮН ТАКТЫК.",lead:"Так баалар, тажрыйбалуу усталар жана 3 басууда Telegramга жазылуу.",view_menu:"КЫЗМАТТАР ↓",st_1:"640+ КАРДАР",st_2:"ТЕЗ ТАСТЫКТОО",st_3:"КҮН САЙЫН",fl_t:"БОШ УБАКЫТ · 14:30",fl_s:"Уста Алина · Бөлмө 02",fl_btn:"БРОНДОО ↗",srv_h2:"КЫЗМАТТАР ЖАНА БААЛАР",c_all:"БААРЫ",c_hair:"ЧАЧ",c_nails:"ТЫРМАК",c_skin:"ТЕРИ",dlg_h:"УБАКЫТ БРОНДОО",dlg_sub:"TELEGRAMГА ЖӨНӨТҮҮ"},
-  kk:{back:"← TAPFLOW",book_now:"ЖАЗЫЛУ",h1:"ШАШ ПЕН <span>ТЕРІ</span> ҮШІН ДӘЛДІК.",lead:"Нақты бағалар, тәжірибелі шеберлер және 3 басуда Telegramға жазылу.",view_menu:"ҚЫЗМЕТТЕР ↓",st_1:"640+ КЛИЕНТ",st_2:"ЖЫЛДАМ РАСТАУ",st_3:"КҮН САЙЫН",fl_t:"БОС УАҚЫТ · 14:30",fl_s:"Шебер Алина · Бөлме 02",fl_btn:"БРОНДАУ ↗",srv_h2:"ҚЫЗМЕТТЕР ЖӘНЕ БАҒАЛАР",c_all:"БАРЛЫҒЫ",c_hair:"ШАШ",c_nails:"ТЫРНАҚ",c_skin:"ТЕРІ",dlg_h:"УАҚЫТ БРОНДАУ",dlg_sub:"TELEGRAMҒА ЖІБЕРУ"}
+  uz:{back:"← Barcha demolar (TapFlow)",ord_top:"Shunday sayt buyurtma →",nav_s:"Xizmatlar",nav_l:"Ishlarimiz",book:"Vaqt band qilish",eye:"✦ Go'zallik saloni jonli demosi",h1:"Soch, <em>teri</em> va go'zallik uchun nozik hashamat.",lead:"Aniq narxlar, tajribali ustalar va 3 bosishda onlayn yozilish — buyurtma 1 soniyada salon egasining Telegramiga tushadi.",see_p:"Narxlarni ko'rish ↓",st1:"640+ mamnun mijoz",st2:"Tezkor tasdiqlash",st3:"Har kuni ochiq",fl1:"Keyingi bo'sh vaqt · 14:30",fl2:"Katta kolorist Alina · Bugun",fl_b:"Band qilish",srv_h:"Xizmatlar va aniq narxlar",c_all:"Hammasi",c_hair:"Soch",c_nails:"Tirnoq",c_skin:"Teri & Qosh",lb_h:"Ustalarimiz ishlari",ow_h:"Saloningiz uchun xuddi shunday sayt kerakmi?",ow_p:"48 soat ichida sizning saloningiz nomi va narxlari bilan bepul jonli demo tayyorlab beramiz.",ow_b:"Bepul demo so'rash →"},
+  ru:{back:"← Все демо (TapFlow)",ord_top:"Заказать такой сайт →",nav_s:"Услуги",nav_l:"Работы",book:"Записаться",eye:"✦ Живое демо салона красоты",h1:"Нежная роскошь для волос, <em>кожи</em> и ухода.",lead:"Честные цены, топ-мастера и запись в 3 клика — заявка уходит в Telegram владельца за 1 секунду.",see_p:"Смотреть цены ↓",st1:"640+ довольных клиентов",st2:"Быстрое подтверждение",st3:"Ежедневно",fl1:"Ближайший слот · 14:30",fl2:"Топ-колорист Алина · Сегодня",fl_b:"Записаться",srv_h:"Услуги и точные цены",c_all:"Все",c_hair:"Волосы",c_nails:"Ногти",c_skin:"Кожа и брови",lb_h:"Работы мастеров",ow_h:"Нужен такой же сайт для вашего салона?",ow_p:"За 48 часов сделаем бесплатное живое демо с вашим названием и прайсом.",ow_b:"Получить бесплатное демо →"},
+  en:{back:"← All Demos (TapFlow)",ord_top:"Order This Site →",nav_s:"Services",nav_l:"Lookbook",book:"Book Appointment",eye:"✦ Live Beauty Salon Demo",h1:"Effortless luxury for hair, <em>skin</em> &amp; ritual.",lead:"Transparent pricing, senior stylists, and 3-tap booking that lands directly in the owner's Telegram in 1 second.",see_p:"View Pricing ↓",st1:"640+ happy clients",st2:"Fast confirmation",st3:"Open daily",fl1:"Next open slot · 14:30",fl2:"Senior Colorist Alina · Today",fl_b:"Reserve",srv_h:"Curated services & pricing",c_all:"All",c_hair:"Hair",c_nails:"Nails",c_skin:"Skin & Brows",lb_h:"Signature lookbook",ow_h:"Want a site like this for your salon?",ow_p:"Get a free branded live demo built with your services in 48 hours.",ow_b:"Request Free Demo →"}
 };
-let cat = "all", pickedSlot = "14:30";
-let lang = (() => { try { const s = localStorage.getItem("mdev_lang"); if (s && T[s]) return s; } catch(_){} return "uz"; })();
+let cat="all", slot="14:30";
+let lang=(()=>{try{const s=localStorage.getItem("mdev_lang");if(s&&T[s])return s;}catch(_){}return "uz";})();
 function applyLang(l){
-  lang = T[l] ? l : "en";
-  try { localStorage.setItem("mdev_lang", lang); } catch(_){}
-  const d = T[lang];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = d[el.dataset.i18n]; if (!v) return;
-    if (el.dataset.i18n === "h1") el.innerHTML = v; else el.textContent = v;
-  });
-  document.querySelectorAll(".lang-rack button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  lang=T[l]?l:"uz"; try{localStorage.setItem("mdev_lang",lang);}catch(_){}
+  const d=T[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n];if(!v)return;if(el.dataset.i18n==="h1")el.innerHTML=v;else el.textContent=v;});
+  document.querySelectorAll(".lang-sw button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
-document.querySelectorAll(".lang-rack button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+document.querySelectorAll(".lang-sw button").forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
 applyLang(lang);
 
 function renderMenu(){
-  const list = SERVICES.filter(s => cat === "all" || s.cat === cat);
-  document.getElementById("menuGrid").innerHTML = list.map(s => `
-    <article class="srv-card" data-book="${s.name}">
-      <div>
-        <div class="srv-top"><b>${s.name}</b><span class="mono">${s.price}</span></div>
-        <p class="srv-desc" style="margin-top:6px">${s.desc}</p>
-      </div>
-      <div class="srv-foot mono"><span>${s.dur}</span><b style="color:var(--ink)">SELECT ↗</b></div>
+  const list=SERVICES.filter(s=>cat==="all"||s.cat===cat);
+  document.getElementById("menuGrid").innerHTML=list.map(s=>`
+    <article class="srv" data-book="${s.name}">
+      <div><div class="srv-top"><b>${s.name}</b><span>${s.price}</span></div><p style="margin-top:6px">${s.desc}</p></div>
+      <div class="srv-foot"><span>${s.dur}</span><span style="color:var(--rose)">Tanlash →</span></div>
     </article>`).join("");
-  document.querySelectorAll("#menuGrid [data-book]").forEach(el => el.onclick = () => openBook(el.dataset.book));
+  document.querySelectorAll("#menuGrid [data-book]").forEach(el=>el.onclick=()=>openBook(el.dataset.book));
 }
-document.querySelectorAll("#catTabs .tab").forEach(b => b.onclick = () => {
-  cat = b.dataset.cat;
-  document.querySelectorAll("#catTabs .tab").forEach(x => x.classList.toggle("active", x === b));
-  renderMenu();
+document.querySelectorAll("#catTabs .tab").forEach(b=>b.onclick=()=>{
+  cat=b.dataset.cat; document.querySelectorAll("#catTabs .tab").forEach(x=>x.classList.toggle("active",x===b)); renderMenu();
 });
 renderMenu();
 
-const dlg = document.getElementById("bookDlg"), resBox = document.getElementById("dlgRes");
+const dlg=document.getElementById("bookDlg"), res=document.getElementById("dlgRes");
 function openBook(srv){
-  resBox.style.display = "none";
-  if (srv) {
-    const sel = document.getElementById("fSrv");
-    for (const o of sel.options) if (o.value.toLowerCase().includes(srv.toLowerCase())) { sel.value = o.value; break; }
-  }
-  if (!dlg.open) dlg.showModal();
+  res.style.display="none";
+  if(srv){const sel=document.getElementById("fSrv");for(const o of sel.options)if(o.value.toLowerCase().includes(srv.toLowerCase())){sel.value=o.value;break;}}
+  if(!dlg.open)dlg.showModal();
 }
-document.querySelectorAll("[data-book]").forEach(b => b.onclick = () => openBook(b.dataset.book));
-document.getElementById("dlgClose").onclick = () => dlg.close();
-document.querySelectorAll("#slotGrid .slot-btn").forEach(b => b.onclick = () => {
-  pickedSlot = b.dataset.slot;
-  document.querySelectorAll("#slotGrid .slot-btn").forEach(x => x.classList.toggle("active", x === b));
+document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>openBook(b.dataset.book));
+document.getElementById("dlgClose").onclick=()=>dlg.close();
+document.querySelectorAll("#slotGrid .slot-btn").forEach(b=>b.onclick=()=>{
+  slot=b.dataset.slot; document.querySelectorAll("#slotGrid .slot-btn").forEach(x=>x.classList.toggle("active",x===b));
 });
-document.getElementById("bookForm").onsubmit = e => {
+document.getElementById("bookForm").onsubmit=e=>{
   e.preventDefault();
-  const s = document.getElementById("fSrv").value, n = document.getElementById("fName").value.trim(), p = document.getElementById("fPhone").value.trim();
-  resBox.textContent = `STATUS // DISPATCHED TO TELEGRAM\nSERVICE: ${s}\nSLOT: TODAY · ${pickedSlot}\nCLIENT: ${n} (${p})`;
-  resBox.style.display = "block";
+  res.textContent=`✅ Ariza salon egasining Telegramiga yuborildi!\n• Xizmat: ${document.getElementById("fSrv").value}\n• Vaqt: Bugun, ${slot}\n• Mijoz: ${document.getElementById("fName").value.trim()} (${document.getElementById("fPhone").value.trim()})`;
+  res.style.display="block";
 };
-if (window.Lenis) new Lenis({ autoRaf: true, lerp: 0.1 });
 </script>
 </body>
 </html>
