@@ -1,679 +1,724 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TapFlow Studio — 24/7 Buyurtma Oladigan Saytlar, Telegram Botlar va Mini App</title>
-<meta name="description" content="Biznesingiz uchun 24/7 buyurtma va yozilish qabul qiladigan sayt, Telegram bot va Mini App do'kon — 2–7 kunda tayyor. Avval 48 soatda bepul jonli demo ko'rasiz.">
-<meta property="og:title" content="TapFlow Studio — 24/7 Buyurtma Oladigan Raqamli Tizimlar">
-<meta property="og:description" content="Avval 48 soatda biznesingiz nomida bepul jonli demo ko'rasiz — yoqmasa 0 so'm to'laysiz.">
-<meta property="og:image" content="https://maftunbe.github.io/img/salon-hero.jpg">
-<link rel="icon" type="image/png" href="img/avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --dark:#0d1117;
-    --dark-2:#161b22;
-    --light:#f8fafc;
-    --white:#ffffff;
-    --ink:#0f172a;
-    --muted:#475569;
-    --line:#e2e8f0;
-    --dline:rgba(255,255,255,.11);
-    --orange:#ff4d00;
-    --orange-h:#e64500;
-    --green:#10b981;
-    --r:20px;
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth;width:100%;overflow-x:clip;background:var(--light)}
-  body{
-    font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-    background:var(--light);color:var(--ink);line-height:1.55;width:100%;overflow-x:clip;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.disp{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;line-height:1.08}
-  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;cursor:pointer}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TapFlow Studio — Bitta Tizim, 24/7 Buyurtma</title>
+  <meta name="description" content="Biznesingiz uchun 24/7 buyurtma va yozilish qabul qiladigan sayt, Telegram bot va Mini App do'kon — 2–7 kunda tayyor. 48 soatda bepul jonli demo." />
+  <meta property="og:title" content="TapFlow Studio — Bitta Tizim, 24/7 Buyurtma" />
+  <meta property="og:description" content="Avval 48 soatda biznesingiz nomida bepul jonli demo ko'rasiz — yoqmasa 0 so'm to'laysiz." />
+  <meta property="og:image" content="https://maftunbe.github.io/img/salon-hero.jpg" />
+  <link rel="icon" type="image/png" href="img/avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: clip; background: #fff; }
+    body {
+      background: #fff;
+      color: #000;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      overflow-x: clip;
+    }
+    ::selection { background: #000; color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
 
-  /* Sticky Clean Header */
-  .nav{
-    position:sticky;top:0;z-index:80;
-    background:rgba(13,17,23,.92);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--dline);color:#f8fafc;
-  }
-  .nav-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
-  .brand-mark{
-    width:32px;height:32px;border-radius:9px;background:var(--orange);color:#fff;
-    display:grid;place-items:center;font-weight:800;font-size:14px;
-  }
-  .nav-links{display:flex;align-items:center;gap:22px;font-size:13.5px;font-weight:600;color:#cbd5e1}
-  .nav-links a:hover{color:#fff}
-  .nav-right{display:flex;align-items:center;gap:10px}
-  .lang-sw{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);border:1px solid var(--dline);border-radius:9px;padding:3px}
-  .lang-sw button{background:transparent;border:0;color:#94a3b8;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700}
-  .lang-sw button.active{background:#fff;color:var(--dark)}
+    /* === HERO PAGE (100VH NEURALKINETICS STYLE) === */
+    .page {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #fff;
+    }
 
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:12px 22px;border-radius:12px;font-weight:700;font-size:14px;border:0;transition:all .16s;
-  }
-  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 26px -8px rgba(255,77,0,.55)}
-  .btn-orange:hover{background:var(--orange-h);transform:translateY(-1px)}
-  .btn-dark{background:var(--dark);color:#fff}
-  .btn-dark:hover{background:#1e293b}
-  .btn-outline-d{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18)}
-  .btn-outline-d:hover{background:rgba(255,255,255,.12)}
-  .btn-sm{padding:8px 14px;font-size:12.5px;border-radius:9px}
+    /* === NAVBAR === */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 60;
+      pointer-events: none;
+      animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .nav-left { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .nav-logo { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.75); backdrop-filter: blur(10px); }
+    .nav-logo-text { font-weight: 500; font-size: 15px; letter-spacing: -0.02em; color: #000; display: none; }
 
-  /* HERO: Executive Dark High-Trust Opening */
-  .hero{
-    background:
-      radial-gradient(820px 440px at 85% 0%, rgba(255,77,0,.16), transparent 65%),
-      radial-gradient(640px 400px at 10% 100%, rgba(16,185,129,.12), transparent 65%),
-      var(--dark);
-    color:#f8fafc;padding:64px 0 72px;border-bottom:1px solid var(--dline);
-  }
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-  .trust-pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.38);color:#6ee7b7;
-    padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;margin-bottom:18px;
-  }
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-  .hero h1{font-size:clamp(34px, 4.6vw, 56px);font-weight:700;color:#fff;margin-bottom:16px}
-  .hero h1 span{color:#ff7235}
-  .hero-lead{font-size:17px;color:#cbd5e1;max-width:54ch;margin-bottom:26px}
-  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-  .hero-proof{display:flex;gap:22px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--dline);font-size:13px;color:#94a3b8}
-  .hero-proof b{color:#fff;display:block;font-size:17px}
+    .nav-menu-btn {
+      display: flex; align-items: center; background-color: #000; color: #fff;
+      border: 1px solid rgba(0,0,0,0.05); padding: 4px 16px 4px 4px; gap: 8px;
+      border-radius: 9999px; cursor: pointer; transition: transform .16s;
+    }
+    .nav-menu-btn:hover { transform: scale(1.02); }
+    .nav-menu-icon {
+      width: 28px; height: 28px; border-radius: 50%; background-color: #fff; color: #000;
+      display: flex; align-items: center; justify-content: center; transition: transform .25s;
+    }
+    .nav-menu-btn.open .nav-menu-icon { transform: rotate(45deg); }
+    .nav-menu-label { font-size: 11px; font-weight: 500; padding-right: 2px; }
 
-  /* Hero Guarantee Card */
-  .guarantee-card{
-    background:var(--dark-2);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px;
-    box-shadow:0 28px 70px -24px rgba(0,0,0,.75);display:grid;gap:16px;
-  }
-  .g-tag{font-size:11px;font-weight:700;letter-spacing:.1em;color:#ff8a57;text-transform:uppercase}
-  .guarantee-card h2{font-size:24px;color:#fff}
-  .g-list{list-style:none;display:grid;gap:10px;font-size:14px;color:#e2e8f0}
-  .g-list li{display:flex;gap:10px;align-items:flex-start}
-  .g-chk{
-    width:20px;height:20px;border-radius:6px;background:rgba(16,185,129,.18);color:#34d399;
-    display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0;margin-top:2px;
-  }
-  .scarcity{
-    background:rgba(255,77,0,.12);border:1px solid rgba(255,77,0,.35);border-radius:12px;
-    padding:11px 14px;font-size:12.5px;color:#ffd2bf;font-weight:600;
-  }
+    .nav-tags {
+      display: none; align-items: center; background-color: rgba(244,244,246,0.9);
+      backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.04); border-radius: 9999px;
+      padding: 0 22px; height: 40px; font-size: 11px; font-weight: 400;
+      color: rgba(0,0,0,0.6); gap: 18px;
+    }
+    .nav-tags a:hover { color: #000; }
 
-  /* SECTION BASE */
-  section.sec{padding:72px 0}
-  .sec-head{max-width:680px;margin-bottom:36px}
-  .sec-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:8px;display:block}
-  .sec-head h2{font-size:clamp(28px, 3.6vw, 42px);margin-bottom:10px}
-  .sec-head p{font-size:16px;color:var(--muted)}
+    .nav-right { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .lang-pill {
+      display: inline-flex; gap: 2px; background: rgba(244,244,246,0.92);
+      backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 9999px; padding: 3px;
+    }
+    .lang-pill button {
+      background: transparent; border: 0; color: rgba(0,0,0,0.5);
+      padding: 5px 8px; border-radius: 9999px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .lang-pill button.active { background: #000; color: #fff; }
 
-  /* NICHE ROUTER GRID (ZERO CONFUSION) */
-  .niche-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:20px}
-  .niche-card{
-    background:var(--white);border:1px solid var(--line);border-radius:var(--r);
-    overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;
-  }
-  .niche-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(15,23,42,.22);border-color:#cbd5e1}
-  .niche-vis{height:184px;position:relative;overflow:hidden;background:#0f172a}
-  .niche-vis img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
-  .niche-card:hover .niche-vis img{transform:scale(1.05)}
-  .niche-badge{
-    position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;
-    font-size:11px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(8px);
-  }
-  .nb-salon{background:rgba(250,246,241,.92);color:#9f3a34}
-  .nb-barber{background:rgba(12,11,10,.88);color:#d4af37;border:1px solid rgba(212,175,55,.4)}
-  .nb-coffee{background:rgba(250,244,236,.94);color:#0f766e}
-  .nb-bot{background:rgba(244,248,255,.94);color:#0088cc}
-  .nb-scraper{background:rgba(11,16,27,.9);color:#818cf8;border:1px solid rgba(99,102,241,.4)}
-  .nb-sales{background:rgba(255,77,0,.92);color:#fff}
+    .nav-right-pill {
+      display: flex; align-items: center; background-color: rgba(244,244,246,0.92);
+      backdrop-filter: blur(10px); border-radius: 9999px; padding: 4px 16px 4px 4px;
+      gap: 10px; border: 1px solid rgba(0,0,0,0.05); transition: background .16s;
+    }
+    .nav-right-pill:hover { background-color: #e9e9ee; }
+    .nav-right-icon {
+      width: 28px; height: 28px; border-radius: 50%; background-color: #000; color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-right-label { font-size: 11px; font-weight: 500; color: rgba(0,0,0,0.75); display: none; }
 
-  .niche-vis-ui{
-    height:184px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;
-  }
-  .vis-bot{background:linear-gradient(135deg,#e8f3ff,#d6ecff);color:#0f172a}
-  .vis-scraper{background:linear-gradient(135deg,#0b101b,#172038);color:#f8fafc}
-  .vis-sales{background:linear-gradient(135deg,#131722,#241512);color:#f8fafc}
-  .mini-ui-bar{display:flex;gap:6px;margin-top:auto}
-  .mini-pill{padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:700}
+    /* Minimalist Dropdown Menu Drawer */
+    .menu-drawer {
+      position: fixed; top: 72px; left: 16px; z-index: 59;
+      width: min(300px, calc(100vw - 32px));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(18px);
+      border: 1px solid rgba(0,0,0,0.09); border-radius: 22px; padding: 14px;
+      box-shadow: 0 24px 60px -18px rgba(0,0,0,0.18);
+      display: none; flex-direction: column; gap: 6px;
+    }
+    .menu-drawer.open { display: flex; }
+    .menu-drawer a {
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 500;
+      display: flex; justify-content: space-between; align-items: center; color: #000;
+    }
+    .menu-drawer a:hover { background: #f4f4f6; }
+    .menu-drawer a span { font-size: 11px; color: rgba(0,0,0,0.45); }
 
-  .niche-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .niche-body h3{font-size:21px}
-  .niche-body p{font-size:14px;color:var(--muted);flex:1}
-  .niche-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:700}
-  .niche-foot span{color:var(--orange)}
+    /* === BACKGROUND 3D VIDEO === */
+    .video-container {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .video-wrapper {
+      position: relative; width: 92%; height: 82%;
+      animation: videoFadeIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0;
+    }
+    @keyframes videoFadeIn {
+      from { opacity: 0; transform: scale(1.05); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .video-wrapper video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none;
+    }
 
-  /* 3 SIMPLE STEPS */
-  .steps-bg{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .steps-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:20px}
-  .step-card{background:var(--light);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-  .step-num{
-    width:38px;height:38px;border-radius:11px;background:var(--dark);color:#fff;
-    display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:14px;
-  }
-  .step-card h3{font-size:19px;margin-bottom:8px}
-  .step-card p{font-size:14px;color:var(--muted)}
+    .spacer { flex: 1; position: relative; z-index: 10; }
 
-  /* 3 CLEAR PACKAGES */
-  .price-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:20px;align-items:stretch}
-  .p-card{
-    background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px;
-    display:flex;flex-direction:column;justify-content:space-between;gap:20px;
-  }
-  .p-card.pop{
-    background:var(--dark);color:#f8fafc;border-color:var(--orange);
-    box-shadow:0 28px 60px -24px rgba(13,17,23,.45);transform:translateY(-4px);
-  }
-  .p-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-  .p-card:not(.pop) .p-badge{background:#f1f5f9;color:var(--muted)}
-  .p-card.pop .p-badge{background:var(--orange);color:#fff}
-  .p-price{font-size:32px;font-weight:800;margin:8px 0 4px}
-  .p-time{font-size:13px;color:var(--muted)}
-  .p-card.pop .p-time{color:#94a3b8}
-  .p-list{list-style:none;display:grid;gap:9px;font-size:14px;margin-top:16px}
-  .p-list li{display:flex;gap:8px;align-items:flex-start}
-  .p-card.pop .p-list{color:#e2e8f0}
+    /* === HERO BOTTOM CONTENT === */
+    .bottom-footer {
+      width: 100%; position: relative; z-index: 30;
+      padding: 32px 20px 36px;
+      background: linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.88) 54%, transparent 100%);
+    }
+    .footer-inner {
+      width: 100%; display: flex; flex-direction: column; justify-content: space-between;
+      align-items: flex-start; gap: 22px;
+      animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards; opacity: 0;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 18px; max-width: 580px; }
+    .footer-subtitle { display: flex; align-items: center; gap: 8px; }
+    .footer-subtitle .dot {
+      width: 8px; height: 8px; border-radius: 50%; background-color: #10b981;
+      box-shadow: 0 0 8px rgba(16,185,129,0.6); flex-shrink: 0;
+    }
+    .footer-subtitle span { font-size: 13px; color: rgba(0,0,0,0.6); font-weight: 400; }
 
-  /* FAQ */
-  .faq-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:14px}
-  details.faq{
-    background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
-  }
-  details.faq summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  details.faq summary::after{content:"+";font-size:20px;color:var(--orange);font-weight:700}
-  details.faq[open] summary::after{content:"−"}
-  details.faq p{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.6}
+    .footer-heading {
+      font-size: clamp(2.1rem, 8vw, 4.5rem);
+      font-weight: 300; line-height: 1.02; letter-spacing: -0.035em; color: #000;
+    }
 
-  /* FINAL CTA BAND */
-  .cta-band{
-    background:var(--dark);color:#fff;border-radius:26px;padding:44px 36px;
-    display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
-  }
-  .cta-band h2{font-size:clamp(26px, 3.2vw, 38px);max-width:18ch}
-  .cta-band p{color:#94a3b8;max-width:46ch;margin-top:8px;font-size:15px}
+    .footer-buttons { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; background-color: #000; color: #fff;
+      font-size: 13px; font-weight: 500; border-radius: 9999px; border: none; cursor: pointer; transition: opacity .16s;
+    }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; background-color: rgba(255,255,255,0.75);
+      border: 1px solid rgba(0,0,0,0.28); color: #000;
+      font-size: 13px; font-weight: 500; border-radius: 9999px; cursor: pointer; transition: background .16s;
+    }
+    .btn-outline:hover { background-color: #f4f4f6; }
 
-  footer{padding:32px 0 46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:56px}
-  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .footer-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+    .tag-button {
+      padding: 10px 18px; border: 1px solid rgba(0,0,0,0.12); color: #000;
+      font-size: 11.5px; font-weight: 400; border-radius: 9999px;
+      background-color: rgba(255,255,255,0.92); cursor: pointer; transition: all .16s;
+    }
+    .tag-button:hover { background: #000; color: #fff; border-color: #000; }
 
-  @media(max-width:960px){
-    .hero-grid,.niche-grid,.steps-grid,.price-grid,.faq-grid{grid-template-columns:1fr}
-    .nav-links{display:none}
-    .p-card.pop{transform:none}
-    .hero{padding:44px 0 52px}
-    section.sec{padding:52px 0}
-    .cta-band{padding:30px 22px}
-  }
-  @media(max-width:520px){
-    .nav-cta{display:none}
-    .wrap{padding:0 14px}
-  }
-</style>
+    /* === BELOW-THE-FOLD GALLERY SECTIONS (PURE WHITE EDITORIAL) === */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .sec { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.07); }
+    .sec-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+    .sec-eyebrow { font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; color: rgba(0,0,0,0.48); margin-bottom: 10px; display: block; }
+    .sec-top h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.06; max-width: 18ch; }
+    .sec-top p { font-size: 14.5px; color: rgba(0,0,0,0.58); max-width: 44ch; line-height: 1.6; }
+
+    .niche-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .niche-card {
+      background: #F7F7F9; border: 1px solid rgba(0,0,0,0.06); border-radius: 24px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .22s, box-shadow .22s;
+    }
+    .niche-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -24px rgba(0,0,0,0.14); }
+    .niche-img { height: 200px; position: relative; overflow: hidden; background: #111; }
+    .niche-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .niche-card:hover .niche-img img { transform: scale(1.05); }
+    .niche-pill {
+      position: absolute; top: 14px; left: 14px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.92); color: #000; font-size: 11px; font-weight: 500;
+    }
+    .niche-vis-clean {
+      height: 200px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .niche-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .niche-body h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+    .niche-body p { font-size: 13.5px; color: rgba(0,0,0,0.6); line-height: 1.55; flex: 1; }
+    .niche-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.07); font-size: 12.5px; font-weight: 500; }
+
+    /* Guarantee & 3 Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .step-card { background: #F7F7F9; border: 1px solid rgba(0,0,0,0.06); border-radius: 22px; padding: 26px; }
+    .step-num { display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #000; color: #fff; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+    .step-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .step-card p { font-size: 13.5px; color: rgba(0,0,0,0.6); line-height: 1.6; }
+
+    /* Pricing */
+    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; align-items: stretch; }
+    .p-card {
+      background: #F7F7F9; border: 1px solid rgba(0,0,0,0.07); border-radius: 26px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .p-card.dark { background: #000; color: #fff; }
+    .p-tag { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 500; background: rgba(0,0,0,0.06); margin-bottom: 14px; }
+    .p-card.dark .p-tag { background: rgba(255,255,255,0.14); color: #fff; }
+    .p-card h3 { font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+    .p-price { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; margin: 10px 0 4px; }
+    .p-time { font-size: 12.5px; color: rgba(0,0,0,0.5); }
+    .p-card.dark .p-time { color: rgba(255,255,255,0.55); }
+    .p-list { list-style: none; display: grid; gap: 10px; font-size: 13.5px; margin-top: 18px; color: rgba(0,0,0,0.72); }
+    .p-card.dark .p-list { color: rgba(255,255,255,0.82); }
+    .p-card.dark .btn-primary { background: #fff; color: #000; }
+
+    /* Final Band */
+    .final-band {
+      background: #000; color: #fff; border-radius: 28px; padding: 44px 36px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .final-band h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 300; letter-spacing: -0.03em; max-width: 20ch; }
+    .final-band p { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 8px; max-width: 44ch; }
+    .btn-white { padding: 13px 26px; background: #fff; color: #000; border-radius: 9999px; font-size: 13px; font-weight: 500; }
+
+    .site-foot { padding: 30px 0 44px; font-size: 12.5px; color: rgba(0,0,0,0.5); }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    @media (min-width: 768px) {
+      .nav-bar { padding: 24px 32px; }
+      .nav-left { gap: 12px; }
+      .nav-logo-text { display: inline; font-size: 17px; }
+      .nav-menu-btn { padding: 4px 20px 4px 4px; gap: 10px; }
+      .nav-menu-icon { width: 32px; height: 32px; }
+      .nav-tags { display: flex; }
+      .nav-right-pill { padding: 4px 20px 4px 4px; gap: 12px; }
+      .nav-right-icon { width: 32px; height: 32px; }
+      .nav-right-label { display: inline; }
+      .video-wrapper { width: 100%; height: 100%; }
+      .bottom-footer { padding: 40px 48px 52px; }
+      .footer-inner { flex-direction: row; align-items: flex-end; gap: 32px; }
+      .footer-left { gap: 22px; }
+      .footer-heading { font-size: clamp(2.8rem, 5.4vw, 4.6rem); white-space: nowrap; }
+      .btn-primary, .btn-outline { padding: 13px 26px; }
+      .tag-button { padding: 11px 20px; }
+      .menu-drawer { left: 32px; top: 80px; }
+    }
+    @media (max-width: 900px) {
+      .niche-grid, .steps-grid, .price-grid { grid-template-columns: 1fr; }
+      .sec { padding: 56px 0; }
+      .final-band { padding: 30px 22px; }
+    }
+    @media (max-width: 600px) {
+      .nav-bar { padding: 12px 14px; }
+      .nav-right-pill { display: none; }
+      .video-container { align-items: flex-start; padding-top: 56px; }
+      .video-wrapper { width: 100%; height: 54%; }
+      .bottom-footer { padding: 24px 16px 32px; }
+      .footer-left { max-width: 100%; gap: 14px; }
+      .footer-subtitle span { font-size: 11.5px; line-height: 1.35; }
+      .tag-button { padding: 8px 14px; font-size: 11px; }
+    }
+  </style>
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav-in">
-    <a href="#top" class="brand"><span class="brand-mark">TF</span><span>TapFlow Studio</span></a>
-    <nav class="nav-links" aria-label="Asosiy menyu">
-      <a href="#niches" data-i18n="nav_demos">Jonli Demolar</a>
-      <a href="#how" data-i18n="nav_how">Qanday ishlaydi</a>
-      <a href="#pricing" data-i18n="nav_price">Narxlar</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-right">
-      <div class="lang-sw" role="group" aria-label="Til">
-        <button type="button" data-lang="uz">UZ</button>
-        <button type="button" data-lang="ru">RU</button>
-        <button type="button" data-lang="en">EN</button>
+  <!-- 100VH 3D VIDEO HERO -->
+  <div class="page" id="top">
+    <nav class="nav-bar">
+      <div class="nav-left">
+        <a href="#top" class="nav-logo">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="7" y="19" width="15" height="5.5" rx="2.75" transform="rotate(-35 7 19)" fill="#000"/>
+            <rect x="17.5" y="24" width="15" height="5.5" rx="2.75" transform="rotate(-35 17.5 24)" fill="#000"/>
+          </svg>
+          <span class="nav-logo-text">TapFlow</span>
+        </a>
+
+        <button type="button" class="nav-menu-btn" id="menuToggle" aria-expanded="false">
+          <div class="nav-menu-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+          <span class="nav-menu-label" data-i18n="menu">Menyu</span>
+        </button>
+
+        <div class="nav-tags">
+          <a href="#niches" data-i18n="nt_1">Jonli Demolar</a>
+          <a href="#how" data-i18n="nt_2">48 soat bepul demo</a>
+          <a href="#pricing" data-i18n="nt_3">Narxlar</a>
+        </div>
       </div>
-      <a class="btn btn-orange btn-sm nav-cta" href="https://t.me/TapFlowStudioBot?start=hub" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">Bepul demo olish</a>
+
+      <div class="nav-right">
+        <div class="lang-pill" role="group" aria-label="Til">
+          <button type="button" data-lang="uz">UZ</button>
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="nav-right-pill" href="https://t.me/TapFlowStudioBot?start=hero3d" target="_blank" rel="noopener noreferrer">
+          <span class="nav-right-icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="5" r="2.2" fill="currentColor"/>
+              <circle cx="12" cy="19" r="2.2" fill="currentColor"/>
+              <circle cx="5" cy="12" r="2.2" fill="currentColor"/>
+              <circle cx="19" cy="12" r="2.2" fill="currentColor"/>
+              <path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+          </span>
+          <span class="nav-right-label" data-i18n="nav_cta">Bepul demo olish</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Dropdown Drawer -->
+    <div class="menu-drawer" id="menuDrawer">
+      <a href="salon/">Lumière Salon <span>Sayt + Bron</span></a>
+      <a href="barber/">NOIR Barber <span>Kreslo broni</span></a>
+      <a href="miniapp/">Roast &amp; Co. <span>Mini App</span></a>
+      <a href="bot-demo/">Bot Simulyatori <span>24/7 Bot</span></a>
+      <a href="scraper/">Excel Parser BI <span>Avtomatika</span></a>
+      <a href="https://t.me/TapFlowStudioBot?start=menu" target="_blank" rel="noopener noreferrer" style="background:#000;color:#fff;margin-top:4px">@TapFlowStudioBot <span style="color:rgba(255,255,255,0.65)">Buyurtma →</span></a>
+    </div>
+
+    <!-- 3D Animated Background Video -->
+    <div class="video-container">
+      <div class="video-wrapper">
+        <video
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <!-- Hero Bottom Content -->
+    <div class="bottom-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="footer-subtitle">
+            <div class="dot"></div>
+            <span data-i18n="sub">48 soatda bepul jonli demo · 2–7 kunda tayyor · Qo'ng'iroqlarsiz</span>
+          </div>
+
+          <h1 class="footer-heading" id="heroH1">
+            <div>Bitta Tizim,</div>
+            <div>24/7 Buyurtma.</div>
+          </h1>
+
+          <div class="footer-buttons">
+            <a href="#niches" class="btn-primary" data-i18n="btn_demos">Jonli Demolar ↓</a>
+            <a href="https://t.me/TapFlowStudioBot?start=hero3d" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btn_free">48 soat bepul demo →</a>
+          </div>
+        </div>
+
+        <div class="footer-tags">
+          <a href="salon/" class="tag-button" data-i18n="t_salon">Go'zallik saloni</a>
+          <a href="barber/" class="tag-button" data-i18n="t_barber">Barbershop</a>
+          <a href="miniapp/" class="tag-button">Mini App</a>
+          <a href="bot-demo/" class="tag-button" data-i18n="t_bot">Telegram Bot</a>
+          <a href="scraper/" class="tag-button">Excel Parser</a>
+        </div>
+      </div>
     </div>
   </div>
-</header>
 
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="trust-pill"><i class="dot"></i><span data-i18n="pill">2–7 kunda tayyor · 100% yozma, qo'ng'iroqlarsiz</span></span>
-        <h1 data-i18n="h1">Biznesingiz uchun <span>24/7 buyurtma oladigan</span> sayt, bot va Mini App.</h1>
-        <p class="hero-lead" data-i18n="lead">Mijoz Direct'da javob kutib raqobatchiga ketib qolmasin. Pastdan o'z sohangizni tanlang va haqiqiy ishlayotgan demoni 30 soniyada sinab ko'ring.</p>
-        <div class="hero-ctas">
-          <a href="#niches" class="btn btn-orange" data-i18n="cta_demos">O'z sohamni tanlash ↓</a>
-          <a href="https://t.me/TapFlowStudioBot?start=hub" target="_blank" rel="noopener noreferrer" class="btn btn-outline-d" data-i18n="cta_bot">48 soatlik bepul demo so'rash →</a>
-        </div>
-        <div class="hero-proof">
-          <div><b>6 ta</b><span data-i18n="pr_1">Jonli ishlayotgan demo</span></div>
-          <div><b>48 soat</b><span data-i18n="pr_2">Sizning nomingizda prototip</span></div>
-          <div><b>0 so'm risk</b><span data-i18n="pr_3">Yoqmasa to'lamaysiz</span></div>
-        </div>
-      </div>
-
-      <aside class="guarantee-card">
-        <span class="g-tag mono" data-i18n="g_tag">RAD ETIB BO'LMAYDIGAN KAFOLAT</span>
-        <h2 data-i18n="g_h2">Avval ko'rasiz — yoqsa keyin to'laysiz.</h2>
-        <ul class="g-list">
-          <li><span class="g-chk">✓</span><span data-i18n="g_1"><b>48 soatda bepul jonli demo:</b> biznesingiz nomi va narxlari bilan tayyor namuna ko'rasiz.</span></li>
-          <li><span class="g-chk">✓</span><span data-i18n="g_2"><b>1 oy bepul 24/7 hosting:</b> bot va saytingiz tunda ham to'xtamasdan ishlaydi.</span></li>
-          <li><span class="g-chk">✓</span><span data-i18n="g_3"><b>30 kun bepul texnik yordam:</b> har qanday matn, rasm yoki narx o'zgarishi bepul.</span></li>
-          <li><span class="g-chk">✓</span><span data-i18n="g_4"><b>Qulay to'lov:</b> Uzcard, Humo, Click, Payme yoki Visa (50% / 50%).</span></li>
-        </ul>
-        <div class="scarcity" data-i18n="g_scar">⏳ Sifatni saqlash uchun haftasiga atigi 3 ta yangi loyiha qabul qilamiz.</div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- NICHE ROUTER (ZERO CONFUSION) -->
+  <!-- SECTION 1: NICHE SHOWCASE (ZERO CONFUSION) -->
   <section class="sec" id="niches">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-kicker" data-i18n="n_kick">1-QADAM · O'Z SOHANGIZNI TANLANG</span>
-        <h2 data-i18n="n_h2">Har bir biznes uchun alohida dizayn va jonli namuna</h2>
-        <p data-i18n="n_p">Adashib qolmasligingiz uchun barcha demolarni sohalar bo'yicha ajratdik. Istalgan kartani bosing va ichida haqiqiy buyurtma berib sinab ko'ring.</p>
+      <div class="sec-top">
+        <div>
+          <span class="sec-eyebrow" data-i18n="n_eye">01 · O'Z SOHANGIZNI TANLANG</span>
+          <h2 data-i18n="n_h2">Har bir biznes uchun alohida dizayn.</h2>
+        </div>
+        <p data-i18n="n_p">Adashib qolmasligingiz uchun barcha jonli demolarni sohalar bo'yicha ajratdik. Istalgan kartani bosing va ichida haqiqiy buyurtma berib sinab ko'ring.</p>
       </div>
 
       <div class="niche-grid">
-        <!-- 1. SALON -->
         <a href="salon/" class="niche-card">
-          <div class="niche-vis">
-            <img src="img/salon-hero.jpg" alt="Lumière go'zallik saloni demosi" loading="lazy">
-            <span class="niche-badge nb-salon">Go'zallik saloni · Spa</span>
-          </div>
+          <div class="niche-img"><img src="img/salon-hero.jpg" alt="Lumière Salon" loading="lazy"><span class="niche-pill">Go'zallik saloni</span></div>
           <div class="niche-body">
             <h3>Lumière Beauty Salon</h3>
-            <p data-i18n="d1_p">Yorug' premium dizayn: xizmat filtrlari, usta va vaqtni 3 bosishda tanlash — ariza 1 soniyada Telegramga tushadi.</p>
-            <div class="niche-foot"><small style="color:var(--muted)">Sayt + Telegram bron</small><span data-i18n="open_demo">Demoni ochish →</span></div>
+            <p data-i18n="d1_p">Yorug' editorial dizayn: xizmat filtrlari, usta va vaqtni 3 bosishda tanlash — ariza 1 soniyada Telegramga tushadi.</p>
+            <div class="niche-foot"><span style="color:rgba(0,0,0,0.45)">Sayt + Bron</span><span data-i18n="open">Ochish →</span></div>
           </div>
         </a>
 
-        <!-- 2. BARBER -->
         <a href="barber/" class="niche-card">
-          <div class="niche-vis">
-            <img src="img/barber-bento-hero.jpg" alt="NOIR barbershop demosi" loading="lazy">
-            <span class="niche-badge nb-barber">Barbershop · Erkaklar klubi</span>
-          </div>
+          <div class="niche-img"><img src="img/barber-bento-hero.jpg" alt="NOIR Barber" loading="lazy"><span class="niche-pill">Barbershop</span></div>
           <div class="niche-body">
             <h3>NOIR Barber Club</h3>
             <p data-i18n="d2_p">Mat-qora va oltin uslub: 14:00 / 15:30 / 17:00 bo'sh kresloni 20 soniyada band qilish va kombo narxlar.</p>
-            <div class="niche-foot"><small style="color:var(--muted)">Tezkor kreslo broni</small><span data-i18n="open_demo">Demoni ochish →</span></div>
+            <div class="niche-foot"><span style="color:rgba(0,0,0,0.45)">Kreslo broni</span><span data-i18n="open">Ochish →</span></div>
           </div>
         </a>
 
-        <!-- 3. MINI APP -->
         <a href="miniapp/" class="niche-card">
-          <div class="niche-vis">
-            <img src="img/coffee-bento-hero.jpg" alt="Roast & Co Telegram Mini App" loading="lazy">
-            <span class="niche-badge nb-coffee">Kafe · Kiyim · Do'kon</span>
-          </div>
+          <div class="niche-img"><img src="img/coffee-bento-hero.jpg" alt="Roast & Co Mini App" loading="lazy"><span class="niche-pill">Kafe · Do'kon</span></div>
           <div class="niche-body">
             <h3>Roast &amp; Co. Mini App</h3>
-            <p data-i18n="d3_p">Telegram ichida ochiladigan haqiqiy do'kon: qidiruv, kategoriyalar, savat va @MaftunbekAIBot orqali jonli buyurtma.</p>
-            <div class="niche-foot"><small style="color:var(--muted)">Telegram WebApp do'kon</small><span data-i18n="open_demo">Demoni ochish →</span></div>
+            <p data-i18n="d3_p">Telegram ichida ochiladigan haqiqiy do'kon: qidiruv, kategoriyalar, savat va @MaftunbekAIBot orqali buyurtma.</p>
+            <div class="niche-foot"><span style="color:rgba(0,0,0,0.45)">Telegram WebApp</span><span data-i18n="open">Ochish →</span></div>
           </div>
         </a>
 
-        <!-- 4. BOT SIMULATOR -->
         <a href="bot-demo/" class="niche-card">
-          <div class="niche-vis-ui vis-bot">
-            <span class="niche-badge nb-bot" style="position:static;align-self:flex-start">Telegram Botlar</span>
-            <div style="margin:12px 0">
-              <div style="font-size:12px;color:#475569;font-weight:700">Mijoz ekrani → Biznes egasi ekrani</div>
-              <div style="font-size:22px;font-weight:800;color:#0088cc;margin-top:4px">+$163 jonli tushum</div>
-            </div>
-            <div class="mini-ui-bar">
-              <span class="mini-pill" style="background:#0088cc;color:#fff">Do'kon boti</span>
-              <span class="mini-pill" style="background:#fff;color:#0f172a">Yozilish boti</span>
+          <div class="niche-vis-clean" style="background:linear-gradient(135deg,#eef5ff,#dcecff)">
+            <span class="niche-pill" style="position:static;align-self:flex-start">Telegram Bot</span>
+            <div>
+              <div style="font-size:12px;color:rgba(0,0,0,0.55)">Mijoz → Biznes egasi</div>
+              <div style="font-size:24px;font-weight:500;color:#0088cc;margin-top:4px">24/7 Avto-Buyurtma</div>
             </div>
           </div>
           <div class="niche-body">
             <h3 data-i18n="d4_h">Jonli Bot Simulyatori</h3>
-            <p data-i18n="d4_p">Chap tomonda mijoz bo'lib tugmalarni bosing — o'ng tomonda biznes egasining Telegramiga buyurtma qanday tushishini ko'ring.</p>
-            <div class="niche-foot"><small style="color:var(--muted)">@MaftunbekShopBot</small><span data-i18n="open_demo">Demoni ochish →</span></div>
+            <p data-i18n="d4_p">Chapda mijoz bo'lib tugmalarni bosing — o'ngda biznes egasining Telegramiga tushum qanday kelishini ko'ring.</p>
+            <div class="niche-foot"><span style="color:rgba(0,0,0,0.45)">@MaftunbekShopBot</span><span data-i18n="open">Ochish →</span></div>
           </div>
         </a>
 
-        <!-- 5. SCRAPER -->
         <a href="scraper/" class="niche-card">
-          <div class="niche-vis-ui vis-scraper">
-            <span class="niche-badge nb-scraper" style="position:static;align-self:flex-start">Parser · Excel Avtomatika</span>
-            <div style="margin:12px 0">
-              <div style="font-size:12px;color:#94a3b8">1,000 ta mahsulot → 2 daqiqa</div>
-              <div style="font-size:22px;font-weight:800;color:#10b981;margin-top:4px">books.xlsx tayyor</div>
-            </div>
-            <div class="mini-ui-bar">
-              <span class="mini-pill" style="background:rgba(99,102,241,.25);color:#c7d2fe">Narx monitoringi</span>
-              <span class="mini-pill" style="background:rgba(16,185,129,.2);color:#6ee7b7">Excel BI</span>
+          <div class="niche-vis-clean" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff">
+            <span class="niche-pill" style="position:static;align-self:flex-start">Parser · Excel</span>
+            <div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6)">1,000 mahsulot → 2 daqiqa</div>
+              <div style="font-size:24px;font-weight:500;color:#34d399;margin-top:4px">books.xlsx tayyor</div>
             </div>
           </div>
           <div class="niche-body">
             <h3 data-i18n="d5_h">Narx Parseri → Excel BI</h3>
-            <p data-i18n="d5_p">Raqobatchilar saytidan minglab narx va qoldiqlarni avtomatik yig'ib, tayyor Excel/Google Sheets jadvaliga chiqaradi.</p>
-            <div class="niche-foot"><small style="color:var(--muted)">Python + OpenPyXL</small><span data-i18n="open_demo">Demoni ochish →</span></div>
+            <p data-i18n="d5_p">Raqobatchilar narxini avtomatik yig'ib, tayyor Excel/Google Sheets hisobotiga chiqaruvchi Python tizimi.</p>
+            <div class="niche-foot"><span style="color:rgba(0,0,0,0.45)">Python + OpenPyXL</span><span data-i18n="open">Ochish →</span></div>
           </div>
         </a>
 
-        <!-- 6. 24/7 SALES BOT -->
-        <a href="https://t.me/TapFlowStudioBot?start=hub" target="_blank" rel="noopener noreferrer" class="niche-card">
-          <div class="niche-vis-ui vis-sales">
-            <span class="niche-badge nb-sales" style="position:static;align-self:flex-start">24/7 Konsultant</span>
-            <div style="margin:12px 0">
-              <div style="font-size:12px;color:#cbd5e1">Loyihangiz narxini 1 daqiqada hisoblang</div>
-              <div style="font-size:21px;font-weight:800;color:#ff7235;margin-top:4px">@TapFlowStudioBot</div>
-            </div>
-            <div class="mini-ui-bar">
-              <span class="mini-pill" style="background:#ff4d00;color:#fff">Narx kalkulyatori</span>
-              <span class="mini-pill" style="background:rgba(255,255,255,.1);color:#fff">UZ / RU / EN</span>
+        <a href="https://t.me/TapFlowStudioBot?start=grid" target="_blank" rel="noopener noreferrer" class="niche-card" style="background:#000;color:#fff">
+          <div class="niche-vis-clean" style="background:linear-gradient(135deg,#111,#222)">
+            <span class="niche-pill" style="position:static;align-self:flex-start">48 soat kafolat</span>
+            <div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6)">Avval ko'rasiz — yoqsa to'laysiz</div>
+              <div style="font-size:22px;font-weight:500;color:#fff;margin-top:4px">@TapFlowStudioBot</div>
             </div>
           </div>
           <div class="niche-body">
-            <h3 data-i18n="d6_h">Shaxsiy Loyiha Hisoblash</h3>
-            <p data-i18n="d6_p">Botingizda 4 ta oddiy savolga javob bering — aniq narx, muddat va 48 soatlik bepul demo navbatini oling.</p>
-            <div class="niche-foot"><small style="color:var(--muted)">Telegramda ochiladi</small><span data-i18n="open_bot">Botga o'tish →</span></div>
+            <h3 data-i18n="d6_h">Bepul Demo Buyurtma</h3>
+            <p style="color:rgba(255,255,255,0.68)" data-i18n="d6_p">Botda 4 ta savolga javob bering — 48 soatda sizning biznesingiz nomida jonli demo tayyorlaymiz.</p>
+            <div class="niche-foot" style="border-color:rgba(255,255,255,0.12)"><span style="color:rgba(255,255,255,0.5)">0 so'm risk</span><span data-i18n="open_bot">Botga o'tish →</span></div>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="sec steps-bg" id="how">
+  <!-- SECTION 2: 3 SIMPLE STEPS -->
+  <section class="sec" id="how">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-kicker" data-i18n="h_kick">2-QADAM · ORTIQCHA QO'NG'IROQLARSIZ</span>
-        <h2 data-i18n="h_h2">Qanday ishlaymiz? Atigi 3 ta oddiy qadam</h2>
-        <p data-i18n="h_p">Vaqtingizni tejaymiz: uzoq majlislar yo'q, hamma narsa Telegramda aniq yozma va skrinshotlar bilan kelishiladi.</p>
+      <div class="sec-top">
+        <div>
+          <span class="sec-eyebrow" data-i18n="h_eye">02 · QANDAY ISHLAYMIZ</span>
+          <h2 data-i18n="h_h2">Avval ko'rasiz. Yoqsa to'laysiz.</h2>
+        </div>
+        <p data-i18n="h_p">Qo'ng'iroqlar va uzoq majlislarsiz — barcha kelishuvlar Telegramda 100% yozma, aniq va skrinshotlar bilan olib boriladi.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
-          <div class="step-num mono">01</div>
+          <span class="step-num">01</span>
           <h3 data-i18n="s1_h">5 daqiqalik yozma brif</h3>
-          <p data-i18n="s1_p">Telegramda biznesingiz nomi, xizmatlaringiz va qaysi demo yoqqanini yozasiz — bas, qolganini o'zimiz hal qilamiz.</p>
+          <p data-i18n="s1_p">Telegramda biznesingiz nomi, xizmatlar va qaysi demo yoqqanini yozasiz — bas.</p>
         </div>
         <div class="step-card">
-          <div class="step-num mono">02</div>
+          <span class="step-num">02</span>
           <h3 data-i18n="s2_h">48 soatda bepul jonli demo</h3>
-          <p data-i18n="s2_p">Sizning brendingiz nomida ishlaydigan jonli havola yuboramiz. Telefoningizda ochib, o'zingiz bosib tekshirasiz.</p>
+          <p data-i18n="s2_p">Sizning brendingiz nomida ishlaydigan havola yuboramiz. Yoqmasa — 0 so'm to'laysiz.</p>
         </div>
         <div class="step-card">
-          <div class="step-num mono">03</div>
-          <h3 data-i18n="s3_h">Ishga tushirish va 1 oy hosting</h3>
-          <p data-i18n="s3_p">Ma'qul bo'lsa to'lov qilasiz — 2–7 kunda to'liq ishga tushiramiz, 1 oy bepul 24/7 server va 30 kun yordam beramiz.</p>
+          <span class="step-num">03</span>
+          <h3 data-i18n="s3_h">Ishga tushirish + 1 oy hosting</h3>
+          <p data-i18n="s3_p">2–7 kunda to'liq ishga tushiramiz, 1 oy bepul 24/7 server va 30 kun bepul yordam beramiz.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3 CLEAR PACKAGES -->
+  <!-- SECTION 3: 3 PACKAGES -->
   <section class="sec" id="pricing">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-kicker" data-i18n="p_kick">3-QADAM · ANIQ VA QAT'IY NARXLAR</span>
-        <h2 data-i18n="p_h2">Yashirin to'lovlarsiz 3 ta tayyor paket</h2>
-        <p data-i18n="p_p">Har bir paketga 48 soatlik bepul demo, 1 oylik bepul hosting va 30 kunlik texnik yordam kiradi.</p>
+      <div class="sec-top">
+        <div>
+          <span class="sec-eyebrow" data-i18n="p_eye">03 · ANIQ NARXLAR</span>
+          <h2 data-i18n="p_h2">Yashirin to'lovlarsiz 3 ta paket.</h2>
+        </div>
+        <p data-i18n="p_p">Haftasiga sifatni saqlash uchun atigi 3 ta yangi loyiha olamiz. Uzcard, Humo, Click, Payme va Visa (50% / 50%).</p>
       </div>
 
       <div class="price-grid">
         <article class="p-card">
           <div>
-            <span class="p-badge">START</span>
+            <span class="p-tag">START</span>
             <h3 data-i18n="p1_h">Tezkor Avto-Qabul</h3>
-            <div class="p-price mono" id="pr1">800 000 so'm</div>
+            <div class="p-price" id="pr1">800 000 so'm</div>
             <div class="p-time" data-i18n="p1_t">Muddat: 2–3 kun</div>
             <ul class="p-list">
-              <li>✓ <span data-i18n="p1_1">Telegram buyurtma/yozilish boti YOKI 1 sahifali sayt</span></li>
-              <li>✓ <span data-i18n="p1_2">Arizalar darhol Telegramingizga tushadi</span></li>
-              <li>✓ <span data-i18n="p1_3">UZ / RU tillari tayyor</span></li>
-              <li>✓ <span data-i18n="p1_4">1 oy bepul 24/7 hosting + 30 kun yordam</span></li>
+              <li>✓ <span data-i18n="p1_1">Telegram bot YOKI 1 sahifali sayt</span></li>
+              <li>✓ <span data-i18n="p1_2">Arizalar darhol Telegramga tushadi</span></li>
+              <li>✓ <span data-i18n="p1_3">1 oy bepul hosting + 30 kun yordam</span></li>
             </ul>
           </div>
-          <a href="https://t.me/TapFlowStudioBot?start=pkg_start" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="width:100%" data-i18n="p_btn">Start paketini tanlash →</a>
+          <a href="https://t.me/TapFlowStudioBot?start=pkg_start" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center" data-i18n="p_btn">Tanlash →</a>
         </article>
 
-        <article class="p-card pop">
+        <article class="p-card dark">
           <div>
-            <span class="p-badge">PRO · ENG KO'P TANLANADI</span>
+            <span class="p-tag">PRO · ENG KO'P TANLANADI</span>
             <h3 data-i18n="p2_h">Biznes Mashinasi</h3>
-            <div class="p-price mono" id="pr2" style="color:#ff7235">2 200 000 so'm</div>
+            <div class="p-price" id="pr2">2 200 000 so'm</div>
             <div class="p-time" data-i18n="p2_t">Muddat: 4–5 kun</div>
             <ul class="p-list">
-              <li>✓ <span data-i18n="p2_1">Sohangizga mos 0 dan premium sayt (Salon/Barber/Xizmat)</span></li>
-              <li>✓ <span data-i18n="p2_2">24/7 Telegram buyurtma va bron boti (SQLite baza)</span></li>
-              <li>✓ <span data-i18n="p2_3">3 til (UZ / RU / EN) + mobilga 100% mos</span></li>
-              <li>✓ <span data-i18n="p2_4">Bonus: Instagram bio + Direct avto-javob skripti</span></li>
-              <li>✓ <span data-i18n="p2_5">1 oy bepul 24/7 hosting + 30 kun bepul tuzatish</span></li>
+              <li>✓ <span data-i18n="p2_1">Sohangizga mos 0 dan premium sayt</span></li>
+              <li>✓ <span data-i18n="p2_2">24/7 Telegram buyurtma / bron boti</span></li>
+              <li>✓ <span data-i18n="p2_3">3 til (UZ / RU / EN) + mobil versiya</span></li>
+              <li>✓ <span data-i18n="p2_4">1 oy bepul hosting + 30 kun bepul tuzatish</span></li>
             </ul>
           </div>
-          <a href="https://t.me/TapFlowStudioBot?start=pkg_pro" target="_blank" rel="noopener noreferrer" class="btn btn-orange" style="width:100%" data-i18n="p2_btn">Bepul demo olish (PRO) →</a>
+          <a href="https://t.me/TapFlowStudioBot?start=pkg_pro" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center" data-i18n="p2_btn">48 soat bepul demo →</a>
         </article>
 
         <article class="p-card">
           <div>
-            <span class="p-badge">FLAGMAN</span>
+            <span class="p-tag">FLAGMAN</span>
             <h3 data-i18n="p3_h">Telegram Mini App Do'kon</h3>
-            <div class="p-price mono" id="pr3">3 800 000 so'm</div>
+            <div class="p-price" id="pr3">3 800 000 so'm</div>
             <div class="p-time" data-i18n="p3_t">Muddat: 5–7 kun</div>
             <ul class="p-list">
-              <li>✓ <span data-i18n="p3_1">Telegram ichida ochiladigan to'liq Web-do'kon</span></li>
-              <li>✓ <span data-i18n="p3_2">Qidiruv, kategoriyalar, savat va server narx himoyasi</span></li>
-              <li>✓ <span data-i18n="p3_3">Admin bildirishnoma + buyurtmalar tarixi</span></li>
-              <li>✓ <span data-i18n="p3_4">1 oy bepul 24/7 hosting + 30 kun yordam</span></li>
+              <li>✓ <span data-i18n="p3_1">Telegram ichidagi to'liq Web-do'kon</span></li>
+              <li>✓ <span data-i18n="p3_2">Qidiruv, savat va server narx himoyasi</span></li>
+              <li>✓ <span data-i18n="p3_3">1 oy bepul 24/7 hosting + 30 kun yordam</span></li>
             </ul>
           </div>
-          <a href="https://t.me/TapFlowStudioBot?start=pkg_flag" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="width:100%" data-i18n="p3_btn">Flagman paketini tanlash →</a>
+          <a href="https://t.me/TapFlowStudioBot?start=pkg_flag" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center" data-i18n="p_btn">Tanlash →</a>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="sec" id="faq" style="padding-top:16px">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="sec-kicker">KO'P SO'RALADIGAN SAVOLLAR</span>
-        <h2 data-i18n="f_h2">Mijozlarni qiziqtirgan barcha javoblar</h2>
-      </div>
-      <div class="faq-grid">
-        <details class="faq" open>
-          <summary data-i18n="f1_q">48 soatlik bepul demo rostdan ham tekinmi?</summary>
-          <p data-i18n="f1_a">Ha. Biz sizning biznesingiz nomi va asosiy xizmatlari bilan jonli demo sahifa tayyorlaymiz. Agar dizayn yoki qulaylik yoqmasa — hech narsa to'lamaysiz.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="f2_q">Qo'ng'iroq yoki uchrashuv qilish shartmi?</summary>
-          <p data-i18n="f2_a">Yo'q, 100% yozma ishlaymiz. Telegramda barcha kelishuvlar, narx va skrinshotlar qayd etiladi — bu tezroq va tushunmovchilik bo'lmaydi.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="f3_q">To'lov qanday usulda va qachon qilinadi?</summary>
-          <p data-i18n="f3_a">Demo sizga ma'qul kelganidan keyin 50% oldindan, loyiha to'liq ishga tushgach qolgan 50%. Uzcard, Humo, Click, Payme va Visa qabul qilinadi.</p>
-        </details>
-        <details class="faq">
-          <summary data-i18n="f4_q">1 oydan keyin bot yoki sayt ishlab turishi qancha turadi?</summary>
-          <p data-i18n="f4_a">Sayt GitHub/Netlify'da mutlaqo bepul turadi. Bot 24/7 ishlashi uchun esa 1-oy bepul, keyin oyiga atigi 100 000 so'm (yoki $10) VPS hosting xizmatimiz bor.</p>
-        </details>
       </div>
     </div>
   </section>
 
   <!-- FINAL CTA -->
-  <section class="wrap">
-    <div class="cta-band">
+  <section class="wrap" style="padding-bottom:24px">
+    <div class="final-band">
       <div>
-        <h2 data-i18n="ct_h2">Biznesingiz uchun bepul jonli demo ko'rmoqchimisiz?</h2>
+        <h2 data-i18n="ct_h2">Biznesingiz uchun bepul jonli demo tayyorlab beraylikmi?</h2>
         <p data-i18n="ct_p">Telegramda yozing — 48 soat ichida sizning brendingiz nomida ishlaydigan namunani yuboramiz.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-orange" href="https://t.me/TapFlowStudioBot?start=footer" target="_blank" rel="noopener noreferrer">@TapFlowStudioBot →</a>
-        <a class="btn btn-outline-d" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a>
+        <a class="btn-white" href="https://t.me/TapFlowStudioBot?start=footer" target="_blank" rel="noopener noreferrer">@TapFlowStudioBot →</a>
+        <a class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.28);background:transparent" href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a>
       </div>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="wrap foot-in">
-    <span>© 2026 TapFlow Studio · 24/7 Raqamli Tizimlar</span>
-    <span style="display:flex;gap:16px;flex-wrap:wrap">
-      <a href="salon/">Salon</a>
-      <a href="barber/">Barber</a>
-      <a href="miniapp/">Mini App</a>
-      <a href="bot-demo/">Bot Sim</a>
-      <a href="scraper/">Scraper</a>
-      <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a>
-    </span>
-  </div>
-</footer>
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <span>© 2026 TapFlow Studio</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="salon/">Salon</a>
+        <a href="barber/">Barber</a>
+        <a href="miniapp/">Mini App</a>
+        <a href="bot-demo/">Bot Sim</a>
+        <a href="scraper/">Scraper</a>
+        <a href="https://t.me/maftunbek_dev" target="_blank" rel="noopener noreferrer">@maftunbek_dev</a>
+      </span>
+    </div>
+  </footer>
 
 <script>
+const menuBtn = document.getElementById("menuToggle");
+const drawer = document.getElementById("menuDrawer");
+menuBtn.onclick = () => {
+  const open = drawer.classList.toggle("open");
+  menuBtn.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+};
+document.addEventListener("click", e => {
+  if (!drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+    drawer.classList.remove("open"); menuBtn.classList.remove("open");
+  }
+});
+
 const I18N = {
   uz:{
-    nav_demos:"Jonli Demolar",nav_how:"Qanday ishlaydi",nav_price:"Narxlar",nav_cta:"Bepul demo olish",
-    pill:"2–7 kunda tayyor · 100% yozma, qo'ng'iroqlarsiz",
-    h1:"Biznesingiz uchun <span>24/7 buyurtma oladigan</span> sayt, bot va Mini App.",
-    lead:"Mijoz Direct'da javob kutib raqobatchiga ketib qolmasin. Pastdan o'z sohangizni tanlang va haqiqiy ishlayotgan demoni 30 soniyada sinab ko'ring.",
-    cta_demos:"O'z sohamni tanlash ↓",cta_bot:"48 soatlik bepul demo so'rash →",
-    pr_1:"Jonli ishlayotgan demo",pr_2:"Sizning nomingizda prototip",pr_3:"Yoqmasa to'lamaysiz",
-    g_tag:"RAD ETIB BO'LMAYDIGAN KAFOLAT",g_h2:"Avval ko'rasiz — yoqsa keyin to'laysiz.",
-    g_1:"<b>48 soatda bepul jonli demo:</b> biznesingiz nomi va narxlari bilan tayyor namuna ko'rasiz.",
-    g_2:"<b>1 oy bepul 24/7 hosting:</b> bot va saytingiz tunda ham to'xtamasdan ishlaydi.",
-    g_3:"<b>30 kun bepul texnik yordam:</b> har qanday matn, rasm yoki narx o'zgarishi bepul.",
-    g_4:"<b>Qulay to'lov:</b> Uzcard, Humo, Click, Payme yoki Visa (50% / 50%).",
-    g_scar:"⏳ Sifatni saqlash uchun haftasiga atigi 3 ta yangi loyiha qabul qilamiz.",
-    n_kick:"1-QADAM · O'Z SOHANGIZNI TANLANG",n_h2:"Har bir biznes uchun alohida dizayn va jonli namuna",
-    n_p:"Adashib qolmasligingiz uchun barcha demolarni sohalar bo'yicha ajratdik. Istalgan kartani bosing va ichida haqiqiy buyurtma berib sinab ko'ring.",
-    d1_p:"Yorug' premium dizayn: xizmat filtrlari, usta va vaqtni 3 bosishda tanlash — ariza 1 soniyada Telegramga tushadi.",
+    menu:"Menyu",nt_1:"Jonli Demolar",nt_2:"48 soat bepul demo",nt_3:"Narxlar",nav_cta:"Bepul demo olish",
+    sub:"48 soatda bepul jonli demo · 2–7 kunda tayyor · Qo'ng'iroqlarsiz",
+    h1:"<div>Bitta Tizim,</div><div>24/7 Buyurtma.</div>",
+    btn_demos:"Jonli Demolar ↓",btn_free:"48 soat bepul demo →",
+    t_salon:"Go'zallik saloni",t_barber:"Barbershop",t_bot:"Telegram Bot",
+    n_eye:"01 · O'Z SOHANGIZNI TANLANG",n_h2:"Har bir biznes uchun alohida dizayn.",
+    n_p:"Adashib qolmasligingiz uchun barcha jonli demolarni sohalar bo'yicha ajratdik. Istalgan kartani bosing va ichida haqiqiy buyurtma berib sinab ko'ring.",
+    d1_p:"Yorug' editorial dizayn: xizmat filtrlari, usta va vaqtni 3 bosishda tanlash — ariza 1 soniyada Telegramga tushadi.",
     d2_p:"Mat-qora va oltin uslub: 14:00 / 15:30 / 17:00 bo'sh kresloni 20 soniyada band qilish va kombo narxlar.",
-    d3_p:"Telegram ichida ochiladigan haqiqiy do'kon: qidiruv, kategoriyalar, savat va @MaftunbekAIBot orqali jonli buyurtma.",
-    d4_h:"Jonli Bot Simulyatori",d4_p:"Chap tomonda mijoz bo'lib tugmalarni bosing — o'ng tomonda biznes egasining Telegramiga buyurtma qanday tushishini ko'ring.",
-    d5_h:"Narx Parseri → Excel BI",d5_p:"Raqobatchilar saytidan minglab narx va qoldiqlarni avtomatik yig'ib, tayyor Excel/Google Sheets jadvaliga chiqaradi.",
-    d6_h:"Shaxsiy Loyiha Hisoblash",d6_p:"Botimizda 4 ta oddiy savolga javob bering — aniq narx, muddat va 48 soatlik bepul demo navbatini oling.",
-    open_demo:"Demoni ochish →",open_bot:"Botga o'tish →",
-    h_kick:"2-QADAM · ORTIQCHA QO'NG'IROQLARSIZ",h_h2:"Qanday ishlaymiz? Atigi 3 ta oddiy qadam",
-    h_p:"Vaqtingizni tejaymiz: uzoq majlislar yo'q, hamma narsa Telegramda aniq yozma va skrinshotlar bilan kelishiladi.",
-    s1_h:"5 daqiqalik yozma brif",s1_p:"Telegramda biznesingiz nomi, xizmatlaringiz va qaysi demo yoqqanini yozasiz — bas, qolganini o'zimiz hal qilamiz.",
-    s2_h:"48 soatda bepul jonli demo",s2_p:"Sizning brendingiz nomida ishlaydigan jonli havola yuboramiz. Telefoningizda ochib, o'zingiz bosib tekshirasiz.",
-    s3_h:"Ishga tushirish va 1 oy hosting",s3_p:"Ma'qul bo'lsa to'lov qilasiz — 2–7 kunda to'liq ishga tushiramiz, 1 oy bepul 24/7 server va 30 kun yordam beramiz.",
-    p_kick:"3-QADAM · ANIQ VA QAT'IY NARXLAR",p_h2:"Yashirin to'lovlarsiz 3 ta tayyor paket",
-    p_p:"Har bir paketga 48 soatlik bepul demo, 1 oylik bepul hosting va 30 kunlik texnik yordam kiradi.",
+    d3_p:"Telegram ichida ochiladigan haqiqiy do'kon: qidiruv, kategoriyalar, savat va @MaftunbekAIBot orqali buyurtma.",
+    d4_h:"Jonli Bot Simulyatori",d4_p:"Chapda mijoz bo'lib tugmalarni bosing — o'ngda biznes egasining Telegramiga tushum qanday kelishini ko'ring.",
+    d5_h:"Narx Parseri → Excel BI",d5_p:"Raqobatchilar narxini avtomatik yig'ib, tayyor Excel/Google Sheets hisobotiga chiqaruvchi Python tizimi.",
+    d6_h:"Bepul Demo Buyurtma",d6_p:"Botda 4 ta savolga javob bering — 48 soatda sizning biznesingiz nomida jonli demo tayyorlaymiz.",
+    open:"Ochish →",open_bot:"Botga o'tish →",
+    h_eye:"02 · QANDAY ISHLAYMIZ",h_h2:"Avval ko'rasiz. Yoqsa to'laysiz.",
+    h_p:"Qo'ng'iroqlar va uzoq majlislarsiz — barcha kelishuvlar Telegramda 100% yozma, aniq va skrinshotlar bilan olib boriladi.",
+    s1_h:"5 daqiqalik yozma brif",s1_p:"Telegramda biznesingiz nomi, xizmatlar va qaysi demo yoqqanini yozasiz — bas.",
+    s2_h:"48 soatda bepul jonli demo",s2_p:"Sizning brendingiz nomida ishlaydigan havola yuboramiz. Yoqmasa — 0 so'm to'laysiz.",
+    s3_h:"Ishga tushirish + 1 oy hosting",s3_p:"2–7 kunda to'liq ishga tushiramiz, 1 oy bepul 24/7 server va 30 kun bepul yordam beramiz.",
+    p_eye:"03 · ANIQ NARXLAR",p_h2:"Yashirin to'lovlarsiz 3 ta paket.",
+    p_p:"Haftasiga sifatni saqlash uchun atigi 3 ta yangi loyiha olamiz. Uzcard, Humo, Click, Payme va Visa (50% / 50%).",
     pr1:"800 000 so'm",pr2:"2 200 000 so'm",pr3:"3 800 000 so'm",
-    p1_h:"Tezkor Avto-Qabul",p1_t:"Muddat: 2–3 kun",p1_1:"Telegram buyurtma/yozilish boti YOKI 1 sahifali sayt",p1_2:"Arizalar darhol Telegramingizga tushadi",p1_3:"UZ / RU tillari tayyor",p1_4:"1 oy bepul 24/7 hosting + 30 kun yordam",p_btn:"Start paketini tanlash →",
-    p2_h:"Biznes Mashinasi",p2_t:"Muddat: 4–5 kun",p2_1:"Sohangizga mos 0 dan premium sayt (Salon/Barber/Xizmat)",p2_2:"24/7 Telegram buyurtma va bron boti (SQLite baza)",p2_3:"3 til (UZ / RU / EN) + mobilga 100% mos",p2_4:"Bonus: Instagram bio + Direct avto-javob skripti",p2_5:"1 oy bepul 24/7 hosting + 30 kun bepul tuzatish",p2_btn:"Bepul demo olish (PRO) →",
-    p3_h:"Telegram Mini App Do'kon",p3_t:"Muddat: 5–7 kun",p3_1:"Telegram ichida ochiladigan to'liq Web-do'kon",p3_2:"Qidiruv, kategoriyalar, savat va server narx himoyasi",p3_3:"Admin bildirishnoma + buyurtmalar tarixi",p3_4:"1 oy bepul 24/7 hosting + 30 kun yordam",p3_btn:"Flagman paketini tanlash →",
-    f_h2:"Mijozlarni qiziqtirgan barcha javoblar",
-    f1_q:"48 soatlik bepul demo rostdan ham tekinmi?",f1_a:"Ha. Biz sizning biznesingiz nomi va asosiy xizmatlari bilan jonli demo sahifa tayyorlaymiz. Agar dizayn yoki qulaylik yoqmasa — hech narsa to'lamaysiz.",
-    f2_q:"Qo'ng'iroq yoki uchrashuv qilish shartmi?",f2_a:"Yo'q, 100% yozma ishlaymiz. Telegramda barcha kelishuvlar, narx va skrinshotlar qayd etiladi — bu tezroq va tushunmovchilik bo'lmaydi.",
-    f3_q:"To'lov qanday usulda va qachon qilinadi?",f3_a:"Demo sizga ma'qul kelganidan keyin 50% oldindan, loyiha to'liq ishga tushgach qolgan 50%. Uzcard, Humo, Click, Payme va Visa qabul qilinadi.",
-    f4_q:"1 oydan keyin bot yoki sayt ishlab turishi qancha turadi?",f4_a:"Sayt GitHub/Netlify'da mutlaqo bepul turadi. Bot 24/7 ishlashi uchun esa 1-oy bepul, keyin oyiga atigi 100 000 so'm (yoki $10) VPS hosting xizmatimiz bor.",
-    ct_h2:"Biznesingiz uchun bepul jonli demo ko'rmoqchimisiz?",ct_p:"Telegramda yozing — 48 soat ichida sizning brendingiz nomida ishlaydigan namunani yuboramiz."
+    p1_h:"Tezkor Avto-Qabul",p1_t:"Muddat: 2–3 kun",p1_1:"Telegram bot YOKI 1 sahifali sayt",p1_2:"Arizalar darhol Telegramga tushadi",p1_3:"1 oy bepul hosting + 30 kun yordam",
+    p2_h:"Biznes Mashinasi",p2_t:"Muddat: 4–5 kun",p2_1:"Sohangizga mos 0 dan premium sayt",p2_2:"24/7 Telegram buyurtma / bron boti",p2_3:"3 til (UZ / RU / EN) + mobil versiya",p2_4:"1 oy bepul hosting + 30 kun bepul tuzatish",p2_btn:"48 soat bepul demo →",
+    p3_h:"Telegram Mini App Do'kon",p3_t:"Muddat: 5–7 kun",p3_1:"Telegram ichidagi to'liq Web-do'kon",p3_2:"Qidiruv, savat va server narx himoyasi",p3_3:"1 oy bepul 24/7 hosting + 30 kun yordam",
+    p_btn:"Tanlash →",ct_h2:"Biznesingiz uchun bepul jonli demo tayyorlab beraylikmi?",ct_p:"Telegramda yozing — 48 soat ichida sizning brendingiz nomida ishlaydigan namunani yuboramiz."
   },
   ru:{
-    nav_demos:"Живые Демо",nav_how:"Как работаем",nav_price:"Цены",nav_cta:"Бесплатное демо",
-    pill:"Готово за 2–7 дней · 100% письменно, без созвонов",
-    h1:"Сайты, Telegram-боты и Mini App, которые <span>принимают заказы 24/7</span>.",
-    lead:"Не теряйте клиентов, пока они ждут ответа в Директе. Выберите свою нишу ниже и протестируйте живое демо за 30 секунд.",
-    cta_demos:"Выбрать свою нишу ↓",cta_bot:"Запросить бесплатное демо за 48ч →",
-    pr_1:"Работающих живых демо",pr_2:"Прототип с вашим брендом",pr_3:"0 ₽ риска, если не подойдёт",
-    g_tag:"ГАРАНТИЯ БЕЗ РИСКА",g_h2:"Сначала смотрите — платите только если нравится.",
-    g_1:"<b>Бесплатное демо за 48 часов:</b> покажем живой прототип с вашим названием и услугами.",
-    g_2:"<b>1 месяц 24/7 хостинга в подарок:</b> бот и сайт работают без перебоев.",
-    g_3:"<b>30 дней техподдержки:</b> мелкие правки текстов и цен бесплатно.",
-    g_4:"<b>Удобная оплата:</b> Uzcard, Humo, Click, Payme или Visa (50% / 50%).",
-    g_scar:"⏳ Чтобы держать качество, берём не более 3 новых проектов в неделю.",
-    n_kick:"ШАГ 1 · ВЫБЕРИТЕ СВОЮ НИШУ",n_h2:"Свой уникальный дизайн под каждый бизнес",
-    n_p:"Нажмите на карточку вашей сферы и протестируйте реальный заказ или запись прямо внутри демо.",
-    d1_p:"Светлый премиум-дизайн: фильтры услуг, выбор мастера и слота в 3 клика — заявка уходит в Telegram за 1 секунду.",
-    d2_p:"Матово-чёрный стиль с золотом: быстрая запись на 14:00 / 15:30 / 17:00 за 20 секунд и комбо-прайс.",
-    d3_p:"Настоящий магазин внутри Telegram: поиск, категории, корзина и серверный расчёт через @MaftunbekAIBot.",
-    d4_h:"Симулятор Telegram-бота",d4_p:"Нажимайте кнопки слева как клиент и смотрите справа, как владельцу мгновенно приходят заказы и выручка.",
-    d5_h:"Парсер цен → Excel BI",d5_p:"Автоматически собирает тысячи товаров конкурентов и выгружает готовый отчёт в Excel / Google Sheets.",
-    d6_h:"Расчёт вашего проекта",d6_p:"Ответьте на 4 вопроса в боте — получите точную смету, сроки и очередь на бесплатное демо за 48ч.",
-    open_demo:"Открыть демо →",open_bot:"Открыть бота →",
-    h_kick:"ШАГ 2 · БЕЗ ЛИШНИХ СОЗВОНОВ",h_h2:"Как мы работаем? Всего 3 простых шага",
-    h_p:"Экономим ваше время: всё согласовываем письменно в Telegram со скриншотами и живыми ссылками.",
-    s1_h:"Письменный бриф за 5 минут",s1_p:"Присылаете название бизнеса, услуги и какое демо понравилось — остальное берём на себя.",
-    s2_h:"Живое демо за 48 часов",s2_p:"Отправляем рабочую ссылку под ваш бренд. Открываете на телефоне и тестируете сами.",
-    s3_h:"Запуск + 1 месяц хостинга",s3_p:"Если всё нравится — запускаем за 2–7 дней, подключаем сервер 24/7 и даём 30 дней поддержки.",
-    p_kick:"ШАГ 3 · ФИКСИРОВАННЫЕ ЦЕНЫ",p_h2:"3 понятных пакета без скрытых доплат",
-    p_p:"В каждый пакет входит бесплатное демо за 48ч, 1 месяц хостинга и 30 дней поддержки.",
+    menu:"Меню",nt_1:"Живые Демо",nt_2:"Бесплатное демо 48ч",nt_3:"Цены",nav_cta:"Бесплатное демо",
+    sub:"Бесплатное живое демо за 48ч · Готово за 2–7 дней · Без созвонов",
+    h1:"<div>Одна Система,</div><div>Заказы 24/7.</div>",
+    btn_demos:"Живые Демо ↓",btn_free:"Демо за 48ч бесплатно →",
+    t_salon:"Салон красоты",t_barber:"Барбершоп",t_bot:"Telegram-бот",
+    n_eye:"01 · ВЫБЕРИТЕ СВОЮ НИШУ",n_h2:"Уникальный дизайн под каждый бизнес.",
+    n_p:"Нажмите на карточку вашей сферы и протестируйте реальную запись или заказ прямо внутри демо.",
+    d1_p:"Светлый editorial-дизайн: фильтры услуг, выбор мастера и слота в 3 клика — заявка уходит в Telegram за 1 секунду.",
+    d2_p:"Матово-чёрный стиль с золотом: быстрая запись на 14:00 / 15:30 / 17:00 за 20 секунд.",
+    d3_p:"Настоящий магазин внутри Telegram: поиск, категории, корзина и расчёт через @MaftunbekAIBot.",
+    d4_h:"Симулятор Telegram-бота",d4_p:"Нажимайте кнопки слева как клиент и смотрите справа, как владельцу мгновенно приходят заказы.",
+    d5_h:"Парсер цен → Excel BI",d5_p:"Автоматически собирает тысячи товаров конкурентов в готовый отчёт Excel / Google Sheets.",
+    d6_h:"Бесплатное Демо",d6_p:"Ответьте на 4 вопроса в боте — за 48 часов сделаем живое демо под ваш бренд.",
+    open:"Открыть →",open_bot:"Открыть бота →",
+    h_eye:"02 · КАК РАБОТАЕМ",h_h2:"Сначала смотрите. Платите если нравится.",
+    h_p:"Без созвонов — все детали, цены и скриншоты фиксируем письменно в Telegram.",
+    s1_h:"Письменный бриф за 5 мин",s1_p:"Присылаете название, услуги и какое демо понравилось — всё остальное делаем мы.",
+    s2_h:"Бесплатное демо за 48 часов",s2_p:"Отправляем рабочую ссылку под ваш бренд. Не понравится — платите 0 ₽.",
+    s3_h:"Запуск + 1 месяц хостинга",s3_p:"Запускаем за 2–7 дней, подключаем сервер 24/7 и даём 30 дней поддержки.",
+    p_eye:"03 · ФИКСИРОВАННЫЕ ЦЕНЫ",p_h2:"3 пакета без скрытых доплат.",
+    p_p:"Берём не более 3 новых проектов в неделю. Visa, Uzcard, Humo, Click, Payme (50% / 50%).",
     pr1:"5 000 ₽",pr2:"14 000 ₽",pr3:"25 000 ₽",
-    p1_h:"Быстрый Авто-Приём",p1_t:"Срок: 2–3 дня",p1_1:"Telegram-бот заказов/записи ИЛИ продающий лендинг",p1_2:"Мгновенные заявки в ваш Telegram",p1_3:"RU / UZ / EN языки",p1_4:"1 месяц хостинга + 30 дней поддержки",p_btn:"Выбрать Start →",
-    p2_h:"Бизнес-Машина",p2_t:"Срок: 4–5 дней",p2_1:"Премиум-сайт с нуля под вашу нишу",p2_2:"24/7 Telegram-бот с базой SQLite",p2_3:"3 языка + 100% адаптив под телефон",p2_4:"Бонус: шапка Instagram + скрипт автоответа",p2_5:"1 месяц хостинга 24/7 + 30 дней правок",p2_btn:"Получить демо (PRO) →",
-    p3_h:"Telegram Mini App Магазин",p3_t:"Срок: 5–7 дней",p3_1:"Полноценный веб-магазин внутри Telegram",p3_2:"Поиск, категории, корзина и защита цен на сервере",p3_3:"Уведомления владельцу + история заказов",p3_4:"1 месяц хостинга 24/7 + 30 дней поддержки",p3_btn:"Выбрать Flagman →",
-    f_h2:"Ответы на частые вопросы",
-    f1_q:"Демо за 48 часов действительно бесплатное?",f1_a:"Да. Мы делаем живой прототип с вашим брендом. Если не понравится — вы ничего не платите.",
-    f2_q:"Нужно ли созваниваться?",f2_a:"Нет, работаем 100% письменно в Telegram — все детали, цены и сроки фиксируются в переписке.",
-    f3_q:"Как и когда происходит оплата?",f3_a:"После одобрения демо: 50% предоплата, 50% после полного запуска. Принимаем Visa, Uzcard, Humo, Click, Payme.",
-    f4_q:"Сколько стоит поддержка после 1-го месяца?",f4_a:"Сайт работает бесплатно. 24/7 VPS хостинг бота — 1-й месяц бесплатно, далее $10/мес.",
-    ct_h2:"Хотите увидеть бесплатное демо под ваш бизнес?",ct_p:"Напишите в Telegram — через 48 часов пришлём живую рабочую ссылку."
+    p1_h:"Быстрый Авто-Приём",p1_t:"Срок: 2–3 дня",p1_1:"Telegram-бот ИЛИ продающий сайт",p1_2:"Заявки сразу приходят в Telegram",p1_3:"1 месяц хостинга + 30 дней поддержки",
+    p2_h:"Бизнес-Машина",p2_t:"Срок: 4–5 дней",p2_1:"Премиум-сайт с нуля под вашу нишу",p2_2:"24/7 Telegram-бот заказов / записи",p2_3:"3 языка (RU / UZ / EN) + адаптив",p2_4:"1 месяц хостинга + 30 дней правок",p2_btn:"Демо за 48ч бесплатно →",
+    p3_h:"Telegram Mini App Магазин",p3_t:"Срок: 5–7 дней",p3_1:"Полноценный веб-магазин внутри Telegram",p3_2:"Поиск, корзина и защита цен на сервере",p3_3:"1 месяц хостинга 24/7 + 30 дней поддержки",
+    p_btn:"Выбрать →",ct_h2:"Сделать бесплатное живое демо для вашего бизнеса?",ct_p:"Напишите в Telegram — через 48 часов пришлём рабочую ссылку."
   },
   en:{
-    nav_demos:"Live Demos",nav_how:"How It Works",nav_price:"Pricing",nav_cta:"Get Free Demo",
-    pill:"Delivered in 2–7 days · 100% async written",
-    h1:"Websites, Telegram Bots &amp; Mini Apps that <span>capture orders 24/7</span>.",
-    lead:"Stop losing customers while they wait for a DM reply. Pick your business niche below and test a live working system in 30 seconds.",
-    cta_demos:"Pick Your Niche ↓",cta_bot:"Request Free 48h Demo →",
-    pr_1:"Live interactive demos",pr_2:"Branded prototype",pr_3:"$0 risk if you don't love it",
-    g_tag:"ZERO-RISK GUARANTEE",g_h2:"See it live first — pay only if you love it.",
-    g_1:"<b>Free 48-hour live demo:</b> test a real prototype with your brand name before paying.",
-    g_2:"<b>1 month free 24/7 VPS hosting:</b> your bot and site stay online non-stop.",
-    g_3:"<b>30 days free support:</b> text, price, and photo tweaks included.",
-    g_4:"<b>Simple payment:</b> Visa, Uzcard, Humo, Click, or Payme (50% / 50%).",
-    g_scar:"⏳ To protect quality, we accept only 3 new client builds per week.",
-    n_kick:"STEP 1 · CHOOSE YOUR BUSINESS NICHE",n_h2:"Bespoke design tailored to every industry",
-    n_p:"Click any niche card to launch its dedicated design world and test a real booking or checkout flow.",
+    menu:"Menu",nt_1:"Live Demos",nt_2:"Free 48h Demo",nt_3:"Pricing",nav_cta:"Get Free Demo",
+    sub:"Free live demo in 48h · Delivered in 2–7 days · 100% async written",
+    h1:"<div>One System,</div><div>24/7 Orders.</div>",
+    btn_demos:"See Live Demos ↓",btn_free:"Free 48h Demo →",
+    t_salon:"Beauty Salon",t_barber:"Barbershop",t_bot:"Telegram Bot",
+    n_eye:"01 · CHOOSE YOUR NICHE",n_h2:"Bespoke design for every business.",
+    n_p:"Click any niche card to open its dedicated design world and test a real booking or checkout flow.",
     d1_p:"Warm editorial daylight salon site: service filters, 3-tap booking, and 1-second Telegram dispatch.",
     d2_p:"Dark heritage barber club: 20-second chair booking (14:00 / 15:30 / 17:00) and combo pricing.",
-    d3_p:"Native coffee storefront inside Telegram with search, cart, and server-verified @MaftunbekAIBot checkout.",
+    d3_p:"Native coffee store inside Telegram with search, cart, and server-verified @MaftunbekAIBot checkout.",
     d4_h:"Interactive Bot Simulator",d4_p:"Tap client buttons on the left and watch real-time owner order alerts & revenue update on the right.",
     d5_h:"Price Scraper → Excel BI",d5_p:"Automatically scrapes 1,000+ competitor listings into a clean two-sheet Excel workbook in under 2 minutes.",
-    d6_h:"Instant Project Quote",d6_p:"Answer 4 quick questions in our bot to lock your fixed quote and reserve a free 48h demo slot.",
-    open_demo:"Launch Demo →",open_bot:"Open Bot →",
-    h_kick:"STEP 2 · ZERO MEETINGS, 100% ASYNC",h_h2:"How it works in 3 simple steps",
+    d6_h:"Request Free Demo",d6_p:"Answer 4 quick questions in our bot — we'll build a branded live preview in 48 hours.",
+    open:"Launch →",open_bot:"Open Bot →",
+    h_eye:"02 · HOW IT WORKS",h_h2:"See it live first. Pay if you love it.",
     h_p:"No wasted calls — everything is handled cleanly in writing via Telegram with live preview links.",
-    s1_h:"5-minute written brief",s1_p:"Send your business name, services, and favorite demo — we handle the design, copy, and code.",
-    s2_h:"Free live demo in 48 hours",s2_p:"Receive a live link branded for your business and test every button on your phone.",
-    s3_h:"Launch + 1 month free hosting",s3_p:"Once approved, we launch in 2–7 days with 24/7 hosting and 30 days of free support.",
-    p_kick:"STEP 3 · TRANSPARENT FIXED PRICING",p_h2:"3 clear packages, zero hidden fees",
-    p_p:"Every package includes a free 48h demo, 1 month free hosting, and 30 days of support.",
+    s1_h:"5-minute written brief",s1_p:"Send your business name, services, and favorite demo — we handle the rest.",
+    s2_h:"Free live demo in 48 hours",s2_p:"Test a working prototype branded for your business. Pay $0 if it's not a fit.",
+    s3_h:"Launch + 1 month free hosting",s3_p:"We launch in 2–7 days with 1 month free 24/7 VPS hosting and 30 days support.",
+    p_eye:"03 · FIXED PRICING",p_h2:"3 clear packages, zero hidden fees.",
+    p_p:"Only 3 new client slots per week to keep quality high. Visa, Uzcard, Humo, Click, Payme (50% / 50%).",
     pr1:"$120",pr2:"$280",pr3:"$450",
-    p1_h:"Quick Auto-Intake",p1_t:"Delivery: 2–3 days",p1_1:"Telegram order/booking bot OR 1-page landing site",p1_2:"Instant leads straight to your Telegram",p1_3:"Multi-language ready (EN / RU / UZ)",p1_4:"1 month free hosting + 30 days support",p_btn:"Choose Start →",
-    p2_h:"Business Growth Engine",p2_t:"Delivery: 4–5 days",p2_1:"Custom niche website built from scratch",p2_2:"24/7 Telegram bot with SQLite database",p2_3:"3 languages + 100% mobile-first UX",p2_4:"Bonus: Instagram bio + DM auto-reply script",p2_5:"1 month free 24/7 hosting + 30 days edits",p2_btn:"Get Free Demo (PRO) →",
-    p3_h:"Telegram Mini App Store",p3_t:"Delivery: 5–7 days",p3_1:"Full native WebApp storefront inside Telegram",p3_2:"Search, categories, cart & server-side pricing",p3_3:"Instant owner alerts + order history",p3_4:"1 month free 24/7 hosting + 30 days support",p3_btn:"Choose Flagman →",
-    f_h2:"Frequently asked questions",
-    f1_q:"Is the 48-hour live demo really free?",f1_a:"Yes. We build a working preview with your business name. If you don't love it, you pay $0.",
-    f2_q:"Do we need voice or video calls?",f2_a:"No — we work 100% async in writing via Telegram so every deliverable and price is crystal clear.",
-    f3_q:"How do payments work?",f3_a:"50% after you approve the free demo, 50% at launch. Visa, Uzcard, Humo, Click, and Payme accepted.",
-    f4_q:"What does hosting cost after month 1?",f4_a:"Static websites host for $0. Managed 24/7 bot VPS hosting is free for month 1, then $10/month.",
-    ct_h2:"Want a free live demo built for your business?",ct_p:"Message us on Telegram — we'll send your branded working prototype within 48 hours."
+    p1_h:"Quick Auto-Intake",p1_t:"Delivery: 2–3 days",p1_1:"Telegram bot OR 1-page landing site",p1_2:"Instant leads straight to Telegram",p1_3:"1 month free hosting + 30 days support",
+    p2_h:"Business Growth Engine",p2_t:"Delivery: 4–5 days",p2_1:"Custom niche website built from scratch",p2_2:"24/7 Telegram order / booking bot",p2_3:"3 languages + 100% mobile-first UX",p2_4:"1 month free hosting + 30 days edits",p2_btn:"Get Free 48h Demo →",
+    p3_h:"Telegram Mini App Store",p3_t:"Delivery: 5–7 days",p3_1:"Full native WebApp store inside Telegram",p3_2:"Search, cart & server-side pricing",p3_3:"1 month free 24/7 hosting + 30 days support",
+    p_btn:"Choose →",ct_h2:"Want a free live demo built for your business?",ct_p:"Message us on Telegram — we'll send your branded working prototype within 48 hours."
   }
 };
-let lang = (() => {
-  const q = new URLSearchParams(location.search).get("lang");
-  if (q && I18N[q]) return q;
-  try { const s = localStorage.getItem("mdev_lang"); if (s && I18N[s]) return s; } catch(_){}
-  return "uz";
-})();
+let lang=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q&&I18N[q])return q;try{const s=localStorage.getItem("mdev_lang");if(s&&I18N[s])return s;}catch(_){}return "uz";})();
 function applyLang(l){
-  lang = I18N[l] ? l : "uz";
-  try { localStorage.setItem("mdev_lang", lang); } catch(_){}
-  const d = I18N[lang];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const k = el.dataset.i18n; if (!d[k]) return;
-    if (["h1","g_1","g_2","g_3","g_4"].includes(k)) el.innerHTML = d[k]; else el.textContent = d[k];
-  });
-  ["pr1","pr2","pr3"].forEach(id => { const el = document.getElementById(id); if (el && d[id]) el.textContent = d[id]; });
-  document.querySelectorAll(".lang-sw button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  lang=I18N[l]?l:"uz"; try{localStorage.setItem("mdev_lang",lang);}catch(_){}
+  const d=I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n];if(v)el.textContent=v;});
+  document.getElementById("heroH1").innerHTML=d.h1;
+  ["pr1","pr2","pr3"].forEach(id=>{const el=document.getElementById(id);if(el&&d[id])el.textContent=d[id];});
+  document.querySelectorAll(".lang-pill button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
-document.querySelectorAll(".lang-sw button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+document.querySelectorAll(".lang-pill button").forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
 applyLang(lang);
 </script>
 </body>
